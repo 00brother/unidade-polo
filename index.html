@@ -271,13 +271,13 @@
   .promo-cta .btn-cta svg{transition:transform .4s var(--ease);}
   .promo-cta .btn-cta:hover svg{transform:translateX(5px);}
 
-  /* ================= EVENTOS (mini bloco) ================= */
-  .evento-mini{
+  /* ================= NOTÍCIAS (mini bloco) ================= */
+  .noticia-mini{
     max-width:1180px;
     margin:0 auto;
     padding:60px 26px;
   }
-  .evento-card{
+  .noticia-card{
     display:flex;
     align-items:center;
     gap:24px;
@@ -291,36 +291,36 @@
     position:relative;
     overflow:hidden;
   }
-  .evento-card::before{
+  .noticia-card::before{
     content:'';position:absolute;left:0;top:0;bottom:0;width:5px;
     background:var(--amarelo);
     transform:scaleY(0);transform-origin:top;
     transition:transform .4s var(--ease);
   }
-  .evento-card:hover{
+  .noticia-card:hover{
     transform:translateY(-4px);
     box-shadow:var(--sh-md);
     border-color:transparent;
   }
-  .evento-card:hover::before{transform:scaleY(1);}
+  .noticia-card:hover::before{transform:scaleY(1);}
 
-  .evento-img{
+  .noticia-img{
     flex-shrink:0;
     width:140px;height:110px;
     border-radius:var(--r-sm);
     overflow:hidden;
     position:relative;
   }
-  .evento-img img{
+  .noticia-img img{
     width:100%;height:100%;
     object-fit:cover;
     transition:.5s var(--ease);
   }
-  .evento-card:hover .evento-img img{transform:scale(1.08);}
+  .noticia-card:hover .noticia-img img{transform:scale(1.08);}
 
-  .evento-info{flex:1;min-width:0;}
+  .noticia-info{flex:1;min-width:0;}
 
-  .evento-tag{
+  .noticia-tag{
     display:inline-block;
     font-size:.68rem;font-weight:700;
     letter-spacing:.15em;text-transform:uppercase;
@@ -329,21 +329,21 @@
     padding:5px 12px;border-radius:100px;
     margin-bottom:10px;
   }
-  .evento-info h3{
+  .noticia-info h3{
     font-size:clamp(1.1rem,2.2vw,1.35rem);
     font-weight:700;
     line-height:1.3;
     color:var(--preto);
     margin-bottom:8px;
   }
-  .evento-info p{
+  .noticia-info p{
     font-size:.92rem;
     color:var(--cinza);
     line-height:1.5;
     margin:0;
   }
 
-  .evento-seta{
+  .noticia-seta{
     flex-shrink:0;
     width:44px;height:44px;
     border-radius:50%;
@@ -352,7 +352,7 @@
     display:grid;place-items:center;
     transition:.4s var(--ease);
   }
-  .evento-card:hover .evento-seta{
+  .noticia-card:hover .noticia-seta{
     background:var(--preto);
     color:var(--amarelo);
     transform:translateX(4px);
@@ -451,29 +451,29 @@
     .promo-cta{padding:55px 20px;}
     .promo-cta .btn-cta{padding:16px 36px;font-size:.96rem;}
 
-    /* Eventos no mobile: empilha vertical */
-    .evento-mini{padding:50px 20px;}
-    .evento-card{
+    /* Notícias no mobile: empilha vertical */
+    .noticia-mini{padding:50px 20px;}
+    .noticia-card{
       flex-direction:column;
       text-align:center;
       padding:18px;
       gap:16px;
     }
-    .evento-card::before{
+    .noticia-card::before{
       left:0;top:0;right:0;bottom:auto;
       width:auto;height:4px;
       transform:scaleX(0);transform-origin:left;
     }
-    .evento-card:hover::before{transform:scaleX(1);}
-    .evento-img{
+    .noticia-card:hover::before{transform:scaleX(1);}
+    .noticia-img{
       width:100%;height:180px;
     }
-    .evento-info{width:100%;}
-    .evento-seta{
+    .noticia-info{width:100%;}
+    .noticia-seta{
       width:40px;height:40px;
       transform:rotate(90deg);
     }
-    .evento-card:hover .evento-seta{
+    .noticia-card:hover .noticia-seta{
       transform:rotate(90deg) translateX(4px);
     }
 
@@ -552,20 +552,20 @@
     </div>
   </section>
 
-  <!-- ================= EVENTOS (mini bloco) ================= -->
-  <section class="evento-mini" id="eventos">
-    <a href="eventos.html" class="evento-card reveal" aria-label="Ver todos os eventos">
-      <div class="evento-img">
-        <img src="evento-destaque.jpg" alt="Evento da Unidade Polo">
+  <!-- ================= NOTÍCIAS (mini bloco) ================= -->
+  <section class="noticia-mini" id="noticias">
+    <a href="noticias.html" class="noticia-card reveal" aria-label="Ver todas as notícias">
+      <div class="noticia-img">
+        <img src="noticia-destaque.jpg" alt="Notícia da Unidade Polo">
       </div>
 
-      <div class="evento-info">
-        <span class="evento-tag">📅 Eventos</span>
-        <h3>Confira os próximos eventos da Unidade Polo</h3>
-        <p>Feiras, apresentações, formaturas e muito mais. Veja tudo o que acontece na nossa escola.</p>
+      <div class="noticia-info">
+        <span class="noticia-tag">📰 Notícias</span>
+        <h3>Fique por dentro do que acontece na Unidade Polo</h3>
+        <p>Novidades, conquistas, avisos e tudo o que movimenta a nossa escola.</p>
       </div>
 
-      <div class="evento-seta" aria-hidden="true">
+      <div class="noticia-seta" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <line x1="5" y1="12" x2="19" y2="12"></line>
           <polyline points="12 5 19 12 12 19"></polyline>
