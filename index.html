@@ -216,215 +216,263 @@
     .scroll-indicator{display:none;}
   }
 
-  /* ================= BANNER ROTATIVO DE MATRÍCULAS ================= */
+  /* ================= BANNER ROTATIVO ================= */
   .promo-carousel{
     position:relative;
+    overflow:hidden;
+    isolation:isolate;
+  }
+
+  .promo-slides-container{
     display:grid;
     grid-template-areas:"slide";
-    overflow:hidden;
-    text-align:center;
-    isolation:isolate;
   }
 
   .promo-slide{
     grid-area:slide;
-    padding:70px 26px;
+    padding:80px 60px 100px;
     display:flex;
     flex-direction:column;
     align-items:center;
     justify-content:center;
-    opacity:0;
-    pointer-events:none;
-    transition:opacity .8s ease;
+    text-align:center;
     text-decoration:none;
     color:inherit;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .6s ease, visibility .6s ease;
+    z-index:1;
+    position:relative;
   }
+  
   .promo-slide.active{
     opacity:1;
-    pointer-events:auto;
+    visibility:visible;
     z-index:2;
   }
 
   /* Temas de cores */
-  .promo-slide.slide-amarelo{ background:var(--amarelo); color:var(--preto); }
-  .promo-slide.slide-azul{ background:var(--azul); color:var(--branco); }
-  .promo-slide.slide-preto{ background:var(--preto); color:var(--branco); }
+  .slide-amarelo{ background:var(--amarelo); color:var(--preto); }
+  .slide-azul{ background:var(--azul); color:var(--branco); }
+  .slide-preto{ background:var(--preto); color:var(--branco); }
+
+  /* Blobs animados no fundo */
+  .slide-blob{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(60px);
+    z-index:-1;
+    opacity:0.3;
+    animation:floatBlob 8s infinite alternate ease-in-out;
+  }
+  .slide-amarelo .slide-blob{ background:var(--branco); }
+  .slide-azul .slide-blob{ background:var(--azul-claro); }
+  .slide-preto .slide-blob{ background:var(--azul-medio); }
+  .slide-blob.b1{ width:300px; height:300px; top:-100px; left:-100px; }
+  .slide-blob.b2{ width:250px; height:250px; bottom:-100px; right:-100px; animation-delay:-4s; }
+
+  @keyframes floatBlob{
+    0%{ transform:translate(0,0) scale(1); }
+    100%{ transform:translate(40px,30px) scale(1.1); }
+  }
+
+  /* Animação de entrada dos textos */
+  .promo-slide > *{ opacity:0; transform:translateY(25px); }
+  .promo-slide.active > *{ animation:slideUpFade .6s ease forwards; }
+  .promo-slide.active > .promo-icon{ animation-delay:0.1s; }
+  .promo-slide.active > .badge{ animation-delay:0.2s; }
+  .promo-slide.active > h2{ animation-delay:0.3s; }
+  .promo-slide.active > p{ animation-delay:0.4s; }
+  .promo-slide.active > .promo-info{ animation-delay:0.5s; }
+  .promo-slide.active > .promo-btn{ animation-delay:0.6s; }
+
+  @keyframes slideUpFade{
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  /* Ícone no topo */
+  .promo-icon{
+    width:70px; height:70px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:24px;
+  }
+  .promo-icon svg{ width:34px; height:34px; }
+  
+  .slide-amarelo .promo-icon{ background:rgba(10,13,20,.1); color:var(--preto); }
+  .slide-azul .promo-icon{ background:rgba(255,255,255,.15); color:var(--branco); }
+  .slide-preto .promo-icon{ background:rgba(255,255,255,.15); color:var(--branco); }
 
   /* Tag / Badge */
   .promo-slide .badge{
     display:inline-block;
-    padding:8px 20px;
-    border-radius:100px;
-    font-size:.75rem;
-    font-weight:800;
-    letter-spacing:.15em;
-    text-transform:uppercase;
-    margin-bottom:22px;
+    padding:8px 20px; border-radius:100px;
+    font-size:.75rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase;
+    margin-bottom:20px;
   }
   .slide-amarelo .badge{ background:var(--preto); color:var(--amarelo); }
-  .slide-azul .badge{ background:var(--amarelo); color:var(--preto); }
-  .slide-preto .badge{ background:var(--amarelo); color:var(--preto); }
+  .slide-azul .badge, .slide-preto .badge{ background:var(--amarelo); color:var(--preto); }
 
-  /* Títulos e textos */
   .promo-slide h2{
-    font-size:clamp(1.7rem,4.2vw,2.8rem);
-    font-weight:900;letter-spacing:-.02em;line-height:1.15;
-    margin-bottom:12px;
-    max-width:800px;
+    font-size:clamp(1.8rem,4.2vw,2.8rem);
+    font-weight:900; letter-spacing:-.02em; line-height:1.15;
+    margin-bottom:12px; max-width:800px;
   }
   .promo-slide > p{
-    font-size:clamp(.98rem,2vw,1.15rem);
-    font-weight:400;line-height:1.65;
-    max-width:700px;margin:0 auto 28px;
+    font-size:clamp(1rem,2vw,1.15rem);
+    font-weight:400; line-height:1.65;
+    max-width:700px; margin:0 auto 30px;
   }
   .slide-amarelo > p{ color:rgba(10,13,20,.75); }
   .slide-azul > p, .slide-preto > p{ color:rgba(255,255,255,.85); }
 
-  /* Grade de informações (Para quem / Período) */
+  /* Grade de informações */
   .promo-info{
-    display:flex;
-    gap:16px;
-    flex-wrap:wrap;
-    justify-content:center;
-    margin-bottom:36px;
-    width:100%;
-    max-width:700px;
+    display:flex; gap:16px; flex-wrap:wrap; justify-content:center;
+    margin-bottom:36px; width:100%; max-width:700px;
   }
   .info-box{
-    flex:1;
-    min-width:200px;
-    padding:16px 22px;
-    border-radius:var(--r-md);
+    flex:1; min-width:220px;
+    padding:16px 22px; border-radius:var(--r-md);
     text-align:left;
   }
   .slide-amarelo .info-box{ background:rgba(255,255,255,.4); }
   .slide-azul .info-box, .slide-preto .info-box{ background:rgba(255,255,255,.12); }
 
   .info-box strong{
-    display:block;
-    font-size:.78rem;
-    text-transform:uppercase;
-    letter-spacing:.08em;
-    margin-bottom:6px;
-    opacity:.8;
+    display:block; font-size:.78rem; text-transform:uppercase;
+    letter-spacing:.08em; margin-bottom:6px; opacity:.8;
   }
   .info-box span{
-    font-size:1.05rem;
-    font-weight:700;
-    line-height:1.3;
-    display:block;
+    font-size:1.05rem; font-weight:700; line-height:1.3; display:block;
   }
-  /* Destaque para data alterada */
   .slide-azul .info-box .data-alterada{ color:var(--amarelo); }
 
   /* Botão de ação */
   .promo-btn{
-    display:inline-flex;
-    align-items:center;
-    gap:12px;
-    padding:18px 46px;
-    border-radius:100px;
-    font-weight:700;
-    font-size:1.02rem;
+    display:inline-flex; align-items:center; gap:12px;
+    padding:18px 46px; border-radius:100px;
+    font-weight:700; font-size:1.02rem;
     transition:.4s var(--ease);
     box-shadow:0 10px 25px rgba(0,0,0,.15);
   }
   .slide-amarelo .promo-btn{ background:var(--preto); color:var(--amarelo); }
-  .slide-azul .promo-btn{ background:var(--amarelo); color:var(--preto); }
-  .slide-preto .promo-btn{ background:var(--amarelo); color:var(--preto); }
+  .slide-azul .promo-btn, .slide-preto .promo-btn{ background:var(--amarelo); color:var(--preto); }
   
   .promo-btn svg{ transition:transform .4s var(--ease); }
   .promo-slide:hover .promo-btn{ transform:scale(1.03); }
   .promo-slide:hover .promo-btn svg{ transform:translateX(5px); }
 
+  /* Controles (Setas) */
+  .promo-nav{
+    position:absolute;
+    top:50%; transform:translateY(-50%);
+    z-index:10;
+    width:52px; height:52px;
+    border-radius:50%;
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.3);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    transition:.3s var(--ease);
+  }
+  .promo-nav:hover{
+    background:rgba(255,255,255,.35);
+    transform:translateY(-50%) scale(1.1);
+  }
+  .promo-nav.prev{ left:24px; }
+  .promo-nav.next{ right:24px; }
+
+  /* Ajuste de cor das setas quando o slide for amarelo */
+  .promo-carousel.theme-amarelo .promo-nav{
+    background:rgba(0,0,0,.08);
+    border-color:rgba(0,0,0,.15);
+    color:var(--preto);
+  }
+  .promo-carousel.theme-amarelo .promo-nav:hover{
+    background:rgba(0,0,0,.2);
+  }
+
+  /* Indicadores (Bolinhas) */
+  .promo-dots{
+    position:absolute;
+    bottom:28px; left:50%; transform:translateX(-50%);
+    z-index:10;
+    display:flex; gap:8px;
+  }
+  .promo-dot{
+    width:10px; height:10px; border-radius:50%;
+    border:none; background:rgba(255,255,255,.4);
+    cursor:pointer; transition:.3s var(--ease);
+    padding:0;
+  }
+  .promo-dot.active{
+    background:var(--amarelo);
+    transform:scale(1.2);
+    width:28px; border-radius:10px;
+  }
+  .promo-carousel.theme-amarelo .promo-dot{ background:rgba(0,0,0,.2); }
+  .promo-carousel.theme-amarelo .promo-dot.active{ background:var(--preto); }
+
   /* ================= MINI BLOCOS ================= */
   .mini-section{
-    max-width:1180px;
-    margin:0 auto;
-    padding:40px 26px;
+    max-width:1180px; margin:0 auto; padding:40px 26px;
   }
   .mini-section:first-of-type{padding-top:70px;}
   .mini-section:last-of-type{padding-bottom:70px;}
 
   .mini-card{
-    display:flex;
-    align-items:center;
-    gap:24px;
-    background:var(--branco);
-    border:1px solid var(--borda);
-    border-radius:var(--r-md);
-    padding:20px;
-    text-decoration:none;
-    color:inherit;
-    transition:.4s var(--ease);
-    position:relative;
-    overflow:hidden;
+    display:flex; align-items:center; gap:24px;
+    background:var(--branco); border:1px solid var(--borda);
+    border-radius:var(--r-md); padding:20px;
+    text-decoration:none; color:inherit;
+    transition:.4s var(--ease); position:relative; overflow:hidden;
   }
   .mini-card::before{
-    content:'';position:absolute;left:0;top:0;bottom:0;width:5px;
-    background:var(--amarelo);
-    transform:scaleY(0);transform-origin:top;
+    content:''; position:absolute; left:0; top:0; bottom:0; width:5px;
+    background:var(--amarelo); transform:scaleY(0); transform-origin:top;
     transition:transform .4s var(--ease);
   }
   .mini-card:hover{
-    transform:translateY(-4px);
-    box-shadow:var(--sh-md);
-    border-color:transparent;
+    transform:translateY(-4px); box-shadow:var(--sh-md); border-color:transparent;
   }
   .mini-card:hover::before{transform:scaleY(1);}
 
   .mini-img{
-    flex-shrink:0;
-    width:140px;height:110px;
-    border-radius:var(--r-sm);
-    overflow:hidden;
-    position:relative;
+    flex-shrink:0; width:140px; height:110px;
+    border-radius:var(--r-sm); overflow:hidden; position:relative;
   }
   .mini-img img{
-    width:100%;height:100%;
-    object-fit:cover;
-    transition:.5s var(--ease);
+    width:100%; height:100%; object-fit:cover; transition:.5s var(--ease);
   }
   .mini-card:hover .mini-img img{transform:scale(1.08);}
 
-  .mini-info{flex:1;min-width:0;}
+  .mini-info{flex:1; min-width:0;}
 
   .mini-tag{
-    display:inline-block;
-    font-size:.68rem;font-weight:700;
-    letter-spacing:.15em;text-transform:uppercase;
-    color:var(--azul-medio);
-    background:rgba(21,101,192,.10);
-    padding:5px 12px;border-radius:100px;
-    margin-bottom:10px;
+    display:inline-block; font-size:.68rem; font-weight:700;
+    letter-spacing:.15em; text-transform:uppercase;
+    color:var(--azul-medio); background:rgba(21,101,192,.10);
+    padding:5px 12px; border-radius:100px; margin-bottom:10px;
   }
   .mini-info h3{
-    font-size:clamp(1.1rem,2.2vw,1.35rem);
-    font-weight:700;
-    line-height:1.3;
-    color:var(--preto);
-    margin-bottom:8px;
+    font-size:clamp(1.1rem,2.2vw,1.35rem); font-weight:700;
+    line-height:1.3; color:var(--preto); margin-bottom:8px;
   }
   .mini-info p{
-    font-size:.92rem;
-    color:var(--cinza);
-    line-height:1.5;
-    margin:0;
+    font-size:.92rem; color:var(--cinza); line-height:1.5; margin:0;
   }
 
   .mini-seta{
-    flex-shrink:0;
-    width:44px;height:44px;
-    border-radius:50%;
-    background:var(--amarelo);
-    color:var(--preto);
-    display:grid;place-items:center;
-    transition:.4s var(--ease);
+    flex-shrink:0; width:44px; height:44px; border-radius:50%;
+    background:var(--amarelo); color:var(--preto);
+    display:grid; place-items:center; transition:.4s var(--ease);
   }
   .mini-card:hover .mini-seta{
-    background:var(--preto);
-    color:var(--amarelo);
-    transform:translateX(4px);
+    background:var(--preto); color:var(--amarelo); transform:translateX(4px);
   }
 
   .mini-card.noticias .mini-tag{ color:var(--azul-medio); background:rgba(21,101,192,.10); }
@@ -433,77 +481,57 @@
 
   /* ================= RODAPÉ ================= */
   footer{
-    background:#070d1c;
-    color:var(--branco);
-    padding:70px 26px 26px;
-    position:relative;
-    overflow:hidden;
+    background:#070d1c; color:var(--branco); padding:70px 26px 26px;
+    position:relative; overflow:hidden;
   }
   footer::before{
-    content:'';position:absolute;top:0;left:0;right:0;height:4px;
+    content:''; position:absolute; top:0; left:0; right:0; height:4px;
     background:var(--amarelo);
   }
 
   .footer-content{
-    display:grid;
-    grid-template-columns:1.4fr 1fr 1fr 1fr;
-    gap:40px;
-    max-width:1180px;margin:0 auto 50px;
+    display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:40px; max-width:1180px; margin:0 auto 50px;
   }
-
-  .footer-brand img{width:56px;margin-bottom:18px;}
+  .footer-brand img{width:56px; margin-bottom:18px;}
   .footer-brand p{
-    font-size:.92rem;line-height:1.75;
-    color:rgba(255,255,255,.58);
-    max-width:280px;
+    font-size:.92rem; line-height:1.75;
+    color:rgba(255,255,255,.58); max-width:280px;
   }
   .footer-brand .fundacao{
-    font-size:.84rem;
-    color:var(--amarelo);
-    font-weight:700;
-    margin-top:14px;
-    letter-spacing:.04em;
+    font-size:.84rem; color:var(--amarelo);
+    font-weight:700; margin-top:14px; letter-spacing:.04em;
   }
 
   .footer-col h4{
-    font-size:.84rem;font-weight:700;
-    letter-spacing:.14em;text-transform:uppercase;
-    color:var(--amarelo);
-    margin-bottom:20px;
+    font-size:.84rem; font-weight:700; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--amarelo); margin-bottom:20px;
   }
-  .footer-col a,
-  .footer-col p{
-    display:block;
-    font-size:.94rem;
-    color:rgba(255,255,255,.65);
-    margin-bottom:11px;
-    transition:.3s var(--ease);
+  .footer-col a, .footer-col p{
+    display:block; font-size:.94rem; color:rgba(255,255,255,.65);
+    margin-bottom:11px; transition:.3s var(--ease);
   }
-  .footer-col a:hover{
-    color:var(--amarelo);
-    transform:translateX(5px);
-  }
+  .footer-col a:hover{ color:var(--amarelo); transform:translateX(5px); }
 
   .footer-bottom{
-    max-width:1180px;margin:0 auto;
-    padding-top:26px;
+    max-width:1180px; margin:0 auto; padding-top:26px;
     border-top:1px solid rgba(255,255,255,.10);
-    display:flex;flex-wrap:wrap;gap:12px;
-    justify-content:space-between;align-items:center;
-    font-size:.88rem;color:rgba(255,255,255,.45);
+    display:flex; flex-wrap:wrap; gap:12px;
+    justify-content:space-between; align-items:center;
+    font-size:.88rem; color:rgba(255,255,255,.45);
   }
-  .footer-bottom strong{color:var(--amarelo);font-weight:700;}
+  .footer-bottom strong{color:var(--amarelo); font-weight:700;}
 
   /* ================= REVEAL ================= */
   .reveal{
-    opacity:0;transform:translateY(38px);
+    opacity:0; transform:translateY(38px);
     transition:opacity .85s var(--ease), transform .85s var(--ease);
   }
-  .reveal.visivel{opacity:1;transform:none;}
+  .reveal.visivel{opacity:1; transform:none;}
 
   /* ================= RESPONSIVO ================= */
   @media (max-width:1000px){
-    .footer-content{grid-template-columns:1fr 1fr;gap:34px;}
+    .footer-content{grid-template-columns:1fr 1fr; gap:34px;}
   }
 
   @media (max-width:640px){
@@ -511,22 +539,26 @@
     #splash img{width:320px;}
 
     .hero{
-      min-height:100vh;
-      min-height:100svh;
+      min-height:100vh; min-height:100svh;
       padding:90px 20px 90px;
     }
-    .hero-badge{font-size:.82rem;padding:11px 24px;gap:9px;margin-bottom:26px;}
-    .hero h1{font-size:clamp(2.4rem, 10vw, 3.4rem);margin-bottom:22px;}
-    .hero p{font-size:clamp(1.05rem,4.5vw,1.25rem);margin-bottom:36px;}
-    .hero-actions{flex-direction:column;align-items:stretch;gap:14px;}
-    .hero-actions .btn{justify-content:center;padding:18px 34px;font-size:1.02rem;}
+    .hero-badge{font-size:.82rem; padding:11px 24px; gap:9px; margin-bottom:26px;}
+    .hero h1{font-size:clamp(2.4rem, 10vw, 3.4rem); margin-bottom:22px;}
+    .hero p{font-size:clamp(1.05rem,4.5vw,1.25rem); margin-bottom:36px;}
+    .hero-actions{flex-direction:column; align-items:stretch; gap:14px;}
+    .hero-actions .btn{justify-content:center; padding:18px 34px; font-size:1.02rem;}
 
-    /* Banner Rotativo no Mobile */
-    .promo-slide{padding:50px 20px;}
+    /* Banner no mobile */
+    .promo-slide{padding:60px 20px 80px;}
     .promo-slide h2{font-size:clamp(1.5rem, 6vw, 2rem);}
-    .promo-info{flex-direction:column;gap:12px;}
+    .promo-info{flex-direction:column; gap:12px;}
     .info-box{padding:14px 18px;}
-    .promo-btn{width:100%;justify-content:center;padding:16px 24px;}
+    .promo-btn{width:100%; justify-content:center; padding:16px 24px;}
+    
+    .promo-nav{width:40px; height:40px;}
+    .promo-nav.prev{left:10px;}
+    .promo-nav.next{right:10px;}
+    .promo-dot.active{width:20px;}
 
     /* Mini blocos no mobile */
     .mini-section{padding:26px 20px;}
@@ -534,40 +566,33 @@
     .mini-section:last-of-type{padding-bottom:50px;}
 
     .mini-card{
-      flex-direction:column;
-      text-align:center;
-      padding:18px;
-      gap:16px;
+      flex-direction:column; text-align:center; padding:18px; gap:16px;
     }
     .mini-card::before{
-      left:0;top:0;right:0;bottom:auto;
-      width:auto;height:4px;
-      transform:scaleX(0);transform-origin:left;
+      left:0; top:0; right:0; bottom:auto; width:auto; height:4px;
+      transform:scaleX(0); transform-origin:left;
     }
     .mini-card:hover::before{transform:scaleX(1);}
-    .mini-img{ width:100%;height:180px; }
+    .mini-img{width:100%; height:180px;}
     .mini-info{width:100%;}
     .mini-seta{
-      width:40px;height:40px;
-      transform:rotate(90deg);
+      width:40px; height:40px; transform:rotate(90deg);
     }
     .mini-card:hover .mini-seta{
       transform:rotate(90deg) translateX(4px);
     }
 
     footer{padding:50px 20px 22px;}
-    .footer-content{grid-template-columns:1fr;gap:30px;}
-    .footer-bottom{justify-content:center;text-align:center;}
+    .footer-content{grid-template-columns:1fr; gap:30px;}
+    .footer-bottom{justify-content:center; text-align:center;}
   }
 
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{
-      animation-duration:.01ms !important;
-      animation-iteration-count:1 !important;
-      transition-duration:.01ms !important;
-      scroll-behavior:auto !important;
+      animation-duration:.01ms !important; animation-iteration-count:1 !important;
+      transition-duration:.01ms !important; scroll-behavior:auto !important;
     }
-    .reveal{opacity:1;transform:none;}
+    .reveal{opacity:1; transform:none;}
   }
 </style>
 </head>
@@ -588,7 +613,6 @@
     <div class="hero-bg" id="heroBanner">
       <div class="slide active" style="background-image:url('Entrada do Colégio Estadual Unidade Polo.png')"></div>
     </div>
-
     <div class="hero-overlay"></div>
 
     <div class="hero-content">
@@ -614,80 +638,143 @@
     </a>
   </section>
 
-  <!-- ================= BANNER ROTATIVO DE MATRÍCULAS ================= -->
-  <section class="promo-carousel" id="matricula">
+  <!-- ================= BANNER ROTATIVO ================= -->
+  <section class="promo-carousel theme-amarelo" id="matricula">
     
-    <!-- Slide 1: Rematrícula -->
-    <a href="https://www.areadoaluno.seed.pr.gov.br/servicosaoaluno/pages/publico/login.jsf?dswid=-763" target="_blank" rel="noopener" class="promo-slide slide-amarelo active">
-      <span class="badge">Matrículas e Rematrículas 2027</span>
-      <h2>Rematrícula na mesma escola</h2>
-      <p>Continue na sua escola em 2027.</p>
-      <div class="promo-info">
-        <div class="info-box">
-          <strong>Para quem</strong>
-          <span>Estudantes já matriculados na rede estadual em 2026.</span>
+    <div class="promo-slides-container">
+      <!-- Slide 1: Rematrícula -->
+      <a href="https://www.areadoaluno.seed.pr.gov.br/servicosaoaluno/pages/publico/login.jsf?dswid=-763" target="_blank" rel="noopener" class="promo-slide slide-amarelo active">
+        <div class="slide-blob b1"></div>
+        <div class="slide-blob b2"></div>
+        
+        <div class="promo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
         </div>
-        <div class="info-box">
-          <strong>Período</strong>
-          <span>09 a 22/11/2026</span>
+        
+        <span class="badge">Matrículas e Rematrículas 2027</span>
+        <h2>Rematrícula na mesma escola</h2>
+        <p>Continue na sua escola em 2027.</p>
+        
+        <div class="promo-info">
+          <div class="info-box">
+            <strong>Para quem</strong>
+            <span>Estudantes já matriculados na rede estadual em 2026.</span>
+          </div>
+          <div class="info-box">
+            <strong>Período</strong>
+            <span>09 a 22/11/2026</span>
+          </div>
         </div>
-      </div>
-      <div class="promo-btn">
-        Acessar Área do Aluno
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
-      </div>
-    </a>
 
-    <!-- Slide 2: EJA -->
-    <a href="https://www.areadoaluno.seed.pr.gov.br/servicosaoaluno/pages/publico/login.jsf?dswid=-763" target="_blank" rel="noopener" class="promo-slide slide-azul">
-      <span class="badge">Matrículas e Rematrículas 2027</span>
-      <h2>EJA – intenção de matrícula</h2>
-      <p>Manifeste seu interesse na EJA 2027.</p>
-      <div class="promo-info">
-        <div class="info-box">
-          <strong>Para quem</strong>
-          <span>Estudantes da Educação de Jovens e Adultos (EJA).</span>
+        <div class="promo-btn">
+          Acessar Área do Aluno
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
         </div>
-        <div class="info-box">
-          <strong>Período (Alterado)</strong>
-          <span class="data-alterada">09 a 11/12/2026</span>
-        </div>
-      </div>
-      <div class="promo-btn">
-        Acessar Área do Aluno
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
-      </div>
-    </a>
+      </a>
 
-    <!-- Slide 3: Matrícula Inicial e Ed. Profissional -->
-    <a href="https://www.areadoaluno.seed.pr.gov.br/servicosaoaluno/pages/publico/login.jsf?dswid=-763" target="_blank" rel="noopener" class="promo-slide slide-preto">
-      <span class="badge">Matrículas e Rematrículas 2027</span>
-      <h2>Matrícula inicial e dos classificados</h2>
-      <p>Para 6º ano do Ensino Fundamental, 1ª série do Ensino Médio e estudantes classificados na Educação Profissional.</p>
-      <div class="promo-info">
-        <div class="info-box">
-          <strong>Para quem</strong>
-          <span>Ingressantes no 6º ano do EF ou 1ª série do EM em 2027 e classificados na Ed. Profissional.</span>
+      <!-- Slide 2: EJA -->
+      <a href="https://www.areadoaluno.seed.pr.gov.br/servicosaoaluno/pages/publico/login.jsf?dswid=-763" target="_blank" rel="noopener" class="promo-slide slide-azul">
+        <div class="slide-blob b1"></div>
+        <div class="slide-blob b2"></div>
+
+        <div class="promo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
         </div>
-        <div class="info-box">
-          <strong>Período</strong>
-          <span>23/11 a 04/12/2026</span>
+
+        <span class="badge">Matrículas e Rematrículas 2027</span>
+        <h2>EJA – intenção de matrícula</h2>
+        <p>Manifeste seu interesse na EJA 2027.</p>
+        
+        <div class="promo-info">
+          <div class="info-box">
+            <strong>Para quem</strong>
+            <span>Estudantes da Educação de Jovens e Adultos (EJA).</span>
+          </div>
+          <div class="info-box">
+            <strong>Período (Alterado)</strong>
+            <span class="data-alterada">09 a 11/12/2026</span>
+          </div>
         </div>
-      </div>
-      <div class="promo-btn">
-        Acessar Área do Aluno
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
-      </div>
-    </a>
+
+        <div class="promo-btn">
+          Acessar Área do Aluno
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </div>
+      </a>
+
+      <!-- Slide 3: Matrícula Inicial e Ed. Profissional -->
+      <a href="https://www.areadoaluno.seed.pr.gov.br/servicosaoaluno/pages/publico/login.jsf?dswid=-763" target="_blank" rel="noopener" class="promo-slide slide-preto">
+        <div class="slide-blob b1"></div>
+        <div class="slide-blob b2"></div>
+
+        <div class="promo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+        </div>
+
+        <span class="badge">Matrículas e Rematrículas 2027</span>
+        <h2>Matrícula inicial e dos classificados</h2>
+        <p>Para 6º ano do Ensino Fundamental, 1ª série do Ensino Médio e estudantes classificados na Educação Profissional.</p>
+        
+        <div class="promo-info">
+          <div class="info-box">
+            <strong>Para quem</strong>
+            <span>Ingressantes no 6º ano do EF ou 1ª série do EM em 2027 e classificados na Ed. Profissional.</span>
+          </div>
+          <div class="info-box">
+            <strong>Período</strong>
+            <span>23/11 a 04/12/2026</span>
+          </div>
+        </div>
+
+        <div class="promo-btn">
+          Acessar Área do Aluno
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </div>
+      </a>
+    </div>
+
+    <!-- Setas de Navegação -->
+    <button class="promo-nav prev" aria-label="Slide anterior">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <button class="promo-nav next" aria-label="Próximo slide">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+
+    <!-- Bolinhas Indicadoras -->
+    <div class="promo-dots">
+      <button class="promo-dot active" aria-label="Ir para o slide 1"></button>
+      <button class="promo-dot" aria-label="Ir para o slide 2"></button>
+      <button class="promo-dot" aria-label="Ir para o slide 3"></button>
+    </div>
 
   </section>
 
@@ -793,18 +880,84 @@
     }, 3000);
   });
 
-  /* ---------- Banner Rotativo ---------- */
-  (function iniciarPromoBanner(){
-    const slides = document.querySelectorAll('.promo-slide');
-    if (slides.length < 2) return;
+  /* ==========================================
+     CONTROLE DO BANNER ROTATIVO
+  ========================================== */
+  const slides = document.querySelectorAll('.promo-slide');
+  const dots = document.querySelectorAll('.promo-dot');
+  const carousel = document.querySelector('.promo-carousel');
+  const prevBtn = document.querySelector('.promo-nav.prev');
+  const nextBtn = document.querySelector('.promo-nav.next');
 
-    let idx = 0;
-    setInterval(() => {
-      slides[idx].classList.remove('active');
-      idx = (idx + 1) % slides.length;
-      slides[idx].classList.add('active');
-    }, 5000); // Troca a cada 5 segundos
-  })();
+  let currentIndex = 0;
+  const totalSlides = slides.length;
+  let slideInterval;
+  const intervalTime = 8000; // 8 segundos
+
+  function goToSlide(index) {
+    // Desativa todos
+    slides.forEach(s => s.classList.remove('active'));
+    dots.forEach(d => d.classList.remove('active'));
+    
+    // Ativa o atual
+    slides[index].classList.add('active');
+    dots[index].classList.add('active');
+    
+    // Atualiza o tema (cor das setas e bolinhas)
+    carousel.classList.remove('theme-amarelo', 'theme-azul', 'theme-preto');
+    if (index === 0) carousel.classList.add('theme-amarelo');
+    else if (index === 1) carousel.classList.add('theme-azul');
+    else carousel.classList.add('theme-preto');
+  }
+
+  function nextSlide() {
+    currentIndex = (currentIndex + 1) % totalSlides;
+    goToSlide(currentIndex);
+  }
+
+  function prevSlide() {
+    currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+    goToSlide(currentIndex);
+  }
+
+  function startAutoPlay() {
+    stopAutoPlay(); // Limpa qualquer timer anterior
+    slideInterval = setInterval(nextSlide, intervalTime);
+  }
+
+  function stopAutoPlay() {
+    clearInterval(slideInterval);
+  }
+
+  // Eventos de clique (Setas)
+  nextBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    nextSlide();
+    startAutoPlay(); // Reinicia o tempo
+  });
+
+  prevBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    prevSlide();
+    startAutoPlay(); // Reinicia o tempo
+  });
+
+  // Eventos de clique (Bolinhas)
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', (e) => {
+      e.preventDefault();
+      currentIndex = index;
+      goToSlide(currentIndex);
+      startAutoPlay();
+    });
+  });
+
+  // Pausa o banner quando o mouse está em cima (Boa prática de UX)
+  carousel.addEventListener('mouseenter', stopAutoPlay);
+  carousel.addEventListener('mouseleave', startAutoPlay);
+
+  // Inicia o autoplay
+  startAutoPlay();
 
   /* ---------- Reveal on scroll ---------- */
   const io = new IntersectionObserver((entradas) => {
