@@ -216,62 +216,128 @@
     .scroll-indicator{display:none;}
   }
 
-  /* ================= PROMO (matrículas) ================= */
-  .promo-cta{
-    position:relative;overflow:hidden;
-    background:var(--amarelo);
-    padding:70px 26px;
+  /* ================= BANNER ROTATIVO DE MATRÍCULAS ================= */
+  .promo-carousel{
+    position:relative;
+    display:grid;
+    grid-template-areas:"slide";
+    overflow:hidden;
     text-align:center;
     isolation:isolate;
   }
-  .promo-cta::before,
-  .promo-cta::after{
-    content:'';position:absolute;border-radius:50%;z-index:-1;
-    background:rgba(255,255,255,.35);
-    filter:blur(2px);
-  }
-  .promo-cta::before{width:280px;height:280px;top:-140px;left:-90px;}
-  .promo-cta::after{width:320px;height:320px;bottom:-170px;right:-100px;background:rgba(13,71,161,.10);filter:blur(4px);}
 
-  .promo-cta .tag-cta{
+  .promo-slide{
+    grid-area:slide;
+    padding:70px 26px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .8s ease;
+    text-decoration:none;
+    color:inherit;
+  }
+  .promo-slide.active{
+    opacity:1;
+    pointer-events:auto;
+    z-index:2;
+  }
+
+  /* Temas de cores */
+  .promo-slide.slide-amarelo{ background:var(--amarelo); color:var(--preto); }
+  .promo-slide.slide-azul{ background:var(--azul); color:var(--branco); }
+  .promo-slide.slide-preto{ background:var(--preto); color:var(--branco); }
+
+  /* Tag / Badge */
+  .promo-slide .badge{
     display:inline-block;
-    background:var(--preto);color:var(--amarelo);
-    font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
-    padding:9px 20px;border-radius:100px;margin-bottom:20px;
-    animation:pulsarTag 2s ease-in-out infinite;
+    padding:8px 20px;
+    border-radius:100px;
+    font-size:.75rem;
+    font-weight:800;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    margin-bottom:22px;
   }
-  @keyframes pulsarTag{
-    0%,100%{transform:scale(1);}
-    50%{transform:scale(1.05);}
-  }
-  .promo-cta h2{
-    font-size:clamp(1.7rem,4.2vw,2.6rem);
-    font-weight:900;letter-spacing:-.02em;line-height:1.15;
-    color:var(--preto);margin-bottom:14px;
-  }
-  .promo-cta p{
-    font-size:clamp(.98rem,2vw,1.12rem);
-    color:rgba(10,13,20,.75);
-    font-weight:400;line-height:1.65;
-    max-width:600px;margin:0 auto 32px;
-  }
-  .promo-cta .btn-cta{
-    display:inline-flex;align-items:center;gap:12px;
-    background:var(--preto);color:var(--amarelo);
-    padding:18px 46px;border-radius:100px;
-    font-weight:700;font-size:1.02rem;
-    box-shadow:0 20px 40px rgba(10,13,20,.30);
-    transition:.4s var(--ease);
-  }
-  .promo-cta .btn-cta:hover{
-    background:var(--branco);color:var(--preto);
-    transform:translateY(-5px) scale(1.03);
-    box-shadow:0 28px 55px rgba(10,13,20,.35);
-  }
-  .promo-cta .btn-cta svg{transition:transform .4s var(--ease);}
-  .promo-cta .btn-cta:hover svg{transform:translateX(5px);}
+  .slide-amarelo .badge{ background:var(--preto); color:var(--amarelo); }
+  .slide-azul .badge{ background:var(--amarelo); color:var(--preto); }
+  .slide-preto .badge{ background:var(--amarelo); color:var(--preto); }
 
-  /* ================= MINI BLOCOS (Notícias / Cursos / Mais app) ================= */
+  /* Títulos e textos */
+  .promo-slide h2{
+    font-size:clamp(1.7rem,4.2vw,2.8rem);
+    font-weight:900;letter-spacing:-.02em;line-height:1.15;
+    margin-bottom:12px;
+    max-width:800px;
+  }
+  .promo-slide > p{
+    font-size:clamp(.98rem,2vw,1.15rem);
+    font-weight:400;line-height:1.65;
+    max-width:700px;margin:0 auto 28px;
+  }
+  .slide-amarelo > p{ color:rgba(10,13,20,.75); }
+  .slide-azul > p, .slide-preto > p{ color:rgba(255,255,255,.85); }
+
+  /* Grade de informações (Para quem / Período) */
+  .promo-info{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-bottom:36px;
+    width:100%;
+    max-width:700px;
+  }
+  .info-box{
+    flex:1;
+    min-width:200px;
+    padding:16px 22px;
+    border-radius:var(--r-md);
+    text-align:left;
+  }
+  .slide-amarelo .info-box{ background:rgba(255,255,255,.4); }
+  .slide-azul .info-box, .slide-preto .info-box{ background:rgba(255,255,255,.12); }
+
+  .info-box strong{
+    display:block;
+    font-size:.78rem;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    margin-bottom:6px;
+    opacity:.8;
+  }
+  .info-box span{
+    font-size:1.05rem;
+    font-weight:700;
+    line-height:1.3;
+    display:block;
+  }
+  /* Destaque para data alterada */
+  .slide-azul .info-box .data-alterada{ color:var(--amarelo); }
+
+  /* Botão de ação */
+  .promo-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    padding:18px 46px;
+    border-radius:100px;
+    font-weight:700;
+    font-size:1.02rem;
+    transition:.4s var(--ease);
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+  }
+  .slide-amarelo .promo-btn{ background:var(--preto); color:var(--amarelo); }
+  .slide-azul .promo-btn{ background:var(--amarelo); color:var(--preto); }
+  .slide-preto .promo-btn{ background:var(--amarelo); color:var(--preto); }
+  
+  .promo-btn svg{ transition:transform .4s var(--ease); }
+  .promo-slide:hover .promo-btn{ transform:scale(1.03); }
+  .promo-slide:hover .promo-btn svg{ transform:translateX(5px); }
+
+  /* ================= MINI BLOCOS ================= */
   .mini-section{
     max-width:1180px;
     margin:0 auto;
@@ -361,19 +427,9 @@
     transform:translateX(4px);
   }
 
-  /* Cores por categoria (toque sutil) */
-  .mini-card.noticias .mini-tag{
-    color:var(--azul-medio);
-    background:rgba(21,101,192,.10);
-  }
-  .mini-card.cursos .mini-tag{
-    color:#7a5b00;
-    background:rgba(255,193,7,.25);
-  }
-  .mini-card.app .mini-tag{
-    color:#0b6b3a;
-    background:rgba(34,197,94,.15);
-  }
+  .mini-card.noticias .mini-tag{ color:var(--azul-medio); background:rgba(21,101,192,.10); }
+  .mini-card.cursos .mini-tag{ color:#7a5b00; background:rgba(255,193,7,.25); }
+  .mini-card.app .mini-tag{ color:#0b6b3a; background:rgba(34,197,94,.15); }
 
   /* ================= RODAPÉ ================= */
   footer{
@@ -465,10 +521,14 @@
     .hero-actions{flex-direction:column;align-items:stretch;gap:14px;}
     .hero-actions .btn{justify-content:center;padding:18px 34px;font-size:1.02rem;}
 
-    .promo-cta{padding:55px 20px;}
-    .promo-cta .btn-cta{padding:16px 36px;font-size:.96rem;}
+    /* Banner Rotativo no Mobile */
+    .promo-slide{padding:50px 20px;}
+    .promo-slide h2{font-size:clamp(1.5rem, 6vw, 2rem);}
+    .promo-info{flex-direction:column;gap:12px;}
+    .info-box{padding:14px 18px;}
+    .promo-btn{width:100%;justify-content:center;padding:16px 24px;}
 
-    /* Mini blocos no mobile: empilha vertical */
+    /* Mini blocos no mobile */
     .mini-section{padding:26px 20px;}
     .mini-section:first-of-type{padding-top:50px;}
     .mini-section:last-of-type{padding-bottom:50px;}
@@ -485,9 +545,7 @@
       transform:scaleX(0);transform-origin:left;
     }
     .mini-card:hover::before{transform:scaleX(1);}
-    .mini-img{
-      width:100%;height:180px;
-    }
+    .mini-img{ width:100%;height:180px; }
     .mini-info{width:100%;}
     .mini-seta{
       width:40px;height:40px;
@@ -556,20 +614,81 @@
     </a>
   </section>
 
-  <!-- ================= PROPAGANDA / MATRÍCULAS ================= -->
-  <section class="promo-cta" id="matricula">
-    <div class="reveal">
-      <span class="tag-cta">Matrículas abertas</span>
-      <h2>Pronto para fazer parte?</h2>
-      <p>Matrículas abertas para o Curso Técnico em Desenvolvimento de Sistemas.</p>
-      <a href="mailto:apsunidadepolo@seed.pr.gov.br" class="btn-cta">
-        Falar com a Escola
+  <!-- ================= BANNER ROTATIVO DE MATRÍCULAS ================= -->
+  <section class="promo-carousel" id="matricula">
+    
+    <!-- Slide 1: Rematrícula -->
+    <a href="https://www.areadoaluno.seed.pr.gov.br/servicosaoaluno/pages/publico/login.jsf?dswid=-763" target="_blank" rel="noopener" class="promo-slide slide-amarelo active">
+      <span class="badge">Matrículas e Rematrículas 2027</span>
+      <h2>Rematrícula na mesma escola</h2>
+      <p>Continue na sua escola em 2027.</p>
+      <div class="promo-info">
+        <div class="info-box">
+          <strong>Para quem</strong>
+          <span>Estudantes já matriculados na rede estadual em 2026.</span>
+        </div>
+        <div class="info-box">
+          <strong>Período</strong>
+          <span>09 a 22/11/2026</span>
+        </div>
+      </div>
+      <div class="promo-btn">
+        Acessar Área do Aluno
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <line x1="5" y1="12" x2="19" y2="12"></line>
           <polyline points="12 5 19 12 12 19"></polyline>
         </svg>
-      </a>
-    </div>
+      </div>
+    </a>
+
+    <!-- Slide 2: EJA -->
+    <a href="https://www.areadoaluno.seed.pr.gov.br/servicosaoaluno/pages/publico/login.jsf?dswid=-763" target="_blank" rel="noopener" class="promo-slide slide-azul">
+      <span class="badge">Matrículas e Rematrículas 2027</span>
+      <h2>EJA – intenção de matrícula</h2>
+      <p>Manifeste seu interesse na EJA 2027.</p>
+      <div class="promo-info">
+        <div class="info-box">
+          <strong>Para quem</strong>
+          <span>Estudantes da Educação de Jovens e Adultos (EJA).</span>
+        </div>
+        <div class="info-box">
+          <strong>Período (Alterado)</strong>
+          <span class="data-alterada">09 a 11/12/2026</span>
+        </div>
+      </div>
+      <div class="promo-btn">
+        Acessar Área do Aluno
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </div>
+    </a>
+
+    <!-- Slide 3: Matrícula Inicial e Ed. Profissional -->
+    <a href="https://www.areadoaluno.seed.pr.gov.br/servicosaoaluno/pages/publico/login.jsf?dswid=-763" target="_blank" rel="noopener" class="promo-slide slide-preto">
+      <span class="badge">Matrículas e Rematrículas 2027</span>
+      <h2>Matrícula inicial e dos classificados</h2>
+      <p>Para 6º ano do Ensino Fundamental, 1ª série do Ensino Médio e estudantes classificados na Educação Profissional.</p>
+      <div class="promo-info">
+        <div class="info-box">
+          <strong>Para quem</strong>
+          <span>Ingressantes no 6º ano do EF ou 1ª série do EM em 2027 e classificados na Ed. Profissional.</span>
+        </div>
+        <div class="info-box">
+          <strong>Período</strong>
+          <span>23/11 a 04/12/2026</span>
+        </div>
+      </div>
+      <div class="promo-btn">
+        Acessar Área do Aluno
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </div>
+    </a>
+
   </section>
 
   <!-- ================= NOTÍCIAS ================= -->
@@ -578,13 +697,11 @@
       <div class="mini-img">
         <img src="noticia-destaque.jpg" alt="Notícia da Unidade Polo">
       </div>
-
       <div class="mini-info">
         <span class="mini-tag">📰 Notícias</span>
         <h3>Fique por dentro do que acontece na Unidade Polo</h3>
         <p>Novidades, conquistas, avisos e tudo o que movimenta a nossa escola.</p>
       </div>
-
       <div class="mini-seta" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -600,13 +717,11 @@
       <div class="mini-img">
         <img src="curso-destaque.jpg" alt="Curso da Unidade Polo">
       </div>
-
       <div class="mini-info">
         <span class="mini-tag">🎓 Cursos</span>
         <h3>Conheça nossos cursos e formações</h3>
         <p>Ensino de qualidade com foco no Curso Técnico em Desenvolvimento de Sistemas.</p>
       </div>
-
       <div class="mini-seta" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -622,13 +737,11 @@
       <div class="mini-img">
         <img src="app-destaque.jpg" alt="Aplicativo da Unidade Polo">
       </div>
-
       <div class="mini-info">
         <span class="mini-tag">📱 Mais app</span>
         <h3>Tudo na palma da sua mão</h3>
         <p>Acesse informações, avisos e recursos da escola pelo aplicativo.</p>
       </div>
-
       <div class="mini-seta" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -646,20 +759,17 @@
         <p>Educação de excelência, ambiente acolhedor e estrutura completa para desenvolver todo o seu potencial.</p>
         <p class="fundacao">Fundado em 1974</p>
       </div>
-
       <div class="footer-col">
         <h4>📍 Endereço</h4>
         <p>Rua Pavão, 831</p>
         <p>Centro — Arapongas/PR</p>
         <p>CEP: 86700-215</p>
       </div>
-
       <div class="footer-col">
         <h4>📞 Contato</h4>
         <a href="tel:+554332744471">(43) 3274-4471</a>
         <a href="mailto:apsunidadepolo@seed.pr.gov.br">apsunidadepolo@seed.pr.gov.br</a>
       </div>
-
       <div class="footer-col">
         <h4>🔗 Redes Sociais</h4>
         <a href="#" target="_blank" rel="noopener">Instagram</a>
@@ -668,7 +778,6 @@
         <a href="#" target="_blank" rel="noopener">YouTube</a>
       </div>
     </div>
-
     <div class="footer-bottom">
       <span>© 2025 <strong>Unidade Polo</strong>. Todos os direitos reservados.</span>
       <span>Feito com dedicação para nossos alunos 💛</span>
@@ -678,12 +787,24 @@
 <script>
   window.addEventListener('load', () => {
     window.scrollTo(0, 0);
-
     setTimeout(() => {
       const splash = document.getElementById('splash');
       if (splash) splash.classList.add('hide');
     }, 3000);
   });
+
+  /* ---------- Banner Rotativo ---------- */
+  (function iniciarPromoBanner(){
+    const slides = document.querySelectorAll('.promo-slide');
+    if (slides.length < 2) return;
+
+    let idx = 0;
+    setInterval(() => {
+      slides[idx].classList.remove('active');
+      idx = (idx + 1) % slides.length;
+      slides[idx].classList.add('active');
+    }, 5000); // Troca a cada 5 segundos
+  })();
 
   /* ---------- Reveal on scroll ---------- */
   const io = new IntersectionObserver((entradas) => {
