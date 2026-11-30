@@ -216,34 +216,7 @@
     .scroll-indicator{display:none;}
   }
 
-  /* ================= ESTRUTURA ================= */
-  .bloco{
-    max-width:1180px;
-    margin:0 auto;
-    padding:100px 26px;
-  }
-  .cabecalho{text-align:center;margin-bottom:60px;}
-  .cabecalho .tag{
-    display:inline-block;
-    font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
-    color:var(--azul-medio);
-    background:rgba(21,101,192,.09);
-    padding:8px 18px;border-radius:100px;
-    margin-bottom:16px;
-  }
-  .cabecalho h2{
-    font-size:clamp(1.75rem,4vw,2.6rem);
-    font-weight:700;letter-spacing:-.01em;line-height:1.2;
-    color:var(--preto);
-  }
-  .cabecalho h2 span{color:var(--azul-medio);}
-  .cabecalho .linha{
-    width:66px;height:5px;border-radius:99px;
-    background:var(--amarelo);
-    margin:20px auto 0;
-  }
-
-  /* ================= PROMO (propaganda acima da história) ================= */
+  /* ================= PROMO (matrículas) ================= */
   .promo-cta{
     position:relative;overflow:hidden;
     background:var(--amarelo);
@@ -298,132 +271,91 @@
   .promo-cta .btn-cta svg{transition:transform .4s var(--ease);}
   .promo-cta .btn-cta:hover svg{transform:translateX(5px);}
 
-  /* ================= SOBRE ================= */
-  .sobre-wrap{
-    background:var(--cinza-claro);
-    border-top:1px solid var(--borda);
-    border-bottom:1px solid var(--borda);
+  /* ================= EVENTOS (mini bloco) ================= */
+  .evento-mini{
+    max-width:1180px;
+    margin:0 auto;
+    padding:60px 26px;
   }
-  .sobre-flex{
-    display:grid;
-    grid-template-columns:1fr 1.1fr;
-    gap:60px;align-items:center;
-    max-width:1180px;margin:0 auto;
-    padding:100px 26px;
-  }
-  .sobre-img-wrap{position:relative;}
-  .sobre-img-wrap::before{
-    content:'';position:absolute;inset:-18px -18px 26px 26px;
-    border:3px solid var(--amarelo);
-    border-radius:var(--r-lg);
-    z-index:0;
-  }
-  .sobre-img-wrap img{
-    position:relative;z-index:1;
-    width:100%;border-radius:var(--r-lg);
-    box-shadow:var(--sh-md);
-    transition:.6s var(--ease);
-  }
-  .sobre-img-wrap:hover img{transform:translateY(-6px) rotate(-.6deg);}
-
-  .sobre-txt .tag{
-    display:inline-block;
-    font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
-    color:var(--azul-medio);
-    background:rgba(21,101,192,.09);
-    padding:8px 18px;border-radius:100px;margin-bottom:18px;
-  }
-  .sobre-txt h3{
-    font-size:clamp(1.6rem,3.2vw,2.2rem);
-    font-weight:700;line-height:1.2;letter-spacing:-.01em;
-    margin-bottom:20px;
-  }
-  .sobre-txt h3 span{
-    box-shadow:inset 0 -0.35em 0 var(--amarelo);
-    padding:0 3px;
-  }
-  .sobre-txt p{
-    color:var(--cinza);
-    font-size:1rem;line-height:1.8;
-    margin-bottom:16px;
-  }
-
-  .destaque-curso{
-    position:relative;overflow:hidden;
-    margin-top:30px;
-    background:var(--azul);
-    color:#fff;
-    padding:28px 30px;
-    border-radius:var(--r-md);
-    box-shadow:0 22px 50px rgba(13,71,161,.30);
-    transition:.5s var(--ease);
-  }
-  .destaque-curso::before{
-    content:'';position:absolute;top:-60px;right:-60px;
-    width:180px;height:180px;border-radius:50%;
-    background:rgba(255,193,7,.20);
-    filter:blur(10px);
-  }
-  .destaque-curso:hover{transform:translateY(-6px);box-shadow:0 32px 65px rgba(13,71,161,.42);}
-  .destaque-curso h4{
-    position:relative;
-    display:flex;align-items:center;gap:10px;
-    font-size:1.1rem;font-weight:700;
-    color:var(--amarelo);
-    margin-bottom:10px;
-  }
-  .destaque-curso p{
-    position:relative;
-    color:rgba(255,255,255,.88);
-    font-size:.95rem;line-height:1.7;margin:0;
-  }
-
-  /* ================= DIFERENCIAIS ================= */
-  .diferenciais-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-    gap:22px;
-  }
-  .diferencial{
-    position:relative;overflow:hidden;
-    display:flex;gap:18px;align-items:flex-start;
+  .evento-card{
+    display:flex;
+    align-items:center;
+    gap:24px;
     background:var(--branco);
     border:1px solid var(--borda);
     border-radius:var(--r-md);
-    padding:30px 28px;
-    transition:.45s var(--ease);
+    padding:20px;
+    text-decoration:none;
+    color:inherit;
+    transition:.4s var(--ease);
+    position:relative;
+    overflow:hidden;
   }
-  .diferencial::before{
+  .evento-card::before{
     content:'';position:absolute;left:0;top:0;bottom:0;width:5px;
     background:var(--amarelo);
     transform:scaleY(0);transform-origin:top;
-    transition:transform .45s var(--ease);
+    transition:transform .4s var(--ease);
   }
-  .diferencial:hover{
-    transform:translateY(-8px);
-    border-color:transparent;
+  .evento-card:hover{
+    transform:translateY(-4px);
     box-shadow:var(--sh-md);
+    border-color:transparent;
   }
-  .diferencial:hover::before{transform:scaleY(1);}
-  .dif-icone{
+  .evento-card:hover::before{transform:scaleY(1);}
+
+  .evento-img{
     flex-shrink:0;
-    width:58px;height:58px;border-radius:16px;
-    display:grid;place-items:center;
-    font-size:1.6rem;
-    background:rgba(255,193,7,.3);
-    transition:.45s var(--ease);
+    width:140px;height:110px;
+    border-radius:var(--r-sm);
+    overflow:hidden;
+    position:relative;
   }
-  .diferencial:hover .dif-icone{
+  .evento-img img{
+    width:100%;height:100%;
+    object-fit:cover;
+    transition:.5s var(--ease);
+  }
+  .evento-card:hover .evento-img img{transform:scale(1.08);}
+
+  .evento-info{flex:1;min-width:0;}
+
+  .evento-tag{
+    display:inline-block;
+    font-size:.68rem;font-weight:700;
+    letter-spacing:.15em;text-transform:uppercase;
+    color:var(--azul-medio);
+    background:rgba(21,101,192,.10);
+    padding:5px 12px;border-radius:100px;
+    margin-bottom:10px;
+  }
+  .evento-info h3{
+    font-size:clamp(1.1rem,2.2vw,1.35rem);
+    font-weight:700;
+    line-height:1.3;
+    color:var(--preto);
+    margin-bottom:8px;
+  }
+  .evento-info p{
+    font-size:.92rem;
+    color:var(--cinza);
+    line-height:1.5;
+    margin:0;
+  }
+
+  .evento-seta{
+    flex-shrink:0;
+    width:44px;height:44px;
+    border-radius:50%;
     background:var(--amarelo);
-    transform:rotate(-8deg) scale(1.06);
+    color:var(--preto);
+    display:grid;place-items:center;
+    transition:.4s var(--ease);
   }
-  .diferencial h4{
-    font-size:1.08rem;font-weight:700;
-    margin-bottom:7px;line-height:1.35;
-  }
-  .diferencial p{
-    font-size:.92rem;color:var(--cinza);
-    line-height:1.7;
+  .evento-card:hover .evento-seta{
+    background:var(--preto);
+    color:var(--amarelo);
+    transform:translateX(4px);
   }
 
   /* ================= RODAPÉ ================= */
@@ -498,8 +430,6 @@
 
   /* ================= RESPONSIVO ================= */
   @media (max-width:1000px){
-    .sobre-flex{grid-template-columns:1fr;gap:52px;}
-    .sobre-img-wrap{max-width:560px;margin:0 auto;}
     .footer-content{grid-template-columns:1fr 1fr;gap:34px;}
   }
 
@@ -518,15 +448,34 @@
     .hero-actions{flex-direction:column;align-items:stretch;gap:14px;}
     .hero-actions .btn{justify-content:center;padding:18px 34px;font-size:1.02rem;}
 
-    .bloco{padding:70px 20px;}
-    .sobre-flex{padding:70px 20px;}
-    .sobre-img-wrap::before{inset:-12px -12px 18px 18px;}
-
     .promo-cta{padding:55px 20px;}
     .promo-cta .btn-cta{padding:16px 36px;font-size:.96rem;}
 
-    .diferencial{padding:24px 22px;gap:14px;}
-    .dif-icone{width:50px;height:50px;font-size:1.35rem;}
+    /* Eventos no mobile: empilha vertical */
+    .evento-mini{padding:50px 20px;}
+    .evento-card{
+      flex-direction:column;
+      text-align:center;
+      padding:18px;
+      gap:16px;
+    }
+    .evento-card::before{
+      left:0;top:0;right:0;bottom:auto;
+      width:auto;height:4px;
+      transform:scaleX(0);transform-origin:left;
+    }
+    .evento-card:hover::before{transform:scaleX(1);}
+    .evento-img{
+      width:100%;height:180px;
+    }
+    .evento-info{width:100%;}
+    .evento-seta{
+      width:40px;height:40px;
+      transform:rotate(90deg);
+    }
+    .evento-card:hover .evento-seta{
+      transform:rotate(90deg) translateX(4px);
+    }
 
     footer{padding:50px 20px 22px;}
     .footer-content{grid-template-columns:1fr;gap:30px;}
@@ -579,7 +528,7 @@
       </div>
     </div>
 
-    <a href="#sobre" class="scroll-indicator" id="scrollIndicator" aria-label="Rolar para saber mais">
+    <a href="#matricula" class="scroll-indicator" id="scrollIndicator" aria-label="Rolar para saber mais">
       <span>Role para explorar</span>
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="6 9 12 15 18 9"></polyline>
@@ -587,8 +536,8 @@
     </a>
   </section>
 
-  <!-- ================= PROPAGANDA ACIMA DA HISTÓRIA ================= -->
-  <section class="promo-cta">
+  <!-- ================= PROPAGANDA / MATRÍCULAS ================= -->
+  <section class="promo-cta" id="matricula">
     <div class="reveal">
       <span class="tag-cta">Matrículas abertas</span>
       <h2>Pronto para fazer parte?</h2>
@@ -603,94 +552,26 @@
     </div>
   </section>
 
-  <!-- ================= SOBRE ================= -->
-  <div class="sobre-wrap" id="sobre">
-    <div class="sobre-flex">
-      <div class="sobre-img-wrap reveal">
-        <img src="WhatsApp Image 2026-05-29 at 08.52.35.jpg" alt="Sobre a Unidade Polo">
+  <!-- ================= EVENTOS (mini bloco) ================= -->
+  <section class="evento-mini" id="eventos">
+    <a href="eventos.html" class="evento-card reveal" aria-label="Ver todos os eventos">
+      <div class="evento-img">
+        <img src="evento-destaque.jpg" alt="Evento da Unidade Polo">
       </div>
 
-      <div class="sobre-txt reveal">
-        <span class="tag">Quem somos</span>
-        <h3>Nossa <span>História</span></h3>
-        <p>
-          A Unidade Polo foi fundada com o objetivo de oferecer uma educação de excelência,
-          cresceu junto com a comunidade e hoje é referência em ensino de qualidade.
-        </p>
-        <p>
-          Acreditamos que cada aluno é único e merece um ambiente acolhedor, professores
-          dedicados e estrutura completa para desenvolver todo o seu potencial.
-        </p>
-
-        <div class="destaque-curso">
-          <h4>💻 Curso Técnico em Desenvolvimento de Sistemas</h4>
-          <p>
-            A Unidade Polo oferece o curso técnico em Desenvolvimento de Sistemas,
-            formando profissionais preparados para criar softwares, sites e aplicações
-            modernas, com aulas práticas e professores atuantes no mercado.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= DIFERENCIAIS ================= -->
-  <section class="bloco" id="diferenciais">
-    <div class="cabecalho reveal">
-      <span class="tag">Por que a Polo?</span>
-      <h2>Nossos <span>Diferenciais</span></h2>
-      <div class="linha"></div>
-    </div>
-
-    <div class="diferenciais-grid">
-      <div class="diferencial reveal">
-        <div class="dif-icone">🎓</div>
-        <div>
-          <h4>Professores Qualificados</h4>
-          <p>Equipe com formação superior e pós-graduação.</p>
-        </div>
+      <div class="evento-info">
+        <span class="evento-tag">📅 Eventos</span>
+        <h3>Confira os próximos eventos da Unidade Polo</h3>
+        <p>Feiras, apresentações, formaturas e muito mais. Veja tudo o que acontece na nossa escola.</p>
       </div>
 
-      <div class="diferencial reveal">
-        <div class="dif-icone">💻</div>
-        <div>
-          <h4>Laboratórios de Informática</h4>
-          <p>Computadores modernos e internet de alta velocidade para as aulas práticas.</p>
-        </div>
+      <div class="evento-seta" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
       </div>
-
-      <div class="diferencial reveal">
-        <div class="dif-icone">📚</div>
-        <div>
-          <h4>Biblioteca Ampliada</h4>
-          <p>Acervo com mais de 5.000 títulos disponíveis.</p>
-        </div>
-      </div>
-
-      <div class="diferencial reveal">
-        <div class="dif-icone">🍎</div>
-        <div>
-          <h4>Merenda Saudável</h4>
-          <p>Cardápio balanceado feito por nutricionistas.</p>
-        </div>
-      </div>
-
-      <div class="diferencial reveal">
-        <div class="dif-icone">🛡️</div>
-        <div>
-          <h4>Ambiente Seguro</h4>
-          <p>Monitoramento e equipe preparada para cuidar.</p>
-        </div>
-      </div>
-
-      <div class="diferencial reveal">
-        <div class="dif-icone">🚀</div>
-        <div>
-          <h4>Curso Técnico em D.S.</h4>
-          <p>Formação completa em Desenvolvimento de Sistemas com foco no mercado.</p>
-        </div>
-      </div>
-    </div>
+    </a>
   </section>
 
   <!-- ================= RODAPÉ ================= -->
