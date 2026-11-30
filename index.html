@@ -271,13 +271,16 @@
   .promo-cta .btn-cta svg{transition:transform .4s var(--ease);}
   .promo-cta .btn-cta:hover svg{transform:translateX(5px);}
 
-  /* ================= NOTÍCIAS (mini bloco) ================= */
-  .noticia-mini{
+  /* ================= MINI BLOCOS (Notícias / Cursos / Mais app) ================= */
+  .mini-section{
     max-width:1180px;
     margin:0 auto;
-    padding:60px 26px;
+    padding:40px 26px;
   }
-  .noticia-card{
+  .mini-section:first-of-type{padding-top:70px;}
+  .mini-section:last-of-type{padding-bottom:70px;}
+
+  .mini-card{
     display:flex;
     align-items:center;
     gap:24px;
@@ -291,36 +294,36 @@
     position:relative;
     overflow:hidden;
   }
-  .noticia-card::before{
+  .mini-card::before{
     content:'';position:absolute;left:0;top:0;bottom:0;width:5px;
     background:var(--amarelo);
     transform:scaleY(0);transform-origin:top;
     transition:transform .4s var(--ease);
   }
-  .noticia-card:hover{
+  .mini-card:hover{
     transform:translateY(-4px);
     box-shadow:var(--sh-md);
     border-color:transparent;
   }
-  .noticia-card:hover::before{transform:scaleY(1);}
+  .mini-card:hover::before{transform:scaleY(1);}
 
-  .noticia-img{
+  .mini-img{
     flex-shrink:0;
     width:140px;height:110px;
     border-radius:var(--r-sm);
     overflow:hidden;
     position:relative;
   }
-  .noticia-img img{
+  .mini-img img{
     width:100%;height:100%;
     object-fit:cover;
     transition:.5s var(--ease);
   }
-  .noticia-card:hover .noticia-img img{transform:scale(1.08);}
+  .mini-card:hover .mini-img img{transform:scale(1.08);}
 
-  .noticia-info{flex:1;min-width:0;}
+  .mini-info{flex:1;min-width:0;}
 
-  .noticia-tag{
+  .mini-tag{
     display:inline-block;
     font-size:.68rem;font-weight:700;
     letter-spacing:.15em;text-transform:uppercase;
@@ -329,21 +332,21 @@
     padding:5px 12px;border-radius:100px;
     margin-bottom:10px;
   }
-  .noticia-info h3{
+  .mini-info h3{
     font-size:clamp(1.1rem,2.2vw,1.35rem);
     font-weight:700;
     line-height:1.3;
     color:var(--preto);
     margin-bottom:8px;
   }
-  .noticia-info p{
+  .mini-info p{
     font-size:.92rem;
     color:var(--cinza);
     line-height:1.5;
     margin:0;
   }
 
-  .noticia-seta{
+  .mini-seta{
     flex-shrink:0;
     width:44px;height:44px;
     border-radius:50%;
@@ -352,10 +355,24 @@
     display:grid;place-items:center;
     transition:.4s var(--ease);
   }
-  .noticia-card:hover .noticia-seta{
+  .mini-card:hover .mini-seta{
     background:var(--preto);
     color:var(--amarelo);
     transform:translateX(4px);
+  }
+
+  /* Cores por categoria (toque sutil) */
+  .mini-card.noticias .mini-tag{
+    color:var(--azul-medio);
+    background:rgba(21,101,192,.10);
+  }
+  .mini-card.cursos .mini-tag{
+    color:#7a5b00;
+    background:rgba(255,193,7,.25);
+  }
+  .mini-card.app .mini-tag{
+    color:#0b6b3a;
+    background:rgba(34,197,94,.15);
   }
 
   /* ================= RODAPÉ ================= */
@@ -451,29 +468,32 @@
     .promo-cta{padding:55px 20px;}
     .promo-cta .btn-cta{padding:16px 36px;font-size:.96rem;}
 
-    /* Notícias no mobile: empilha vertical */
-    .noticia-mini{padding:50px 20px;}
-    .noticia-card{
+    /* Mini blocos no mobile: empilha vertical */
+    .mini-section{padding:26px 20px;}
+    .mini-section:first-of-type{padding-top:50px;}
+    .mini-section:last-of-type{padding-bottom:50px;}
+
+    .mini-card{
       flex-direction:column;
       text-align:center;
       padding:18px;
       gap:16px;
     }
-    .noticia-card::before{
+    .mini-card::before{
       left:0;top:0;right:0;bottom:auto;
       width:auto;height:4px;
       transform:scaleX(0);transform-origin:left;
     }
-    .noticia-card:hover::before{transform:scaleX(1);}
-    .noticia-img{
+    .mini-card:hover::before{transform:scaleX(1);}
+    .mini-img{
       width:100%;height:180px;
     }
-    .noticia-info{width:100%;}
-    .noticia-seta{
+    .mini-info{width:100%;}
+    .mini-seta{
       width:40px;height:40px;
       transform:rotate(90deg);
     }
-    .noticia-card:hover .noticia-seta{
+    .mini-card:hover .mini-seta{
       transform:rotate(90deg) translateX(4px);
     }
 
@@ -552,20 +572,64 @@
     </div>
   </section>
 
-  <!-- ================= NOTÍCIAS (mini bloco) ================= -->
-  <section class="noticia-mini" id="noticias">
-    <a href="noticias.html" class="noticia-card reveal" aria-label="Ver todas as notícias">
-      <div class="noticia-img">
+  <!-- ================= NOTÍCIAS ================= -->
+  <section class="mini-section" id="noticias">
+    <a href="noticias.html" class="mini-card noticias reveal" aria-label="Ver todas as notícias">
+      <div class="mini-img">
         <img src="noticia-destaque.jpg" alt="Notícia da Unidade Polo">
       </div>
 
-      <div class="noticia-info">
-        <span class="noticia-tag">📰 Notícias</span>
+      <div class="mini-info">
+        <span class="mini-tag">📰 Notícias</span>
         <h3>Fique por dentro do que acontece na Unidade Polo</h3>
         <p>Novidades, conquistas, avisos e tudo o que movimenta a nossa escola.</p>
       </div>
 
-      <div class="noticia-seta" aria-hidden="true">
+      <div class="mini-seta" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </div>
+    </a>
+  </section>
+
+  <!-- ================= CURSOS ================= -->
+  <section class="mini-section" id="cursos">
+    <a href="cursos.html" class="mini-card cursos reveal" aria-label="Ver todos os cursos">
+      <div class="mini-img">
+        <img src="curso-destaque.jpg" alt="Curso da Unidade Polo">
+      </div>
+
+      <div class="mini-info">
+        <span class="mini-tag">🎓 Cursos</span>
+        <h3>Conheça nossos cursos e formações</h3>
+        <p>Ensino de qualidade com foco no Curso Técnico em Desenvolvimento de Sistemas.</p>
+      </div>
+
+      <div class="mini-seta" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </div>
+    </a>
+  </section>
+
+  <!-- ================= MAIS APP ================= -->
+  <section class="mini-section" id="maisapp">
+    <a href="maisapp.html" class="mini-card app reveal" aria-label="Saiba mais no app">
+      <div class="mini-img">
+        <img src="app-destaque.jpg" alt="Aplicativo da Unidade Polo">
+      </div>
+
+      <div class="mini-info">
+        <span class="mini-tag">📱 Mais app</span>
+        <h3>Tudo na palma da sua mão</h3>
+        <p>Acesse informações, avisos e recursos da escola pelo aplicativo.</p>
+      </div>
+
+      <div class="mini-seta" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <line x1="5" y1="12" x2="19" y2="12"></line>
           <polyline points="12 5 19 12 12 19"></polyline>
