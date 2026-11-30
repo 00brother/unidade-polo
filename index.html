@@ -104,6 +104,33 @@
     background:rgba(0,0,0,.45);
   }
 
+  /* 🌟 Marca d'água 00brother */
+  .hero-watermark{
+    position:absolute;
+    bottom: 20px;
+    right: 24px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: monospace, var(--fonte);
+    font-size: 1rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.35); /* Transparente */
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    pointer-events: none; /* Não atrapalha cliques */
+    user-select: none;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  }
+  .hero-watermark::before {
+    content: 'dev by';
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    opacity: 0.7;
+  }
+
   .hero-content{position:relative;max-width:1100px;}
 
   .hero-badge{
@@ -230,7 +257,7 @@
 
   .promo-slide{
     grid-area:slide;
-    padding:80px 60px 100px;
+    padding:45px 50px 55px;
     display:flex;
     flex-direction:column;
     align-items:center;
@@ -251,12 +278,10 @@
     z-index:2;
   }
 
-  /* Temas de cores */
   .slide-amarelo{ background:var(--amarelo); color:var(--preto); }
   .slide-azul{ background:var(--azul); color:var(--branco); }
   .slide-preto{ background:var(--preto); color:var(--branco); }
 
-  /* Blobs animados no fundo */
   .slide-blob{
     position:absolute;
     border-radius:50%;
@@ -268,16 +293,15 @@
   .slide-amarelo .slide-blob{ background:var(--branco); }
   .slide-azul .slide-blob{ background:var(--azul-claro); }
   .slide-preto .slide-blob{ background:var(--azul-medio); }
-  .slide-blob.b1{ width:300px; height:300px; top:-100px; left:-100px; }
-  .slide-blob.b2{ width:250px; height:250px; bottom:-100px; right:-100px; animation-delay:-4s; }
+  .slide-blob.b1{ width:250px; height:250px; top:-80px; left:-80px; }
+  .slide-blob.b2{ width:200px; height:200px; bottom:-80px; right:-80px; animation-delay:-4s; }
 
   @keyframes floatBlob{
     0%{ transform:translate(0,0) scale(1); }
-    100%{ transform:translate(40px,30px) scale(1.1); }
+    100%{ transform:translate(30px,20px) scale(1.1); }
   }
 
-  /* Animação de entrada dos textos */
-  .promo-slide > *{ opacity:0; transform:translateY(25px); }
+  .promo-slide > *{ opacity:0; transform:translateY(20px); }
   .promo-slide.active > *{ animation:slideUpFade .6s ease forwards; }
   .promo-slide.active > .promo-icon{ animation-delay:0.1s; }
   .promo-slide.active > .badge{ animation-delay:0.2s; }
@@ -290,85 +314,80 @@
     to{ opacity:1; transform:translateY(0); }
   }
 
-  /* Ícone no topo */
   .promo-icon{
-    width:70px; height:70px;
+    width:56px; height:56px;
     border-radius:50%;
     display:flex; align-items:center; justify-content:center;
-    margin-bottom:24px;
+    margin-bottom:16px;
   }
-  .promo-icon svg{ width:34px; height:34px; }
+  .promo-icon svg{ width:26px; height:26px; }
   
   .slide-amarelo .promo-icon{ background:rgba(10,13,20,.1); color:var(--preto); }
   .slide-azul .promo-icon{ background:rgba(255,255,255,.15); color:var(--branco); }
   .slide-preto .promo-icon{ background:rgba(255,255,255,.15); color:var(--branco); }
 
-  /* Tag / Badge */
   .promo-slide .badge{
     display:inline-block;
-    padding:8px 20px; border-radius:100px;
-    font-size:.75rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase;
-    margin-bottom:20px;
+    padding:6px 16px; border-radius:100px;
+    font-size:.7rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase;
+    margin-bottom:14px;
   }
   .slide-amarelo .badge{ background:var(--preto); color:var(--amarelo); }
   .slide-azul .badge, .slide-preto .badge{ background:var(--amarelo); color:var(--preto); }
 
   .promo-slide h2{
-    font-size:clamp(1.8rem,4.2vw,2.8rem);
+    font-size:clamp(1.5rem,3.5vw,2.2rem);
     font-weight:900; letter-spacing:-.02em; line-height:1.15;
-    margin-bottom:12px; max-width:800px;
+    margin-bottom:8px; max-width:800px;
   }
   .promo-slide > p{
-    font-size:clamp(1rem,2vw,1.15rem);
-    font-weight:400; line-height:1.65;
-    max-width:700px; margin:0 auto 30px;
+    font-size:clamp(.95rem,1.8vw,1.05rem);
+    font-weight:400; line-height:1.5;
+    max-width:700px; margin:0 auto 20px;
   }
   .slide-amarelo > p{ color:rgba(10,13,20,.75); }
   .slide-azul > p, .slide-preto > p{ color:rgba(255,255,255,.85); }
 
-  /* Grade de informações */
   .promo-info{
-    display:flex; gap:16px; flex-wrap:wrap; justify-content:center;
-    margin-bottom:36px; width:100%; max-width:700px;
+    display:flex; gap:12px; flex-wrap:wrap; justify-content:center;
+    margin-bottom:24px; width:100%; max-width:650px;
   }
   .info-box{
-    flex:1; min-width:220px;
-    padding:16px 22px; border-radius:var(--r-md);
+    flex:1; min-width:200px;
+    padding:12px 16px; border-radius:var(--r-sm);
     text-align:left;
   }
   .slide-amarelo .info-box{ background:rgba(255,255,255,.4); }
   .slide-azul .info-box, .slide-preto .info-box{ background:rgba(255,255,255,.12); }
 
   .info-box strong{
-    display:block; font-size:.78rem; text-transform:uppercase;
-    letter-spacing:.08em; margin-bottom:6px; opacity:.8;
+    display:block; font-size:.72rem; text-transform:uppercase;
+    letter-spacing:.08em; margin-bottom:4px; opacity:.8;
   }
   .info-box span{
-    font-size:1.05rem; font-weight:700; line-height:1.3; display:block;
+    font-size:.95rem; font-weight:700; line-height:1.3; display:block;
   }
   .slide-azul .info-box .data-alterada{ color:var(--amarelo); }
 
-  /* Botão de ação */
   .promo-btn{
-    display:inline-flex; align-items:center; gap:12px;
-    padding:18px 46px; border-radius:100px;
-    font-weight:700; font-size:1.02rem;
+    display:inline-flex; align-items:center; gap:10px;
+    padding:12px 32px; border-radius:100px;
+    font-weight:700; font-size:.92rem;
     transition:.4s var(--ease);
-    box-shadow:0 10px 25px rgba(0,0,0,.15);
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
   }
   .slide-amarelo .promo-btn{ background:var(--preto); color:var(--amarelo); }
   .slide-azul .promo-btn, .slide-preto .promo-btn{ background:var(--amarelo); color:var(--preto); }
   
   .promo-btn svg{ transition:transform .4s var(--ease); }
   .promo-slide:hover .promo-btn{ transform:scale(1.03); }
-  .promo-slide:hover .promo-btn svg{ transform:translateX(5px); }
+  .promo-slide:hover .promo-btn svg{ transform:translateX(4px); }
 
-  /* Controles (Setas) */
   .promo-nav{
     position:absolute;
     top:50%; transform:translateY(-50%);
     z-index:10;
-    width:52px; height:52px;
+    width:44px; height:44px;
     border-radius:50%;
     background:rgba(255,255,255,.15);
     backdrop-filter:blur(10px);
@@ -383,10 +402,9 @@
     background:rgba(255,255,255,.35);
     transform:translateY(-50%) scale(1.1);
   }
-  .promo-nav.prev{ left:24px; }
-  .promo-nav.next{ right:24px; }
+  .promo-nav.prev{ left:20px; }
+  .promo-nav.next{ right:20px; }
 
-  /* Ajuste de cor das setas quando o slide for amarelo */
   .promo-carousel.theme-amarelo .promo-nav{
     background:rgba(0,0,0,.08);
     border-color:rgba(0,0,0,.15);
@@ -396,15 +414,14 @@
     background:rgba(0,0,0,.2);
   }
 
-  /* Indicadores (Bolinhas) */
   .promo-dots{
     position:absolute;
-    bottom:28px; left:50%; transform:translateX(-50%);
+    bottom:16px; left:50%; transform:translateX(-50%);
     z-index:10;
-    display:flex; gap:8px;
+    display:flex; gap:6px;
   }
   .promo-dot{
-    width:10px; height:10px; border-radius:50%;
+    width:8px; height:8px; border-radius:50%;
     border:none; background:rgba(255,255,255,.4);
     cursor:pointer; transition:.3s var(--ease);
     padding:0;
@@ -412,7 +429,7 @@
   .promo-dot.active{
     background:var(--amarelo);
     transform:scale(1.2);
-    width:28px; border-radius:10px;
+    width:24px; border-radius:10px;
   }
   .promo-carousel.theme-amarelo .promo-dot{ background:rgba(0,0,0,.2); }
   .promo-carousel.theme-amarelo .promo-dot.active{ background:var(--preto); }
@@ -421,8 +438,8 @@
   .mini-section{
     max-width:1180px; margin:0 auto; padding:40px 26px;
   }
-  .mini-section:first-of-type{padding-top:70px;}
-  .mini-section:last-of-type{padding-bottom:70px;}
+  .mini-section:first-of-type{padding-top:60px;}
+  .mini-section:last-of-type{padding-bottom:60px;}
 
   .mini-card{
     display:flex; align-items:center; gap:24px;
@@ -548,22 +565,34 @@
     .hero-actions{flex-direction:column; align-items:stretch; gap:14px;}
     .hero-actions .btn{justify-content:center; padding:18px 34px; font-size:1.02rem;}
 
-    /* Banner no mobile */
-    .promo-slide{padding:60px 20px 80px;}
-    .promo-slide h2{font-size:clamp(1.5rem, 6vw, 2rem);}
-    .promo-info{flex-direction:column; gap:12px;}
-    .info-box{padding:14px 18px;}
-    .promo-btn{width:100%; justify-content:center; padding:16px 24px;}
+    /* Marca d'água no mobile */
+    .hero-watermark{
+      bottom: 16px;
+      right: 16px;
+      font-size: 0.85rem;
+    }
+    .hero-watermark::before{font-size: 0.55rem;}
+
+    .promo-slide{padding:35px 16px 45px;}
+    .promo-icon{width:48px; height:48px; margin-bottom:12px;}
+    .promo-icon svg{width:22px; height:22px;}
+    .promo-slide h2{font-size:clamp(1.4rem, 5.5vw, 1.8rem);}
+    .promo-slide > p{font-size:.92rem; margin-bottom:16px;}
     
-    .promo-nav{width:40px; height:40px;}
-    .promo-nav.prev{left:10px;}
-    .promo-nav.next{right:10px;}
+    .promo-info{flex-direction:column; gap:10px; margin-bottom:20px;}
+    .info-box{padding:12px 16px; min-width:100%;}
+    
+    .promo-btn{width:100%; justify-content:center; padding:14px 20px; font-size:.92rem;}
+    
+    .promo-nav{width:36px; height:36px;}
+    .promo-nav.prev{left:8px;}
+    .promo-nav.next{right:8px;}
+    .promo-dots{bottom:12px;}
     .promo-dot.active{width:20px;}
 
-    /* Mini blocos no mobile */
     .mini-section{padding:26px 20px;}
-    .mini-section:first-of-type{padding-top:50px;}
-    .mini-section:last-of-type{padding-bottom:50px;}
+    .mini-section:first-of-type{padding-top:40px;}
+    .mini-section:last-of-type{padding-bottom:40px;}
 
     .mini-card{
       flex-direction:column; text-align:center; padding:18px; gap:16px;
@@ -614,6 +643,9 @@
       <div class="slide active" style="background-image:url('Entrada do Colégio Estadual Unidade Polo.png')"></div>
     </div>
     <div class="hero-overlay"></div>
+
+    <!-- 🌟 Marca d'água 00brother -->
+    <div class="hero-watermark">00brother</div>
 
     <div class="hero-content">
       <span class="hero-badge">Unidade Polo</span>
@@ -802,7 +834,7 @@
   <section class="mini-section" id="cursos">
     <a href="cursos.html" class="mini-card cursos reveal" aria-label="Ver todos os cursos">
       <div class="mini-img">
-        <img src="curso-destaque.jpg.png" alt="Curso da Unidade Polo">
+        <img src="curso-destaque.jpg" alt="Curso da Unidade Polo">
       </div>
       <div class="mini-info">
         <span class="mini-tag">🎓 Cursos</span>
@@ -867,7 +899,8 @@
     </div>
     <div class="footer-bottom">
       <span>© 2025 <strong>Unidade Polo</strong>. Todos os direitos reservados.</span>
-      <span>Feito com dedicação para nossos alunos 💛</span>
+      <!-- 🌟 Créditos 00brother -->
+      <span>Desenvolvido por <strong>00brother</strong> 💛</span>
     </div>
   </footer>
 
@@ -892,18 +925,15 @@
   let currentIndex = 0;
   const totalSlides = slides.length;
   let slideInterval;
-  const intervalTime = 8000; // 8 segundos
+  const intervalTime = 8000;
 
   function goToSlide(index) {
-    // Desativa todos
     slides.forEach(s => s.classList.remove('active'));
     dots.forEach(d => d.classList.remove('active'));
     
-    // Ativa o atual
     slides[index].classList.add('active');
     dots[index].classList.add('active');
     
-    // Atualiza o tema (cor das setas e bolinhas)
     carousel.classList.remove('theme-amarelo', 'theme-azul', 'theme-preto');
     if (index === 0) carousel.classList.add('theme-amarelo');
     else if (index === 1) carousel.classList.add('theme-azul');
@@ -921,7 +951,7 @@
   }
 
   function startAutoPlay() {
-    stopAutoPlay(); // Limpa qualquer timer anterior
+    stopAutoPlay();
     slideInterval = setInterval(nextSlide, intervalTime);
   }
 
@@ -929,20 +959,18 @@
     clearInterval(slideInterval);
   }
 
-  // Eventos de clique (Setas)
   nextBtn.addEventListener('click', (e) => {
     e.preventDefault();
     nextSlide();
-    startAutoPlay(); // Reinicia o tempo
+    startAutoPlay();
   });
 
   prevBtn.addEventListener('click', (e) => {
     e.preventDefault();
     prevSlide();
-    startAutoPlay(); // Reinicia o tempo
+    startAutoPlay();
   });
 
-  // Eventos de clique (Bolinhas)
   dots.forEach((dot, index) => {
     dot.addEventListener('click', (e) => {
       e.preventDefault();
@@ -952,11 +980,9 @@
     });
   });
 
-  // Pausa o banner quando o mouse está em cima (Boa prática de UX)
   carousel.addEventListener('mouseenter', stopAutoPlay);
   carousel.addEventListener('mouseleave', startAutoPlay);
 
-  // Inicia o autoplay
   startAutoPlay();
 
   /* ---------- Reveal on scroll ---------- */
