@@ -698,26 +698,6 @@
     transform:translateX(5px);
   }
 
-  .footer-col details{display:none;}
-  .footer-col details summary{
-    cursor:pointer;
-    list-style:none;
-    display:flex;justify-content:space-between;align-items:center;
-    font-size:.84rem;font-weight:700;
-    letter-spacing:.14em;text-transform:uppercase;
-    color:var(--amarelo);
-    padding:14px 0;
-    border-bottom:1px solid rgba(255,255,255,.10);
-  }
-  .footer-col details summary::-webkit-details-marker{display:none;}
-  .footer-col details summary::after{
-    content:'+';
-    font-size:1.2rem;font-weight:400;
-    color:var(--amarelo);
-  }
-  .footer-col details[open] summary::after{content:'−';}
-  .footer-col details > div{padding:12px 0 4px;}
-
   .footer-bottom{
     max-width:1180px;margin:0 auto;
     padding-top:26px;
@@ -826,24 +806,9 @@
       padding:16px 24px;
     }
 
-    footer{padding:50px 20px 26px;}
-    .footer-content{grid-template-columns:1fr;gap:0;}
-
-    .footer-brand{margin-bottom:24px;}
-
-    .footer-col h4{display:none;}
-    .footer-col details{display:block;}
-
-    .footer-col details p,
-    .footer-col details a{
-      margin-bottom:8px;
-    }
-
-    .footer-bottom{
-      justify-content:center;
-      text-align:center;
-      margin-top:24px;
-    }
+    footer{padding:50px 20px 22px;}
+    .footer-content{grid-template-columns:1fr;gap:30px;}
+    .footer-bottom{justify-content:center;text-align:center;}
   }
 
   @media (prefers-reduced-motion:reduce){
@@ -1107,56 +1072,29 @@
         <p>Educação de excelência, ambiente acolhedor e estrutura completa para desenvolver todo o seu potencial.</p>
         <p class="fundacao">Fundado em 1974</p>
       </div>
-
       <div class="footer-col">
         <h4>📍 Endereço</h4>
-        <details>
-          <summary>📍 Endereço</summary>
-          <div>
-            <p>Rua Pavão, 831</p>
-            <p>Centro — Arapongas/PR</p>
-            <p>CEP: 86700-215</p>
-          </div>
-        </details>
         <p>Rua Pavão, 831</p>
         <p>Centro — Arapongas/PR</p>
         <p>CEP: 86700-215</p>
       </div>
-
       <div class="footer-col">
         <h4>📞 Contato</h4>
-        <details>
-          <summary>📞 Contato</summary>
-          <div>
-            <a href="tel:+554332744471">(43) 3274-4471</a>
-            <a href="mailto:apsunidadepolo@seed.pr.gov.br">apsunidadepolo@seed.pr.gov.br</a>
-          </div>
-        </details>
         <a href="tel:+554332744471">(43) 3274-4471</a>
         <a href="mailto:apsunidadepolo@seed.pr.gov.br">apsunidadepolo@seed.pr.gov.br</a>
       </div>
-
       <div class="footer-col">
         <h4>🔗 Redes Sociais</h4>
-        <details>
-          <summary>🔗 Redes Sociais</summary>
-          <div>
-            <a href="#" target="_blank" rel="noopener">Instagram</a>
-            <a href="#" target="_blank" rel="noopener">Facebook</a>
-            <a href="#" target="_blank" rel="noopener">WhatsApp</a>
-            <a href="#" target="_blank" rel="noopener">YouTube</a>
-          </div>
-        </details>
         <a href="#" target="_blank" rel="noopener">Instagram</a>
         <a href="#" target="_blank" rel="noopener">Facebook</a>
         <a href="#" target="_blank" rel="noopener">WhatsApp</a>
         <a href="#" target="_blank" rel="noopener">YouTube</a>
       </div>
     </div>
-
     <div class="footer-bottom">
       <span>© 2025 <strong>Unidade Polo</strong>. Todos os direitos reservados.</span>
-      <span>Feito com dedicação para nossos alunos 💛</span>
+      <!-- 🌟 Créditos 00brother -->
+      <span>Desenvolvido por <strong>00brother</strong> 💛</span>
     </div>
   </footer>
 
