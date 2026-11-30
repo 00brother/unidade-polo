@@ -5,17 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sobre - Unidade Polo</title>
 
-<!-- Favicon -->
 <link rel="icon" type="image/png" href="logo.png">
 
-<!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
 <meta property="og:title" content="Conheça a Unidade Polo - Arapongas/PR">
 <meta property="og:description" content="Educação de excelência em Arapongas/PR. Curso Técnico em Desenvolvimento de Sistemas. Matrículas abertas!">
 <meta property="og:image" content="logo.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 
-<!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Conheça a Unidade Polo - Arapongas/PR">
 <meta name="twitter:description" content="Educação de excelência em Arapongas/PR. Matrículas abertas!">
@@ -778,14 +775,19 @@
       -webkit-box-orient:vertical;
       overflow:hidden;
     }
+
+    /* 🔍 Primeira imagem do banner mais PERTO no mobile */
     .hero-bg .slide.slide-zoom{
-      background-size:135%;
-      background-position:center 30%;
+      background-size:210%;
+      background-position:center 45%;
     }
 
     .bloco{padding:70px 20px;}
     .sobre-flex{padding:70px 20px;}
     .sobre-img-wrap::before{inset:-12px -12px 18px 18px;}
+
+    /* 🚫 Foto da história: escondida no mobile */
+    .sobre-img-wrap{display:none;}
 
     .sobre-txt p{font-size:.95rem;line-height:1.7;}
     .destaque-curso{padding:22px 22px;}
@@ -868,7 +870,6 @@
     window.scrollTo(0, 0);
   </script>
 
-  <!-- ================= TOPO (Desktop) ================= -->
   <header class="topo" id="topo">
     <a href="index.html" class="btn-voltar">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -886,7 +887,6 @@
     </nav>
   </header>
 
-  <!-- ================= HERO ================= -->
   <section class="hero">
     <div class="hero-bg" id="heroBanner">
       <div class="slide active slide-zoom" style="background-image:url('Entrada do Colégio Estadual Unidade Polo.png')"></div>
@@ -931,7 +931,6 @@
     </div>
   </section>
 
-  <!-- ================= HISTÓRIA ================= -->
   <div class="sobre-wrap" id="historia">
     <div class="sobre-flex">
       <div class="sobre-img-wrap reveal">
@@ -966,7 +965,6 @@
     </div>
   </div>
 
-  <!-- ================= NÚMEROS ================= -->
   <section class="numeros-wrap">
     <div class="cabecalho reveal">
       <span class="tag">Em números</span>
@@ -994,7 +992,6 @@
     </div>
   </section>
 
-  <!-- ================= MISSÃO / VISÃO / VALORES ================= -->
   <section class="mvv-wrap">
     <div class="cabecalho reveal">
       <span class="tag">Nossos princípios</span>
@@ -1038,7 +1035,6 @@
     </div>
   </section>
 
-  <!-- ================= LINHA DO TEMPO ================= -->
   <section class="timeline-wrap">
     <div class="cabecalho reveal">
       <span class="tag">Nossa trajetória</span>
@@ -1089,7 +1085,6 @@
     </div>
   </section>
 
-  <!-- ================= CTA ================= -->
   <section class="cta-final">
     <div class="reveal">
       <span class="tag-cta">Matrículas abertas</span>
@@ -1105,7 +1100,6 @@
     </div>
   </section>
 
-  <!-- ================= RODAPÉ ================= -->
   <footer id="contato">
     <div class="footer-content">
       <div class="footer-brand">
@@ -1166,7 +1160,6 @@
     </div>
   </footer>
 
-  <!-- ================= MENU MOBILE (inferior) ================= -->
   <nav class="menu-mobile" aria-label="Navegação principal">
     <a href="index.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
