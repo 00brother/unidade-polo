@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Conheça a Unidade Polo</title>
 
+<link rel="icon" type="image/png" href="logo2.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
@@ -758,7 +760,6 @@
     .hero-watermark{ bottom: 16px; right: 16px; font-size: 0.85rem; }
     .hero-watermark::before{font-size: 0.55rem;}
 
-    /* Moldura branca do banner de matrículas - mobile */
     .promo-wrapper{padding: 32px 16px;}
     .promo-wrapper .promo-carousel{border-radius: var(--r-md);}
 
@@ -870,7 +871,6 @@
     </div>
     <div class="hero-overlay"></div>
 
-    <!-- 🌟 Marca d'água 00brother -->
     <div class="hero-watermark">00brother</div>
 
     <div class="hero-content">
@@ -901,7 +901,6 @@
     <section class="promo-carousel theme-amarelo" id="matricula">
       
       <div class="promo-slides-container">
-        <!-- Slide 1: Rematrícula -->
         <a href="https://www.areadoaluno.seed.pr.gov.br/servicosaoaluno/pages/publico/login.jsf?dswid=-763" target="_blank" rel="noopener" class="promo-slide slide-amarelo active">
           <div class="slide-blob b1"></div>
           <div class="slide-blob b2"></div>
@@ -939,7 +938,6 @@
           </div>
         </a>
 
-        <!-- Slide 2: EJA -->
         <a href="https://www.areadoaluno.seed.pr.gov.br/servicosaoaluno/pages/publico/login.jsf?dswid=-763" target="_blank" rel="noopener" class="promo-slide slide-azul">
           <div class="slide-blob b1"></div>
           <div class="slide-blob b2"></div>
@@ -976,7 +974,6 @@
           </div>
         </a>
 
-        <!-- Slide 3: Matrícula Inicial e Ed. Profissional -->
         <a href="https://www.areadoaluno.seed.pr.gov.br/servicosaoaluno/pages/publico/login.jsf?dswid=-763" target="_blank" rel="noopener" class="promo-slide slide-preto">
           <div class="slide-blob b1"></div>
           <div class="slide-blob b2"></div>
@@ -1172,11 +1169,7 @@
   </nav>
 
 <script>
-  /* ==========================================
-     SPLASH INTELIGENTE
-     - 1ª visita do site: 3s
-     - Navegações seguintes: 1s (mais curto)
-  ========================================== */
+  /* SPLASH INTELIGENTE */
   window.addEventListener('load', () => {
     window.scrollTo(0, 0);
     const splash = document.getElementById('splash');
@@ -1189,9 +1182,7 @@
     }, tempoSplash);
   });
 
-  /* ==========================================
-     HEADER INTELIGENTE (G1 Style) E MENU LATERAL
-  ========================================== */
+  /* HEADER + MENU LATERAL */
   const siteHeader = document.getElementById('siteHeader');
   const btnMenu = document.getElementById('btnMenu');
   const sideMenu = document.getElementById('sideMenu');
@@ -1215,10 +1206,7 @@
   btnClose.addEventListener('click', toggleMenu);
   menuOverlay.addEventListener('click', toggleMenu);
 
-
-  /* ==========================================
-     CONTROLE DO BANNER ROTATIVO
-  ========================================== */
+  /* BANNER MATRÍCULAS */
   const slides = document.querySelectorAll('.promo-slide');
   const dots = document.querySelectorAll('.promo-dot');
   const carousel = document.querySelector('.promo-carousel');
@@ -1288,7 +1276,7 @@
 
   startAutoPlay();
 
-  /* ---------- Reveal on scroll ---------- */
+  /* REVEAL */
   const io = new IntersectionObserver((entradas) => {
     entradas.forEach((entrada) => {
       if (!entrada.isIntersecting) return;
@@ -1302,7 +1290,7 @@
     io.observe(el);
   });
 
-  /* ---------- Indicador de scroll ---------- */
+  /* INDICADOR SCROLL */
   const scrollIndicator = document.getElementById('scrollIndicator');
   if (scrollIndicator) {
     const esconderIndicador = () => {
