@@ -7,14 +7,12 @@
 
 <link rel="icon" type="image/png" href="logo.png">
 
-<!-- Open Graph -->
 <meta property="og:title" content="Conheça a Unidade Polo - Arapongas/PR">
 <meta property="og:description" content="Educação de excelência em Arapongas/PR. Curso Técnico em Desenvolvimento de Sistemas. Matrículas abertas!">
 <meta property="og:image" content="logo.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 
-<!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Conheça a Unidade Polo - Arapongas/PR">
 <meta name="twitter:description" content="Educação de excelência em Arapongas/PR. Matrículas abertas!">
@@ -66,6 +64,27 @@
   a{text-decoration:none;}
 
   ::selection{background:var(--amarelo);color:var(--preto);}
+
+  /* ================= SPLASH ================= */
+  #splash{
+    position:fixed;inset:0;
+    background:var(--branco);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding-bottom:12vh;
+    z-index:9999;
+    transition:opacity 1s ease, visibility 1s ease;
+  }
+  #splash.hide{opacity:0;visibility:hidden;}
+  #splash img{
+    width:520px;max-width:85vw;height:auto;
+    animation:pulsarLogo 2s ease-in-out infinite;
+  }
+  @keyframes pulsarLogo{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.06);}
+  }
 
   /* ================= HEADER G1 ================= */
   .site-header {
@@ -928,7 +947,9 @@
   }
 
   @media (max-width:640px){
-    /* Ajuste no Header Mobile */
+    #splash{padding-bottom:8vh;}
+    #splash img{width:320px;}
+
     .site-header { padding: 35px 20px 15px; justify-content: center; }
     .site-header.scrolled { padding: 20px 20px 10px; }
     .btn-menu, .btn-aluno-header { display: none; }
@@ -1003,7 +1024,6 @@
     .tl-conteudo{flex:1;padding:20px 20px;}
     .tl-conteudo p{font-size:.88rem;line-height:1.65;}
 
-    /* Banner rotativo mobile */
     .promo-slide{padding:35px 16px 45px;}
     .promo-icon{width:48px; height:48px; margin-bottom:12px;}
     .promo-icon svg{width:22px; height:22px;}
@@ -1039,6 +1059,11 @@
 </head>
 <body>
 
+  <!-- SPLASH -->
+  <div id="splash">
+    <img src="logo.png" alt="Logo da Unidade Polo">
+  </div>
+
   <!-- ================= MENU LATERAL ================= -->
   <div class="menu-overlay" id="menuOverlay"></div>
   <aside class="side-menu" id="sideMenu">
@@ -1050,8 +1075,8 @@
       <a href="index.html">🏠 Início</a>
       <a href="noticias.html">📰 Notícias</a>
       <a href="cursos.html">🎓 Cursos</a>
-      <a href="maisapp.html">📱 Mais app</a>
       <a href="sobre.html" class="active">📖 Sobre</a>
+      <a href="maisapp.html">📱 Mais app</a>
     </nav>
   </aside>
 
@@ -1074,11 +1099,18 @@
     </a>
   </header>
 
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+  </script>
+
   <!-- ================= HERO ================= -->
   <section class="hero">
     <div class="hero-bg" id="heroBanner">
       <div class="slide active slide-zoom" style="background-image:url('Entrada do Colégio Estadual Unidade Polo.png')"></div>
-      <div class="slide" style="background-image:url('WhatsApp Image 2026-05-29 at 08.52.35.jpg')"></div>
+      <div class="slide" style="background-image:url('curso-destaque.jpg.png')"></div>
       <div class="slide" style="background-image:url('banner-curso-tecnico.jpg')"></div>
       <div class="slide" style="background-image:url('banner-rematricula.jpg')"></div>
       <div class="slide" style="background-image:url('banner-matricula.jpg')"></div>
@@ -1086,7 +1118,6 @@
 
     <div class="hero-overlay"></div>
 
-    <!-- 🌟 Marca d'água 00brother -->
     <div class="hero-watermark">00brother</div>
 
     <div class="hero-content" id="heroContent">
@@ -1122,7 +1153,6 @@
     </div>
   </section>
 
-  <!-- ================= HISTÓRIA ================= -->
   <div class="sobre-wrap" id="historia">
     <div class="sobre-flex">
       <div class="sobre-img-wrap reveal">
@@ -1157,7 +1187,6 @@
     </div>
   </div>
 
-  <!-- ================= NÚMEROS ================= -->
   <section class="numeros-wrap">
     <div class="cabecalho reveal">
       <span class="tag">Em números</span>
@@ -1185,7 +1214,6 @@
     </div>
   </section>
 
-  <!-- ================= MISSÃO / VISÃO / VALORES ================= -->
   <section class="mvv-wrap">
     <div class="cabecalho reveal">
       <span class="tag">Nossos princípios</span>
@@ -1229,7 +1257,6 @@
     </div>
   </section>
 
-  <!-- ================= LINHA DO TEMPO ================= -->
   <section class="timeline-wrap">
     <div class="cabecalho reveal">
       <span class="tag">Nossa trajetória</span>
@@ -1284,7 +1311,6 @@
   <section class="promo-carousel theme-amarelo" id="matricula">
 
     <div class="promo-slides-container">
-      <!-- Slide 1: Rematrícula -->
       <a href="https://www.areadoaluno.seed.pr.gov.br/servicosaoaluno/pages/publico/login.jsf?dswid=-763" target="_blank" rel="noopener" class="promo-slide slide-amarelo active">
         <div class="slide-blob b1"></div>
         <div class="slide-blob b2"></div>
@@ -1322,7 +1348,6 @@
         </div>
       </a>
 
-      <!-- Slide 2: EJA -->
       <a href="https://www.areadoaluno.seed.pr.gov.br/servicosaoaluno/pages/publico/login.jsf?dswid=-763" target="_blank" rel="noopener" class="promo-slide slide-azul">
         <div class="slide-blob b1"></div>
         <div class="slide-blob b2"></div>
@@ -1359,7 +1384,6 @@
         </div>
       </a>
 
-      <!-- Slide 3: Matrícula Inicial e Ed. Profissional -->
       <a href="https://www.areadoaluno.seed.pr.gov.br/servicosaoaluno/pages/publico/login.jsf?dswid=-763" target="_blank" rel="noopener" class="promo-slide slide-preto">
         <div class="slide-blob b1"></div>
         <div class="slide-blob b2"></div>
@@ -1399,7 +1423,6 @@
       </a>
     </div>
 
-    <!-- Setas de Navegação -->
     <button class="promo-nav prev" aria-label="Slide anterior">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="15 18 9 12 15 6"></polyline>
@@ -1411,7 +1434,6 @@
       </svg>
     </button>
 
-    <!-- Bolinhas Indicadoras -->
     <div class="promo-dots">
       <button class="promo-dot active" aria-label="Ir para o slide 1"></button>
       <button class="promo-dot" aria-label="Ir para o slide 2"></button>
@@ -1420,7 +1442,6 @@
 
   </section>
 
-  <!-- ================= RODAPÉ ================= -->
   <footer id="contato">
     <div class="footer-content">
       <div class="footer-brand">
@@ -1453,7 +1474,6 @@
     </div>
   </footer>
 
-  <!-- ================= MENU MOBILE (INFERIOR) ================= -->
   <nav class="menu-mobile" aria-label="Navegação principal">
     <a href="index.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -1478,6 +1498,13 @@
       </svg>
       <span>Cursos</span>
     </a>
+    <a href="sobre.html" class="ativo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+      </svg>
+      <span>Sobre</span>
+    </a>
     <a href="maisapp.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="1"></circle>
@@ -1486,16 +1513,26 @@
       </svg>
       <span>Mais app</span>
     </a>
-    <a href="sobre.html" class="ativo">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-      </svg>
-      <span>Sobre</span>
-    </a>
   </nav>
 
 <script>
+  /* ==========================================
+     SPLASH INTELIGENTE
+     - 1ª visita do site: 3s
+     - Navegações seguintes: 1s (mais curto)
+  ========================================== */
+  window.addEventListener('load', () => {
+    window.scrollTo(0, 0);
+    const splash = document.getElementById('splash');
+    const jaVisitou = sessionStorage.getItem('upSplashVisto');
+    const tempoSplash = jaVisitou ? 1000 : 3000;
+
+    setTimeout(() => {
+      if (splash) splash.classList.add('hide');
+      sessionStorage.setItem('upSplashVisto', '1');
+    }, tempoSplash);
+  });
+
   /* ==========================================
      HEADER INTELIGENTE (G1 Style) E MENU LATERAL
   ========================================== */
