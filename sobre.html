@@ -67,24 +67,6 @@
 
   ::selection{background:var(--amarelo);color:var(--preto);}
 
-  /* ================= SPLASH ================= */
-  #splash{
-    position:fixed;inset:0;
-    background:var(--branco);
-    display:flex;align-items:center;justify-content:center;
-    z-index:9999;
-    transition:opacity 1s ease, visibility 1s ease;
-  }
-  #splash.hide{opacity:0;visibility:hidden;}
-  #splash img{
-    width:520px;max-width:85vw;height:auto;
-    animation:pulsarLogo 2s ease-in-out infinite;
-  }
-  @keyframes pulsarLogo{
-    0%,100%{transform:scale(1);}
-    50%{transform:scale(1.06);}
-  }
-
   /* ================= HEADER G1 ================= */
   .site-header {
     position: fixed;
@@ -946,9 +928,6 @@
   }
 
   @media (max-width:640px){
-    #splash{padding-bottom:8vh;}
-    #splash img{width:320px;}
-
     /* Ajuste no Header Mobile */
     .site-header { padding: 35px 20px 15px; justify-content: center; }
     .site-header.scrolled { padding: 20px 20px 10px; }
@@ -1060,25 +1039,19 @@
 </head>
 <body>
 
-  <!-- SPLASH: Mantém a logo original -->
-  <div id="splash">
-    <img src="logo.png" alt="Logo da Unidade Polo">
-  </div>
-
   <!-- ================= MENU LATERAL ================= -->
   <div class="menu-overlay" id="menuOverlay"></div>
   <aside class="side-menu" id="sideMenu">
     <div class="side-menu-header">
-      <!-- Logo2 no Menu Lateral -->
       <img src="logo2.png" alt="Logo Unidade Polo">
       <button class="btn-close" id="btnClose" aria-label="Fechar menu">×</button>
     </div>
     <nav class="side-nav">
       <a href="index.html">🏠 Início</a>
       <a href="noticias.html">📰 Notícias</a>
-      <a href="sobre.html" class="active">📖 Sobre</a>
       <a href="cursos.html">🎓 Cursos</a>
       <a href="maisapp.html">📱 Mais app</a>
+      <a href="sobre.html" class="active">📖 Sobre</a>
     </nav>
   </aside>
 
@@ -1093,7 +1066,6 @@
     </button>
     
     <a href="index.html" class="header-logo">
-      <!-- Logo2 no Header Principal -->
       <img src="logo2.png" alt="Logo Unidade Polo">
     </a>
 
@@ -1101,13 +1073,6 @@
       Área do Aluno
     </a>
   </header>
-
-  <script>
-    if ('scrollRestoration' in history) {
-      history.scrollRestoration = 'manual';
-    }
-    window.scrollTo(0, 0);
-  </script>
 
   <!-- ================= HERO ================= -->
   <section class="hero">
@@ -1459,7 +1424,6 @@
   <footer id="contato">
     <div class="footer-content">
       <div class="footer-brand">
-        <!-- Logo2 no Rodapé -->
         <img src="logo2.png" alt="Logo Unidade Polo">
         <p>Educação de excelência, ambiente acolhedor e estrutura completa para desenvolver todo o seu potencial.</p>
         <p class="fundacao">Fundado em 1974</p>
@@ -1507,13 +1471,6 @@
       </svg>
       <span>Notícias</span>
     </a>
-    <a href="sobre.html" class="ativo">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-      </svg>
-      <span>Sobre</span>
-    </a>
     <a href="cursos.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
         <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
@@ -1529,17 +1486,16 @@
       </svg>
       <span>Mais app</span>
     </a>
+    <a href="sobre.html" class="ativo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+      </svg>
+      <span>Sobre</span>
+    </a>
   </nav>
 
 <script>
-  window.addEventListener('load', () => {
-    window.scrollTo(0, 0);
-    setTimeout(() => {
-      const splash = document.getElementById('splash');
-      if (splash) splash.classList.add('hide');
-    }, 3000);
-  });
-
   /* ==========================================
      HEADER INTELIGENTE (G1 Style) E MENU LATERAL
   ========================================== */
