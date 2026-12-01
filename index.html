@@ -713,8 +713,14 @@
     #splash{padding-bottom:8vh;}
     #splash img{width:320px;}
 
-    .site-header { padding: 12px 20px; justify-content: center; }
-    .site-header.scrolled { padding: 8px 20px; }
+    /* Ajuste no Header Mobile: Empurra a logo mais para baixo */
+    .site-header { 
+      padding: 35px 20px 15px; 
+      justify-content: center; 
+    }
+    .site-header.scrolled { 
+      padding: 20px 20px 10px; 
+    }
     .btn-menu, .btn-aluno-header { display: none; }
     .header-logo img { height: 45px; }
     .site-header.scrolled .header-logo img { height: 38px; }
@@ -731,6 +737,12 @@
     .hero p{font-size:clamp(1.05rem,4.5vw,1.25rem); margin-bottom:36px;}
     .hero-actions{flex-direction:column; align-items:stretch; gap:14px;}
     .hero-actions .btn{justify-content:center; padding:18px 34px; font-size:1.02rem;}
+
+    /* Ajuste no Scroll Indicator: Sobe ele para não sumir no mobile */
+    .scroll-indicator{
+      bottom: 95px;
+      font-size: .7rem;
+    }
 
     .hero-watermark{ bottom: 16px; right: 16px; font-size: 0.85rem; }
     .hero-watermark::before{font-size: 0.55rem;}
