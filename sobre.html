@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sobre - Unidade Polo</title>
 
-<link rel="icon" type="image/png" href="logo.png">
+<link rel="icon" type="image/png" href="logo2.png">
 
 <meta property="og:title" content="Conheça a Unidade Polo - Arapongas/PR">
 <meta property="og:description" content="Educação de excelência em Arapongas/PR. Curso Técnico em Desenvolvimento de Sistemas. Matrículas abertas!">
@@ -1036,7 +1036,6 @@
     .tl-conteudo{flex:1;padding:20px 20px;}
     .tl-conteudo p{font-size:.88rem;line-height:1.65;}
 
-    /* Moldura branca do banner de matrículas - mobile */
     .promo-wrapper{padding: 32px 16px;}
     .promo-wrapper .promo-carousel{border-radius: var(--r-md);}
 
@@ -1127,7 +1126,7 @@
     <div class="hero-bg" id="heroBanner">
       <div class="slide active slide-zoom" style="background-image:url('Entrada do Colégio Estadual Unidade Polo.png')"></div>
       <div class="slide" style="background-image:url('curso-destaque.jpg.png')"></div>
-      <div class="slide" style="background-image:url('banner-curso-tecnico.jpg')"></div>
+      <div class="slide" style="background-image:url('futurosefaz.png')"></div>
       <div class="slide" style="background-image:url('banner-rematricula.jpg')"></div>
       <div class="slide" style="background-image:url('banner-matricula.jpg')"></div>
     </div>
@@ -1540,9 +1539,7 @@
   </nav>
 
 <script>
-  /* ==========================================
-     SPLASH INTELIGENTE
-  ========================================== */
+  /* SPLASH INTELIGENTE */
   window.addEventListener('load', () => {
     window.scrollTo(0, 0);
     const splash = document.getElementById('splash');
@@ -1555,9 +1552,7 @@
     }, tempoSplash);
   });
 
-  /* ==========================================
-     HEADER INTELIGENTE E MENU LATERAL
-  ========================================== */
+  /* HEADER + MENU LATERAL */
   const siteHeader = document.getElementById('siteHeader');
   const btnMenu = document.getElementById('btnMenu');
   const sideMenu = document.getElementById('sideMenu');
@@ -1581,9 +1576,7 @@
   btnClose.addEventListener('click', toggleMenu);
   menuOverlay.addEventListener('click', toggleMenu);
 
-  /* ==========================================
-     BANNER ROTATIVO (HERO)
-  ========================================== */
+  /* BANNER HERO */
   (function iniciarBanner(){
     const bgSlides = document.querySelectorAll('#heroBanner .slide');
     const contentSlides = document.querySelectorAll('#heroContent .hero-slide');
@@ -1600,9 +1593,7 @@
     }, 5000);
   })();
 
-  /* ==========================================
-     CONTADORES (NÚMEROS)
-  ========================================== */
+  /* CONTADORES */
   function animarContador(el) {
     const alvo = parseInt(el.dataset.count, 10);
     const sufixo = el.dataset.suffix || '';
@@ -1628,9 +1619,7 @@
 
   document.querySelectorAll('[data-count]').forEach((el) => ioContador.observe(el));
 
-  /* ==========================================
-     REVEAL ON SCROLL
-  ========================================== */
+  /* REVEAL */
   const io = new IntersectionObserver((entradas) => {
     entradas.forEach((entrada) => {
       if (!entrada.isIntersecting) return;
@@ -1644,9 +1633,7 @@
     io.observe(el);
   });
 
-  /* ==========================================
-     CONTROLE DO BANNER ROTATIVO (MATRÍCULAS)
-  ========================================== */
+  /* BANNER MATRÍCULAS */
   const slides = document.querySelectorAll('.promo-slide');
   const dots = document.querySelectorAll('.promo-dot');
   const carousel = document.querySelector('.promo-carousel');
