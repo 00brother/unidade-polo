@@ -3,9 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conheça a Unidade Polo</title>
+<title>Notícias - Unidade Polo</title>
 
 <link rel="icon" type="image/png" href="logo2.png">
+
+<meta property="og:title" content="Notícias - Unidade Polo">
+<meta property="og:description" content="Fique por dentro de tudo o que acontece na Unidade Polo: novidades, conquistas, avisos e eventos.">
+<meta property="og:image" content="logo.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Notícias - Unidade Polo">
+<meta name="twitter:description" content="Fique por dentro de tudo o que acontece na Unidade Polo.">
+<meta name="twitter:image" content="logo.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,6 +62,7 @@
   }
   img{display:block;max-width:100%;}
   a{text-decoration:none;}
+  button{font-family:var(--fonte);}
 
   ::selection{background:var(--amarelo);color:var(--preto);}
 
@@ -213,13 +225,12 @@
   /* ================= HERO ================= */
   .hero{
     position:relative;
-    min-height:100vh;
-    min-height:100svh;
+    min-height:55vh;
     display:flex;align-items:center;justify-content:center;
     text-align:center;
     overflow:hidden;
     isolation:isolate;
-    padding:140px 24px 130px;
+    padding:140px 24px 100px;
   }
 
   .hero-bg{
@@ -232,16 +243,14 @@
     background-size:cover;
     background-repeat:no-repeat;
     background-position:center;
-    opacity:0;
+    opacity:1;
   }
-  .hero-bg .slide.active{opacity:1;}
 
   .hero-overlay{
     position:absolute;inset:0;z-index:-2;
-    background:rgba(0,0,0,.45);
+    background:linear-gradient(180deg, rgba(10,13,20,.55) 0%, rgba(10,13,20,.35) 60%, rgba(10,13,20,.65) 100%);
   }
 
-  /* 🌟 Marca d'água 00brother */
   .hero-watermark{
     position:absolute;
     bottom: 20px;
@@ -268,433 +277,550 @@
     opacity: 0.7;
   }
 
-  .hero-content{position:relative;max-width:1100px;}
+  .hero-content{
+    position:relative;
+    max-width:820px;
+    width:100%;
+  }
 
   .hero-badge{
-    display:inline-flex;align-items:center;gap:11px;
+    display:inline-flex;align-items:center;gap:9px;
     background:rgba(255,255,255,.12);
-    border:1.5px solid rgba(255,193,7,.55);
+    border:1px solid rgba(255,193,7,.55);
     color:var(--amarelo-claro);
-    padding:14px 32px;border-radius:100px;
-    font-size:1rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    padding:9px 22px;border-radius:100px;
+    font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
     backdrop-filter:blur(10px);
-    margin-bottom:34px;
-    animation:subir .9s var(--ease) both;
+    margin-bottom:24px;
   }
   .hero-badge::before{
-    content:'';width:12px;height:12px;border-radius:50%;
+    content:'';width:8px;height:8px;border-radius:50%;
     background:var(--amarelo);
-    box-shadow:0 0 0 5px rgba(255,193,7,.25);
+    box-shadow:0 0 0 4px rgba(255,193,7,.25);
     animation:pulsar 2s infinite;
   }
   @keyframes pulsar{
-    0%,100%{box-shadow:0 0 0 5px rgba(255,193,7,.25);}
-    50%{box-shadow:0 0 0 10px rgba(255,193,7,0);}
+    0%,100%{box-shadow:0 0 0 4px rgba(255,193,7,.25);}
+    50%{box-shadow:0 0 0 9px rgba(255,193,7,0);}
   }
 
   .hero h1{
-    font-size:clamp(3rem, 8vw, 6rem);
+    font-size:clamp(2rem, 5.5vw, 4rem);
     font-weight:900;
-    line-height:1.08;
+    line-height:1.1;
     letter-spacing:-.02em;
     color:var(--branco);
-    text-shadow:0 4px 24px rgba(0,0,0,.45);
-    margin-bottom:28px;
-    animation:subir .9s .12s var(--ease) both;
+    text-shadow:0 4px 24px rgba(0,0,0,.35);
+    margin-bottom:18px;
   }
   .hero h1 em{
     font-style:normal;
     color:var(--amarelo);
   }
   .hero p{
-    font-size:clamp(1.25rem,2.8vw,1.65rem);
-    color:rgba(255,255,255,.95);
+    font-size:clamp(1rem,2vw,1.15rem);
+    color:rgba(255,255,255,.92);
     font-weight:400;
     line-height:1.65;
-    text-shadow:0 2px 16px rgba(0,0,0,.50);
-    max-width:820px;margin:0 auto 48px;
-    animation:subir .9s .24s var(--ease) both;
-  }
-  .hero-actions{
-    display:flex;gap:18px;justify-content:center;flex-wrap:wrap;
-    animation:subir .9s .36s var(--ease) both;
-  }
-  .btn{
-    display:inline-flex;align-items:center;gap:14px;
-    padding:22px 48px;border-radius:100px;
-    font-weight:700;font-size:1.15rem;
-    transition:.4s var(--ease);
-  }
-  .btn-primary{
-    background:var(--amarelo);color:var(--preto);
-    box-shadow:0 14px 34px rgba(255,193,7,.42);
-  }
-  .btn-primary:hover{
-    background:var(--amarelo-claro);
-    transform:translateY(-4px);
-    box-shadow:0 22px 46px rgba(255,193,7,.55);
+    text-shadow:0 2px 12px rgba(0,0,0,.30);
+    max-width:600px;margin:0 auto;
   }
 
-  @keyframes subir{
-    from{opacity:0;transform:translateY(34px);}
-    to{opacity:1;transform:translateY(0);}
+  /* ================= SEÇÕES DE NOTÍCIAS ================= */
+  .noticias-section{
+    padding:80px 26px;
+  }
+  .noticias-section--branco{background:var(--branco);}
+  .noticias-section--cinza{
+    background:var(--cinza-claro);
+    border-top:1px solid var(--borda);
+    border-bottom:1px solid var(--borda);
   }
 
-  /* ================= INDICADOR DE SCROLL ================= */
-  .scroll-indicator{
-    position:absolute;
-    bottom:26px;
-    left:50%;
-    transform:translateX(-50%);
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:8px;
-    color:rgba(255,255,255,.85);
-    font-size:.78rem;
-    font-weight:600;
-    letter-spacing:.18em;
-    text-transform:uppercase;
-    text-decoration:none;
-    z-index:2;
-    animation:flutuarSeta 2.2s ease-in-out infinite;
-    transition:opacity .4s var(--ease);
-  }
-  .scroll-indicator:hover{color:var(--amarelo);}
-  .scroll-indicator svg{
-    width:26px;height:26px;
-    stroke:currentColor;
-    animation:pularSeta 1.6s ease-in-out infinite;
-  }
-  @keyframes flutuarSeta{
-    0%,100%{transform:translate(-50%,0);}
-    50%{transform:translate(-50%,6px);}
-  }
-  @keyframes pularSeta{
-    0%,100%{transform:translateY(0);opacity:.9;}
-    50%{transform:translateY(5px);opacity:1;}
-  }
-  .scroll-indicator.esconder{opacity:0;pointer-events:none;}
-
-  @media (min-width:641px){ .scroll-indicator{display:none;} }
-
-  /* ================= PROMO WRAPPER (moldura branca propaganda) ================= */
-  .promo-wrapper{
-    background: var(--branco);
-    padding: 55px 26px;
+  .noticias-section .conteudo{
+    max-width:1180px;
+    margin:0 auto;
   }
 
-  .promo-wrapper .promo-carousel{
-    max-width: 1180px;
-    margin: 0 auto;
-    border-radius: var(--r-lg);
-    box-shadow: 0 22px 55px rgba(10, 13, 20, 0.16);
-  }
-
-  /* ================= BANNER ROTATIVO ================= */
-  .promo-carousel{
-    position:relative;
-    overflow:hidden;
-    isolation:isolate;
-  }
-
-  .promo-slides-container{
-    display:grid;
-    grid-template-areas:"slide";
-  }
-
-  .promo-slide{
-    grid-area:slide;
-    padding:45px 50px 55px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
+  .cabecalho{
     text-align:center;
-    text-decoration:none;
-    color:inherit;
-    opacity:0;
-    visibility:hidden;
-    transition:opacity .6s ease, visibility .6s ease;
-    z-index:1;
-    position:relative;
+    margin-bottom:50px;
   }
-  
-  .promo-slide.active{
-    opacity:1;
-    visibility:visible;
-    z-index:2;
-  }
-
-  .slide-amarelo{ background:var(--amarelo); color:var(--preto); }
-  .slide-azul{ background:var(--azul); color:var(--branco); }
-  .slide-preto{ background:var(--preto); color:var(--branco); }
-
-  .slide-blob{
-    position:absolute;
-    border-radius:50%;
-    filter:blur(60px);
-    z-index:-1;
-    opacity:0.3;
-    animation:floatBlob 8s infinite alternate ease-in-out;
-  }
-  .slide-amarelo .slide-blob{ background:var(--branco); }
-  .slide-azul .slide-blob{ background:var(--azul-claro); }
-  .slide-preto .slide-blob{ background:var(--azul-medio); }
-  .slide-blob.b1{ width:250px; height:250px; top:-80px; left:-80px; }
-  .slide-blob.b2{ width:200px; height:200px; bottom:-80px; right:-80px; animation-delay:-4s; }
-
-  @keyframes floatBlob{
-    0%{ transform:translate(0,0) scale(1); }
-    100%{ transform:translate(30px,20px) scale(1.1); }
-  }
-
-  .promo-slide > *{ opacity:0; transform:translateY(20px); }
-  .promo-slide.active > *{ animation:slideUpFade .6s ease forwards; }
-  .promo-slide.active > .promo-icon{ animation-delay:0.1s; }
-  .promo-slide.active > .badge{ animation-delay:0.2s; }
-  .promo-slide.active > h2{ animation-delay:0.3s; }
-  .promo-slide.active > p{ animation-delay:0.4s; }
-  .promo-slide.active > .promo-info{ animation-delay:0.5s; }
-  .promo-slide.active > .promo-btn{ animation-delay:0.6s; }
-
-  @keyframes slideUpFade{
-    to{ opacity:1; transform:translateY(0); }
-  }
-
-  .promo-icon{
-    width:56px; height:56px;
-    border-radius:50%;
-    display:flex; align-items:center; justify-content:center;
-    margin-bottom:16px;
-  }
-  .promo-icon svg{ width:26px; height:26px; }
-  
-  .slide-amarelo .promo-icon{ background:rgba(10,13,20,.1); color:var(--preto); }
-  .slide-azul .promo-icon{ background:rgba(255,255,255,.15); color:var(--branco); }
-  .slide-preto .promo-icon{ background:rgba(255,255,255,.15); color:var(--branco); }
-
-  .promo-slide .badge{
-    display:inline-block;
-    padding:6px 16px; border-radius:100px;
-    font-size:.7rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase;
-    margin-bottom:14px;
-  }
-  .slide-amarelo .badge{ background:var(--preto); color:var(--amarelo); }
-  .slide-azul .badge, .slide-preto .badge{ background:var(--amarelo); color:var(--preto); }
-
-  .promo-slide h2{
-    font-size:clamp(1.5rem,3.5vw,2.2rem);
-    font-weight:900; letter-spacing:-.02em; line-height:1.15;
-    margin-bottom:8px; max-width:800px;
-  }
-  .promo-slide > p{
-    font-size:clamp(.95rem,1.8vw,1.05rem);
-    font-weight:400; line-height:1.5;
-    max-width:700px; margin:0 auto 20px;
-  }
-  .slide-amarelo > p{ color:rgba(10,13,20,.75); }
-  .slide-azul > p, .slide-preto > p{ color:rgba(255,255,255,.85); }
-
-  .promo-info{
-    display:flex; gap:12px; flex-wrap:wrap; justify-content:center;
-    margin-bottom:24px; width:100%; max-width:650px;
-  }
-  .info-box{
-    flex:1; min-width:200px;
-    padding:12px 16px; border-radius:var(--r-sm);
-    text-align:left;
-  }
-  .slide-amarelo .info-box{ background:rgba(255,255,255,.4); }
-  .slide-azul .info-box, .slide-preto .info-box{ background:rgba(255,255,255,.12); }
-
-  .info-box strong{
-    display:block; font-size:.72rem; text-transform:uppercase;
-    letter-spacing:.08em; margin-bottom:4px; opacity:.8;
-  }
-  .info-box span{
-    font-size:.95rem; font-weight:700; line-height:1.3; display:block;
-  }
-  .slide-azul .info-box .data-alterada{ color:var(--amarelo); }
-
-  .promo-btn{
-    display:inline-flex; align-items:center; gap:10px;
-    padding:12px 32px; border-radius:100px;
-    font-weight:700; font-size:.92rem;
-    transition:.4s var(--ease);
-    box-shadow:0 8px 20px rgba(0,0,0,.15);
-  }
-  .slide-amarelo .promo-btn{ background:var(--preto); color:var(--amarelo); }
-  .slide-azul .promo-btn, .slide-preto .promo-btn{ background:var(--amarelo); color:var(--preto); }
-  
-  .promo-btn svg{ transition:transform .4s var(--ease); }
-  .promo-slide:hover .promo-btn{ transform:scale(1.03); }
-  .promo-slide:hover .promo-btn svg{ transform:translateX(4px); }
-
-  .promo-nav{
-    position:absolute;
-    top:50%; transform:translateY(-50%);
-    z-index:10;
-    width:44px; height:44px;
-    border-radius:50%;
-    background:rgba(255,255,255,.15);
-    backdrop-filter:blur(10px);
-    -webkit-backdrop-filter:blur(10px);
-    border:1px solid rgba(255,255,255,.3);
-    color:#fff;
-    display:flex; align-items:center; justify-content:center;
-    cursor:pointer;
-    transition:.3s var(--ease);
-  }
-  .promo-nav:hover{
-    background:rgba(255,255,255,.35);
-    transform:translateY(-50%) scale(1.1);
-  }
-  .promo-nav.prev{ left:20px; }
-  .promo-nav.next{ right:20px; }
-
-  .promo-carousel.theme-amarelo .promo-nav{
-    background:rgba(0,0,0,.08);
-    border-color:rgba(0,0,0,.15);
+  .cabecalho h2{
+    font-size:clamp(1.75rem,4vw,2.6rem);
+    font-weight:700;letter-spacing:-.01em;line-height:1.2;
     color:var(--preto);
   }
-  .promo-carousel.theme-amarelo .promo-nav:hover{
-    background:rgba(0,0,0,.2);
-  }
-
-  .promo-dots{
-    position:absolute;
-    bottom:16px; left:50%; transform:translateX(-50%);
-    z-index:10;
-    display:flex; gap:6px;
-  }
-  .promo-dot{
-    width:8px; height:8px; border-radius:50%;
-    border:none; background:rgba(255,255,255,.4);
-    cursor:pointer; transition:.3s var(--ease);
-    padding:0;
-  }
-  .promo-dot.active{
+  .cabecalho h2 span{color:var(--azul-medio);}
+  .cabecalho .linha{
+    width:66px;height:5px;border-radius:99px;
     background:var(--amarelo);
-    transform:scale(1.2);
-    width:24px; border-radius:10px;
+    margin:20px auto 0;
   }
-  .promo-carousel.theme-amarelo .promo-dot{ background:rgba(0,0,0,.2); }
-  .promo-carousel.theme-amarelo .promo-dot.active{ background:var(--preto); }
 
-  /* ================= MINI BLOCOS ================= */
-  .mini-section{
-    max-width:1180px; margin:0 auto; padding:40px 26px;
+  /* ================= DESTAQUE PRINCIPAL ================= */
+  .destaque-card{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    background:var(--branco);
+    border:1px solid var(--borda);
+    border-radius:var(--r-lg);
+    overflow:hidden;
+    text-decoration:none;
+    color:inherit;
+    transition:.45s var(--ease);
+    box-shadow:var(--sh-sm);
+    cursor:pointer;
+    text-align:left;
+    width:100%;
   }
-  .mini-section:first-of-type{padding-top:60px;}
-  .mini-section:last-of-type{padding-bottom:60px;}
+  .destaque-card:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--sh-md);
+    border-color:transparent;
+  }
 
-  .mini-card{
-    display:flex; align-items:center; gap:24px;
-    background:var(--branco); border:1px solid var(--borda);
-    border-radius:var(--r-md); padding:20px;
-    text-decoration:none; color:inherit;
-    transition:.4s var(--ease); position:relative; overflow:hidden;
+  .destaque-img{
+    position:relative;
+    overflow:hidden;
+    min-height:400px;
   }
-  .mini-card::before{
-    content:''; position:absolute; left:0; top:0; bottom:0; width:5px;
-    background:var(--amarelo); transform:scaleY(0); transform-origin:top;
+  .destaque-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.6s var(--ease);
+  }
+  .destaque-card:hover .destaque-img img{
+    transform:scale(1.05);
+  }
+
+  .destaque-info{
+    padding:45px 40px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .destaque-info h3{
+    font-size:clamp(1.4rem,2.6vw,1.9rem);
+    font-weight:700;
+    line-height:1.25;
+    letter-spacing:-.01em;
+    color:var(--preto);
+    margin-bottom:16px;
+  }
+  .destaque-info p{
+    font-size:.98rem;
+    line-height:1.7;
+    color:var(--cinza);
+    margin-bottom:22px;
+  }
+
+  /* ================= CATEGORIAS ================= */
+  .categoria{
+    display:inline-block;
+    align-self:flex-start;
+    font-size:.68rem;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    padding:6px 14px;
+    border-radius:100px;
+    margin-bottom:16px;
+  }
+  .categoria.conquistas{ background:rgba(255,193,7,.25); color:#7a5b00; }
+  .categoria.avisos{ background:rgba(239,68,68,.13); color:#c41e1e; }
+  .categoria.eventos{ background:rgba(34,197,94,.15); color:#0b6b3a; }
+  .categoria.tecnologia{ background:rgba(21,101,192,.12); color:var(--azul-medio); }
+  .categoria.escola{ background:rgba(107,114,128,.13); color:#4b5563; }
+
+  /* ================= DATA (só ano) ================= */
+  .news-data{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:.82rem;
+    color:var(--cinza);
+    font-weight:600;
+    letter-spacing:.04em;
+  }
+  .news-data svg{
+    width:15px;
+    height:15px;
+    stroke-width:2;
+    flex-shrink:0;
+  }
+
+  /* ================= GRID DE NOTÍCIAS ================= */
+  .noticias-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+    gap:24px;
+  }
+
+  .news-card{
+    display:flex;
+    flex-direction:column;
+    background:var(--branco);
+    border:1px solid var(--borda);
+    border-radius:var(--r-md);
+    overflow:hidden;
+    text-decoration:none;
+    color:inherit;
+    transition:.45s var(--ease);
+    box-shadow:var(--sh-sm);
+    cursor:pointer;
+    text-align:left;
+    width:100%;
+  }
+  .news-card:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--sh-md);
+    border-color:transparent;
+  }
+
+  .news-img{
+    position:relative;
+    overflow:hidden;
+    aspect-ratio:16/10;
+  }
+  .news-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.6s var(--ease);
+  }
+  .news-card:hover .news-img img{
+    transform:scale(1.06);
+  }
+
+  /* Badge de fotos (tipo Instagram "1/3") */
+  .fotos-badge{
+    position:absolute;
+    top:14px;
+    right:14px;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:rgba(10,13,20,.75);
+    backdrop-filter:blur(8px);
+    color:var(--branco);
+    padding:5px 12px;
+    border-radius:100px;
+    font-size:.72rem;
+    font-weight:700;
+    pointer-events:none;
+  }
+  .fotos-badge svg{
+    width:14px;
+    height:14px;
+    stroke-width:2.2;
+  }
+
+  .news-info{
+    padding:22px 24px 26px;
+    display:flex;
+    flex-direction:column;
+    flex:1;
+  }
+  .news-info h3{
+    font-size:1.1rem;
+    font-weight:700;
+    line-height:1.35;
+    letter-spacing:-.005em;
+    color:var(--preto);
+    margin-bottom:10px;
+  }
+  .news-info p{
+    font-size:.9rem;
+    color:var(--cinza);
+    line-height:1.55;
+    margin-bottom:18px;
+    flex:1;
+  }
+
+  /* ================= MODAL DE MATÉRIA ================= */
+  .modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+    z-index:3000;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:40px 20px;
+    overflow-y:auto;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .35s ease, visibility .35s ease;
+  }
+  .modal-overlay.active{
+    opacity:1;
+    visibility:visible;
+  }
+
+  .modal{
+    position:relative;
+    background:var(--branco);
+    border-radius:var(--r-lg);
+    max-width:820px;
+    width:100%;
+    margin:auto;
+    overflow:hidden;
+    box-shadow:0 40px 100px rgba(0,0,0,.5);
+    transform:translateY(30px);
     transition:transform .4s var(--ease);
   }
-  .mini-card:hover{
-    transform:translateY(-4px); box-shadow:var(--sh-md); border-color:transparent;
-  }
-  .mini-card:hover::before{transform:scaleY(1);}
-
-  .mini-img{
-    flex-shrink:0; width:140px; height:110px;
-    border-radius:var(--r-sm); overflow:hidden; position:relative;
-  }
-  .mini-img img{
-    width:100%; height:100%; object-fit:cover; transition:.5s var(--ease);
-  }
-  .mini-card:hover .mini-img img{transform:scale(1.08);}
-
-  .mini-info{flex:1; min-width:0;}
-
-  .mini-tag{
-    display:inline-block; font-size:.68rem; font-weight:700;
-    letter-spacing:.15em; text-transform:uppercase;
-    color:var(--azul-medio); background:rgba(21,101,192,.10);
-    padding:5px 12px; border-radius:100px; margin-bottom:10px;
-  }
-  .mini-info h3{
-    font-size:clamp(1.1rem,2.2vw,1.35rem); font-weight:700;
-    line-height:1.3; color:var(--preto); margin-bottom:8px;
-  }
-  .mini-info p{
-    font-size:.92rem; color:var(--cinza); line-height:1.5; margin:0;
+  .modal-overlay.active .modal{
+    transform:translateY(0);
   }
 
-  .mini-seta{
-    flex-shrink:0; width:44px; height:44px; border-radius:50%;
-    background:var(--amarelo); color:var(--preto);
-    display:grid; place-items:center; transition:.4s var(--ease);
+  .modal-close{
+    position:absolute;
+    top:18px;
+    right:18px;
+    z-index:10;
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:rgba(10,13,20,.75);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.2);
+    color:var(--branco);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:.3s var(--ease);
   }
-  .mini-card:hover .mini-seta{
-    background:var(--preto); color:var(--amarelo); transform:translateX(4px);
+  .modal-close:hover{
+    background:var(--amarelo);
+    color:var(--preto);
+    transform:rotate(90deg) scale(1.05);
+  }
+  .modal-close svg{
+    width:22px;
+    height:22px;
+    stroke-width:2.5;
   }
 
-  .mini-card.noticias .mini-tag{ color:var(--azul-medio); background:rgba(21,101,192,.10); }
-  .mini-card.cursos .mini-tag{ color:#7a5b00; background:rgba(255,193,7,.25); }
-  .mini-card.app .mini-tag{ color:#0b6b3a; background:rgba(34,197,94,.15); }
+  /* Galeria / carrossel */
+  .modal-galeria{
+    position:relative;
+    background:var(--preto-suave);
+    width:100%;
+    aspect-ratio:16/10;
+    overflow:hidden;
+  }
+  .modal-galeria .foto{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    transition:opacity .4s ease;
+  }
+  .modal-galeria .foto.active{
+    opacity:1;
+    z-index:1;
+  }
+  .modal-galeria .foto img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  .galeria-nav{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:5;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:rgba(255,255,255,.2);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.35);
+    color:var(--branco);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:.3s var(--ease);
+    opacity:0;
+  }
+  .modal-galeria:hover .galeria-nav{
+    opacity:1;
+  }
+  .galeria-nav:hover{
+    background:rgba(255,255,255,.4);
+  }
+  .galeria-nav.prev{left:14px;}
+  .galeria-nav.next{right:14px;}
+  .galeria-nav svg{
+    width:22px;
+    height:22px;
+    stroke-width:2.5;
+  }
+
+  .galeria-contador{
+    position:absolute;
+    top:14px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:5;
+    background:rgba(10,13,20,.75);
+    backdrop-filter:blur(8px);
+    color:var(--branco);
+    padding:5px 14px;
+    border-radius:100px;
+    font-size:.76rem;
+    font-weight:700;
+    letter-spacing:.04em;
+    display:none;
+  }
+  .galeria-contador.visivel{display:inline-block;}
+
+  .galeria-dots{
+    position:absolute;
+    bottom:14px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:5;
+    display:none;
+    gap:7px;
+  }
+  .galeria-dots.visivel{display:flex;}
+  .galeria-dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    border:none;
+    background:rgba(255,255,255,.45);
+    cursor:pointer;
+    padding:0;
+    transition:.3s var(--ease);
+  }
+  .galeria-dot.active{
+    background:var(--amarelo);
+    width:22px;
+    border-radius:10px;
+  }
+
+  /* Conteúdo da matéria */
+  .modal-conteudo{
+    padding:40px 44px 44px;
+  }
+  .modal-conteudo .categoria{
+    margin-bottom:16px;
+  }
+  .modal-conteudo h2{
+    font-size:clamp(1.4rem,3vw,2rem);
+    font-weight:900;
+    line-height:1.2;
+    letter-spacing:-.01em;
+    color:var(--preto);
+    margin-bottom:14px;
+  }
+  .modal-conteudo .news-data{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:.86rem;
+    color:var(--cinza);
+    font-weight:600;
+    margin-bottom:24px;
+    padding-bottom:24px;
+    border-bottom:1px solid var(--borda);
+    width:100%;
+  }
+  .modal-conteudo .news-data svg{
+    width:16px;
+    height:16px;
+  }
+
+  .modal-texto{
+    font-size:1rem;
+    line-height:1.85;
+    color:var(--preto-suave);
+  }
+  .modal-texto p{
+    margin-bottom:16px;
+  }
+  .modal-texto p:last-child{
+    margin-bottom:0;
+  }
 
   /* ================= RODAPÉ ================= */
   footer{
-    background:#070d1c; color:var(--branco); padding:70px 26px 26px;
-    position:relative; overflow:hidden;
+    background:#070d1c;
+    color:var(--branco);
+    padding:70px 26px 26px;
+    position:relative;
+    overflow:hidden;
   }
   footer::before{
-    content:''; position:absolute; top:0; left:0; right:0; height:4px;
+    content:'';position:absolute;top:0;left:0;right:0;height:4px;
     background:var(--amarelo);
   }
-
   .footer-content{
-    display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr;
-    gap:40px; max-width:1180px; margin:0 auto 50px;
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:40px;
+    max-width:1180px;margin:0 auto 50px;
   }
-  .footer-brand img{width:56px; margin-bottom:18px;}
+  .footer-brand img{width:56px;margin-bottom:18px;}
   .footer-brand p{
-    font-size:.92rem; line-height:1.75;
-    color:rgba(255,255,255,.58); max-width:280px;
+    font-size:.92rem;line-height:1.75;
+    color:rgba(255,255,255,.58);
+    max-width:280px;
   }
   .footer-brand .fundacao{
-    font-size:.84rem; color:var(--amarelo);
-    font-weight:700; margin-top:14px; letter-spacing:.04em;
+    font-size:.84rem;
+    color:var(--amarelo);
+    font-weight:700;
+    margin-top:14px;
+    letter-spacing:.04em;
   }
-
   .footer-col h4{
-    font-size:.84rem; font-weight:700; letter-spacing:.14em;
-    text-transform:uppercase; color:var(--amarelo); margin-bottom:20px;
+    font-size:.84rem;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;
+    color:var(--amarelo);
+    margin-bottom:20px;
   }
-  .footer-col a, .footer-col p{
-    display:block; font-size:.94rem; color:rgba(255,255,255,.65);
-    margin-bottom:11px; transition:.3s var(--ease);
+  .footer-col a,
+  .footer-col p{
+    display:block;
+    font-size:.94rem;
+    color:rgba(255,255,255,.65);
+    margin-bottom:11px;
+    transition:.3s var(--ease);
   }
-  .footer-col a:hover{ color:var(--amarelo); transform:translateX(5px); }
+  .footer-col a:hover{
+    color:var(--amarelo);
+    transform:translateX(5px);
+  }
 
   .footer-bottom{
-    max-width:1180px; margin:0 auto; padding-top:26px;
+    max-width:1180px;margin:0 auto;
+    padding-top:26px;
     border-top:1px solid rgba(255,255,255,.10);
-    display:flex; flex-wrap:wrap; gap:12px;
-    justify-content:space-between; align-items:center;
-    font-size:.88rem; color:rgba(255,255,255,.45);
+    display:flex;flex-wrap:wrap;gap:12px;
+    justify-content:space-between;align-items:center;
+    font-size:.88rem;color:rgba(255,255,255,.45);
   }
-  .footer-bottom strong{color:var(--amarelo); font-weight:700;}
+  .footer-bottom strong{color:var(--amarelo);font-weight:700;}
 
   /* ================= REVEAL ================= */
   .reveal{
-    opacity:0; transform:translateY(38px);
+    opacity:0;transform:translateY(38px);
     transition:opacity .85s var(--ease), transform .85s var(--ease);
   }
-  .reveal.visivel{opacity:1; transform:none;}
+  .reveal.visivel{opacity:1;transform:none;}
 
-  /* ================= MENU MOBILE (INFERIOR) ================= */
+  /* ================= MENU MOBILE ================= */
   .menu-mobile{
     display:none;
     position:fixed;
@@ -721,19 +847,31 @@
 
   /* ================= RESPONSIVO ================= */
   @media (max-width:1000px){
-    .footer-content{grid-template-columns:1fr 1fr; gap:34px;}
+    .footer-content{grid-template-columns:1fr 1fr;gap:34px;}
+  }
+
+  @media (max-width:800px){
+    .destaque-card{
+      grid-template-columns:1fr;
+    }
+    .destaque-img{
+      min-height:260px;
+    }
+    .destaque-info{
+      padding:32px 26px;
+    }
   }
 
   @media (max-width:640px){
     #splash{padding-bottom:8vh;}
     #splash img{width:320px;}
 
-    .site-header { 
-      padding: 35px 20px 15px; 
-      justify-content: center; 
+    .site-header{
+      padding: 35px 20px 15px;
+      justify-content: center;
     }
-    .site-header.scrolled { 
-      padding: 20px 20px 10px; 
+    .site-header.scrolled{
+      padding: 20px 20px 10px;
     }
     .btn-menu, .btn-aluno-header { display: none; }
     .header-logo img { height: 45px; }
@@ -743,81 +881,112 @@
     body { padding-bottom: 76px; }
 
     .hero{
-      min-height:100vh; min-height:100svh;
-      padding:100px 20px 90px;
+      min-height:auto;
+      padding:100px 20px 80px;
     }
-    .hero-badge{font-size:.82rem; padding:11px 24px; gap:9px; margin-bottom:26px;}
-    .hero h1{font-size:clamp(2.4rem, 10vw, 3.4rem); margin-bottom:22px;}
-    .hero p{font-size:clamp(1.05rem,4.5vw,1.25rem); margin-bottom:36px;}
-    .hero-actions{flex-direction:column; align-items:stretch; gap:14px;}
-    .hero-actions .btn{justify-content:center; padding:18px 34px; font-size:1.02rem;}
-
-    .scroll-indicator{
-      bottom: 95px;
-      font-size: .7rem;
+    .hero-badge{
+      margin-bottom:14px;
+      padding:7px 16px;
+      font-size:.68rem;
+    }
+    .hero h1{
+      font-size:clamp(1.7rem, 8vw, 2.4rem);
+      margin-bottom:12px;
+    }
+    .hero p{
+      font-size:.95rem;
+      line-height:1.55;
     }
 
     .hero-watermark{ bottom: 16px; right: 16px; font-size: 0.85rem; }
     .hero-watermark::before{font-size: 0.55rem;}
 
-    .promo-wrapper{padding: 32px 16px;}
-    .promo-wrapper .promo-carousel{border-radius: var(--r-md);}
+    .noticias-section{padding:55px 20px;}
 
-    .promo-slide{padding:35px 16px 45px;}
-    .promo-icon{width:48px; height:48px; margin-bottom:12px;}
-    .promo-icon svg{width:22px; height:22px;}
-    .promo-slide h2{font-size:clamp(1.4rem, 5.5vw, 1.8rem);}
-    .promo-slide > p{font-size:.92rem; margin-bottom:16px;}
-    
-    .promo-info{flex-direction:column; gap:10px; margin-bottom:20px;}
-    .info-box{padding:12px 16px; min-width:100%;}
-    
-    .promo-btn{width:100%; justify-content:center; padding:14px 20px; font-size:.92rem;}
-    
-    .promo-nav{width:36px; height:36px;}
-    .promo-nav.prev{left:8px;}
-    .promo-nav.next{right:8px;}
-    .promo-dots{bottom:12px;}
-    .promo-dot.active{width:20px;}
+    .cabecalho{margin-bottom:36px;}
 
-    .mini-section{padding:26px 20px;}
-    .mini-section:first-of-type{padding-top:40px;}
-    .mini-section:last-of-type{padding-bottom:40px;}
+    .destaque-img{
+      min-height:200px;
+    }
+    .destaque-info{
+      padding:26px 22px;
+    }
+    .destaque-info h3{
+      font-size:1.3rem;
+      margin-bottom:12px;
+    }
+    .destaque-info p{
+      font-size:.92rem;
+      margin-bottom:18px;
+    }
 
-    .mini-card{
-      flex-direction:column; text-align:center; padding:18px; gap:16px;
+    .noticias-grid{
+      grid-template-columns:1fr;
+      gap:18px;
     }
-    .mini-card::before{
-      left:0; top:0; right:0; bottom:auto; width:auto; height:4px;
-      transform:scaleX(0); transform-origin:left;
+
+    .news-info{
+      padding:18px 20px 22px;
     }
-    .mini-card:hover::before{transform:scaleX(1);}
-    .mini-img{width:100%; height:180px;}
-    .mini-info{width:100%;}
-    .mini-seta{
-      width:40px; height:40px; transform:rotate(90deg);
+    .news-info h3{
+      font-size:1.05rem;
     }
-    .mini-card:hover .mini-seta{
-      transform:rotate(90deg) translateX(4px);
+    .news-info p{
+      font-size:.88rem;
+    }
+
+    /* Modal mobile */
+    .modal-overlay{padding:0;}
+    .modal{
+      border-radius:0;
+      min-height:100vh;
+    }
+    .modal-galeria{
+      aspect-ratio:4/3;
+    }
+    .galeria-nav{
+      opacity:1;
+      width:38px;
+      height:38px;
+    }
+    .galeria-nav.prev{left:10px;}
+    .galeria-nav.next{right:10px;}
+    .modal-conteudo{
+      padding:28px 22px 36px;
+    }
+    .modal-conteudo h2{
+      font-size:1.3rem;
+    }
+    .modal-texto{
+      font-size:.94rem;
+      line-height:1.75;
+    }
+    .modal-close{
+      top:14px;
+      right:14px;
+      width:40px;
+      height:40px;
     }
 
     footer{padding:50px 20px 22px;}
-    .footer-content{grid-template-columns:1fr; gap:30px;}
-    .footer-bottom{justify-content:center; text-align:center;}
+    .footer-content{grid-template-columns:1fr;gap:30px;}
+    .footer-bottom{justify-content:center;text-align:center;}
   }
 
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{
-      animation-duration:.01ms !important; animation-iteration-count:1 !important;
-      transition-duration:.01ms !important; scroll-behavior:auto !important;
+      animation-duration:.01ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.01ms !important;
+      scroll-behavior:auto !important;
     }
-    .reveal{opacity:1; transform:none;}
+    .reveal{opacity:1;transform:none;}
   }
 </style>
 </head>
 <body>
 
-  <!-- SPLASH: Mantém a logo original -->
+  <!-- SPLASH -->
   <div id="splash">
     <img src="logo.png" alt="Logo da Unidade Polo">
   </div>
@@ -830,8 +999,8 @@
       <button class="btn-close" id="btnClose" aria-label="Fechar menu">×</button>
     </div>
     <nav class="side-nav">
-      <a href="index.html" class="active">🏠 Início</a>
-      <a href="noticias.html">📰 Notícias</a>
+      <a href="index.html">🏠 Início</a>
+      <a href="noticias.html" class="active">📰 Notícias</a>
       <a href="cursos.html">🎓 Cursos</a>
       <a href="sobre.html">📖 Sobre</a>
       <a href="maisapp.html">📱 Mais app</a>
@@ -866,236 +1035,356 @@
 
   <!-- ================= HERO ================= -->
   <section class="hero">
-    <div class="hero-bg" id="heroBanner">
-      <div class="slide active" style="background-image:url('Entrada do Colégio Estadual Unidade Polo.png')"></div>
+    <div class="hero-bg">
+      <div class="slide" style="background-image:url('noticia-destaque.jpg')"></div>
     </div>
     <div class="hero-overlay"></div>
 
-    <!-- 🌟 Marca d'água 00brother -->
     <div class="hero-watermark">00brother</div>
 
     <div class="hero-content">
-      <span class="hero-badge">Unidade Polo</span>
-      <h1>Conheça a <em>Unidade Polo</em></h1>
-      <p>Tudo o que você precisa saber em um só lugar — estrutura, história, números e o que faz a nossa escola ser diferente.</p>
-      <div class="hero-actions">
-        <a href="sobre.html" class="btn btn-primary">
-          Explorar a escola
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </a>
+      <span class="hero-badge">Notícias</span>
+      <h1>Fique por dentro da <em>Unidade Polo</em></h1>
+      <p>Acompanhe novidades, conquistas, avisos e tudo o que acontece na nossa escola.</p>
+    </div>
+  </section>
+
+  <!-- ================= DESTAQUE PRINCIPAL ================= -->
+  <section class="noticias-section noticias-section--branco">
+    <div class="conteudo">
+      <div class="cabecalho reveal">
+        <h2>Destaque</h2>
+        <div class="linha"></div>
+      </div>
+
+      <button class="destaque-card reveal" data-noticia="0" onclick="abrirNoticia(0)">
+        <div class="destaque-img">
+          <img src="foto-destaque-conselho.jpg" alt="Novo sistema de conselho de classe e projetos de TI">
+        </div>
+        <div class="destaque-info">
+          <span class="categoria tecnologia">💻 Tecnologia</span>
+          <h3>Unidade Polo lança sistema de conselho de classe e prepara novos projetos de TI</h3>
+          <p>A escola agora conta com uma plataforma digital para modernizar as reuniões pedagógicas e os alunos do Técnico já estão desenvolvendo novas soluções.</p>
+          <span class="news-data">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            2026
+          </span>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= GRID DE NOTÍCIAS ================= -->
+  <section class="noticias-section noticias-section--cinza">
+    <div class="conteudo">
+      <div class="cabecalho reveal">
+        <h2>Últimas <span>notícias</span></h2>
+        <div class="linha"></div>
+      </div>
+
+      <div class="noticias-grid">
+
+        <!-- 2026 -->
+        <button class="news-card reveal" data-noticia="1" onclick="abrirNoticia(1)">
+          <div class="news-img">
+            <img src="noticia-destaque.jpg" alt="Olimpíada de Matemática">
+          </div>
+          <div class="news-info">
+            <span class="categoria conquistas">🏆 Conquistas</span>
+            <h3>Alunos da Unidade Polo conquistam 1º lugar na Olimpíada de Matemática</h3>
+            <p>Equipe formada por 5 estudantes do Ensino Médio representou a escola na fase regional e garantiu vaga para a etapa nacional.</p>
+            <span class="news-data">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              2026
+            </span>
+          </div>
+        </button>
+
+        <button class="news-card reveal" data-noticia="2" onclick="abrirNoticia(2)">
+          <div class="news-img">
+            <img src="banner-rematricula.jpg" alt="Matrículas 2027">
+            <span class="fotos-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              3
+            </span>
+          </div>
+          <div class="news-info">
+            <span class="categoria avisos">📢 Avisos</span>
+            <h3>Matrículas 2027: confira o calendário completo</h3>
+            <p>Veja todas as datas importantes do processo de matrícula e rematrícula para o próximo ano letivo.</p>
+            <span class="news-data">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              2026
+            </span>
+          </div>
+        </button>
+
+        <button class="news-card reveal" data-noticia="3" onclick="abrirNoticia(3)">
+          <div class="news-img">
+            <img src="WhatsApp Image 2026-05-29 at 08.52.35.jpg" alt="Festa de encerramento 2026">
+            <span class="fotos-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              5
+            </span>
+          </div>
+          <div class="news-info">
+            <span class="categoria eventos">🎉 Eventos</span>
+            <h3>Festa de encerramento 2026: veja as fotos</h3>
+            <p>Confira os melhores momentos da celebração que reuniu alunos, professores e famílias.</p>
+            <span class="news-data">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              2026
+            </span>
+          </div>
+        </button>
+
+        <button class="news-card reveal" data-noticia="4" onclick="abrirNoticia(4)">
+          <div class="news-img">
+            <img src="curso-destaque.jpg.png" alt="App desenvolvido pelos alunos do Técnico">
+          </div>
+          <div class="news-info">
+            <span class="categoria tecnologia">💻 Tecnologia</span>
+            <h3>Alunos do Técnico em D.S. criam aplicativo para a escola</h3>
+            <p>Projeto desenvolvido na disciplina de Programação será usado para divulgar avisos e eventos internos.</p>
+            <span class="news-data">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              2026
+            </span>
+          </div>
+        </button>
+
+        <button class="news-card reveal" data-noticia="5" onclick="abrirNoticia(5)">
+          <div class="news-img">
+            <img src="futurosefaz.png" alt="Equipe de robótica vence feira regional">
+            <span class="fotos-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              4
+            </span>
+          </div>
+          <div class="news-info">
+            <span class="categoria conquistas">🏆 Conquistas</span>
+            <h3>Robótica vence feira regional em Londrina</h3>
+            <p>Nossa equipe garantiu o primeiro lugar na categoria Inovação e vai representar a região no estadual.</p>
+            <span class="news-data">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              2026
+            </span>
+          </div>
+        </button>
+
+        <button class="news-card reveal" data-noticia="6" onclick="abrirNoticia(6)">
+          <div class="news-img">
+            <img src="banner-matricula.jpg" alt="Semana Cultural 2026">
+          </div>
+          <div class="news-info">
+            <span class="categoria eventos">🎉 Eventos</span>
+            <h3>Semana Cultural 2026: inscrições abertas</h3>
+            <p>Alunos de todos os anos podem se inscrever nas apresentações de música, teatro, dança e poesia.</p>
+            <span class="news-data">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              2026
+            </span>
+          </div>
+        </button>
+
+        <button class="news-card reveal" data-noticia="7" onclick="abrirNoticia(7)">
+          <div class="news-img">
+            <img src="Entrada do Colégio Estadual Unidade Polo.png" alt="Novo laboratório de informática">
+          </div>
+          <div class="news-info">
+            <span class="categoria escola">📚 Escola</span>
+            <h3>Novo laboratório de informática é inaugurado</h3>
+            <p>Espaço moderno conta com 30 computadores novos para as aulas práticas do Curso Técnico.</p>
+            <span class="news-data">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              2026
+            </span>
+          </div>
+        </button>
+
+        <!-- 2025 -->
+        
+        <button class="news-card reveal" data-noticia="8" onclick="abrirNoticia(8)">
+          <div class="news-img">
+            <img src="foto-fap.jpg" alt="Alunos na FAP">
+          </div>
+          <div class="news-info">
+            <span class="categoria eventos">🎉 Eventos</span>
+            <h3>Alunos da Unidade Polo participam de evento na FAP</h3>
+            <p>Estudantes e professores marcaram presença em evento acadêmico, ampliando conhecimentos fora da sala de aula.</p>
+            <span class="news-data">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              2025
+            </span>
+          </div>
+        </button>
+
+        <button class="news-card reveal" data-noticia="9" onclick="abrirNoticia(9)">
+          <div class="news-img">
+            <img src="foto-jogo.jpg" alt="Jogos pedagógicos">
+          </div>
+          <div class="news-info">
+            <span class="categoria escola">📚 Escola</span>
+            <h3>Dinâmica em grupo e jogos pedagógicos movimentam as aulas</h3>
+            <p>Atividade interativa estimulou o trabalho em equipe, o raciocínio lógico e a participação ativa dos estudantes.</p>
+            <span class="news-data">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              2025
+            </span>
+          </div>
+        </button>
+
+        <button class="news-card reveal" data-noticia="10" onclick="abrirNoticia(10)">
+          <div class="news-img">
+            <img src="foto-roda.jpg" alt="Roda de conversa">
+          </div>
+          <div class="news-info">
+            <span class="categoria escola">📚 Escola</span>
+            <h3>Roda de conversa promove integração e escuta ativa</h3>
+            <p>Alunos e professores participaram de um momento dedicado ao diálogo e à troca de ideias.</p>
+            <span class="news-data">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              2025
+            </span>
+          </div>
+        </button>
+
+        <button class="news-card reveal" data-noticia="11" onclick="abrirNoticia(11)">
+          <div class="news-img">
+            <img src="foto-saeb.jpg" alt="Estudos para o SAEB">
+          </div>
+          <div class="news-info">
+            <span class="categoria escola">📚 Escola</span>
+            <h3>Estudantes se preparam para o SAEB com foco e dedicação</h3>
+            <p>Ação contou com a mediação dos professores e o uso de recursos digitais na lousa interativa.</p>
+            <span class="news-data">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              2025
+            </span>
+          </div>
+        </button>
+
       </div>
     </div>
-
-    <a href="#matricula" class="scroll-indicator" id="scrollIndicator" aria-label="Rolar para saber mais">
-      <span>Role para explorar</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="6 9 12 15 18 9"></polyline>
-      </svg>
-    </a>
   </section>
 
-  <!-- ================= BANNER ROTATIVO (com moldura branca) ================= -->
-  <div class="promo-wrapper">
-    <section class="promo-carousel theme-amarelo" id="matricula">
-      
-      <div class="promo-slides-container">
-        <!-- Slide 1: Rematrícula -->
-        <a href="https://www.areadoaluno.seed.pr.gov.br/servicosaoaluno/pages/publico/login.jsf?dswid=-763" target="_blank" rel="noopener" class="promo-slide slide-amarelo active">
-          <div class="slide-blob b1"></div>
-          <div class="slide-blob b2"></div>
-          
-          <div class="promo-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-            </svg>
-          </div>
-          
-          <span class="badge">Matrículas e Rematrículas 2027</span>
-          <h2>Rematrícula na mesma escola</h2>
-          <p>Continue na sua escola em 2027.</p>
-          
-          <div class="promo-info">
-            <div class="info-box">
-              <strong>Para quem</strong>
-              <span>Estudantes já matriculados na rede estadual em 2026.</span>
-            </div>
-            <div class="info-box">
-              <strong>Período</strong>
-              <span>09 a 22/11/2026</span>
-            </div>
-          </div>
-
-          <div class="promo-btn">
-            Acessar Área do Aluno
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </div>
-        </a>
-
-        <!-- Slide 2: EJA -->
-        <a href="https://www.areadoaluno.seed.pr.gov.br/servicosaoaluno/pages/publico/login.jsf?dswid=-763" target="_blank" rel="noopener" class="promo-slide slide-azul">
-          <div class="slide-blob b1"></div>
-          <div class="slide-blob b2"></div>
-
-          <div class="promo-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="23 4 23 10 17 10"></polyline>
-              <polyline points="1 20 1 14 7 14"></polyline>
-              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-            </svg>
-          </div>
-
-          <span class="badge">Matrículas e Rematrículas 2027</span>
-          <h2>EJA – intenção de matrícula</h2>
-          <p>Manifeste seu interesse na EJA 2027.</p>
-          
-          <div class="promo-info">
-            <div class="info-box">
-              <strong>Para quem</strong>
-              <span>Estudantes da Educação de Jovens e Adultos (EJA).</span>
-            </div>
-            <div class="info-box">
-              <strong>Período (Alterado)</strong>
-              <span class="data-alterada">09 a 11/12/2026</span>
-            </div>
-          </div>
-
-          <div class="promo-btn">
-            Acessar Área do Aluno
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </div>
-        </a>
-
-        <!-- Slide 3: Matrícula Inicial e Ed. Profissional -->
-        <a href="https://www.areadoaluno.seed.pr.gov.br/servicosaoaluno/pages/publico/login.jsf?dswid=-763" target="_blank" rel="noopener" class="promo-slide slide-preto">
-          <div class="slide-blob b1"></div>
-          <div class="slide-blob b2"></div>
-
-          <div class="promo-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <line x1="16" y1="13" x2="8" y2="13"></line>
-              <line x1="16" y1="17" x2="8" y2="17"></line>
-              <polyline points="10 9 9 9 8 9"></polyline>
-            </svg>
-          </div>
-
-          <span class="badge">Matrículas e Rematrículas 2027</span>
-          <h2>Matrícula inicial e dos classificados</h2>
-          <p>Para 6º ano do Ensino Fundamental, 1ª série do Ensino Médio e estudantes classificados na Educação Profissional.</p>
-          
-          <div class="promo-info">
-            <div class="info-box">
-              <strong>Para quem</strong>
-              <span>Ingressantes no 6º ano do EF ou 1ª série do EM em 2027 e classificados na Ed. Profissional.</span>
-            </div>
-            <div class="info-box">
-              <strong>Período</strong>
-              <span>23/11 a 04/12/2026</span>
-            </div>
-          </div>
-
-          <div class="promo-btn">
-            Acessar Área do Aluno
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </div>
-        </a>
-      </div>
-
-      <button class="promo-nav prev" aria-label="Slide anterior">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="15 18 9 12 15 6"></polyline>
-        </svg>
-      </button>
-      <button class="promo-nav next" aria-label="Próximo slide">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="9 18 15 12 9 6"></polyline>
+  <!-- ================= MODAL DE MATÉRIA ================= -->
+  <div class="modal-overlay" id="modalOverlay" onclick="fecharNoticia(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="fecharNoticia()" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
       </button>
 
-      <div class="promo-dots">
-        <button class="promo-dot active" aria-label="Ir para o slide 1"></button>
-        <button class="promo-dot" aria-label="Ir para o slide 2"></button>
-        <button class="promo-dot" aria-label="Ir para o slide 3"></button>
+      <!-- Galeria -->
+      <div class="modal-galeria" id="modalGaleria">
+        <!-- Fotos injetadas via JS -->
+        <button class="galeria-nav prev" id="galeriaPrev" onclick="mudarFoto(-1)" aria-label="Foto anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button class="galeria-nav next" id="galeriaNext" onclick="mudarFoto(1)" aria-label="Próxima foto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+        <span class="galeria-contador" id="galeriaContador">1/1</span>
+        <div class="galeria-dots" id="galeriaDots"></div>
       </div>
 
-    </section>
+      <!-- Conteúdo -->
+      <div class="modal-conteudo">
+        <span class="categoria" id="modalCategoria"></span>
+        <h2 id="modalTitulo"></h2>
+        <span class="news-data" id="modalData">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span id="modalDataTexto">2026</span>
+        </span>
+
+        <div class="modal-texto" id="modalTexto"></div>
+      </div>
+    </div>
   </div>
-
-  <!-- ================= NOTÍCIAS ================= -->
-  <section class="mini-section" id="noticias">
-    <a href="noticias.html" class="mini-card noticias reveal" aria-label="Ver todas as notícias">
-      <div class="mini-img">
-        <img src="noticia-destaque.jpg" alt="Notícia da Unidade Polo">
-      </div>
-      <div class="mini-info">
-        <span class="mini-tag">📰 Notícias</span>
-        <h3>Fique por dentro do que acontece na Unidade Polo</h3>
-        <p>Novidades, conquistas, avisos e tudo o que movimenta a nossa escola.</p>
-      </div>
-      <div class="mini-seta" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
-      </div>
-    </a>
-  </section>
-
-  <!-- ================= CURSOS ================= -->
-  <section class="mini-section" id="cursos">
-    <a href="cursos.html" class="mini-card cursos reveal" aria-label="Ver todos os cursos">
-      <div class="mini-img">
-        <img src="curso-destaque.jpg.png" alt="Curso da Unidade Polo">
-      </div>
-      <div class="mini-info">
-        <span class="mini-tag">🎓 Cursos</span>
-        <h3>Conheça nossos cursos e formações</h3>
-        <p>Ensino de qualidade com foco no Curso Técnico em Desenvolvimento de Sistemas.</p>
-      </div>
-      <div class="mini-seta" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
-      </div>
-    </a>
-  </section>
-
-  <!-- ================= MAIS APP ================= -->
-  <section class="mini-section" id="maisapp">
-    <a href="maisapp.html" class="mini-card app reveal" aria-label="Saiba mais no app">
-      <div class="mini-img">
-        <img src="app-destaque.jpg" alt="Aplicativo da Unidade Polo">
-      </div>
-      <div class="mini-info">
-        <span class="mini-tag">📱 Mais app</span>
-        <h3>Tudo na palma da sua mão</h3>
-        <p>Acesse informações, avisos e recursos da escola pelo aplicativo.</p>
-      </div>
-      <div class="mini-seta" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
-      </div>
-    </a>
-  </section>
 
   <!-- ================= RODAPÉ ================= -->
   <footer id="contato">
@@ -1130,16 +1419,16 @@
     </div>
   </footer>
 
-  <!-- ================= MENU MOBILE (INFERIOR) ================= -->
+  <!-- ================= MENU MOBILE ================= -->
   <nav class="menu-mobile" aria-label="Navegação principal">
-    <a href="index.html" class="ativo">
+    <a href="index.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
         <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
         <polyline points="9 22 9 12 15 12 15 22"></polyline>
       </svg>
       <span>Início</span>
     </a>
-    <a href="noticias.html">
+    <a href="noticias.html" class="ativo">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
         <line x1="16" y1="2" x2="16" y2="6"></line>
@@ -1174,6 +1463,322 @@
 
 <script>
   /* ==========================================
+     BANCO DE DADOS DAS NOTÍCIAS
+  ========================================== */
+  const noticias = [
+    // 0 — DESTAQUE (2026 - Novo sistema)
+    {
+      categoria: 'tecnologia',
+      categoriaTexto: '💻 Tecnologia',
+      titulo: 'Unidade Polo lança sistema de conselho de classe e prepara novos projetos de TI',
+      ano: '2026',
+      texto: [
+        'A Unidade Polo deu um passo importante na modernização de seus processos pedagógicos com a implementação de um novo sistema digital para o conselho de classe. A plataforma promete agilizar as reuniões, otimizar o lançamento de notas e facilitar a comunicação entre professores e a coordenação.',
+        'Além disso, a escola está se preparando para receber uma nova leva de projetos inovadores desenvolvidos pelos próprios alunos do Curso Técnico em Desenvolvimento de Sistemas. Os estudantes já estão trabalhando na criação de soluções que vão desde a melhoria do site institucional até o desenvolvimento de aplicativos para o dia a dia escolar.',
+        'Com o apoio dos laboratórios de informática recém-inaugurados e a mediação dos professores, a expectativa é de que essas iniciativas tragam ainda mais protagonismo aos alunos e elevem o nível da formação técnica oferecida.'
+      ],
+      fotos: [
+        'foto-destaque-conselho.jpg',
+        'foto-destaque-laptops.jpg',
+        'foto-destaque-site.jpg'
+      ]
+    },
+
+    // 1 — Olimpíada de Matemática (2026)
+    {
+      categoria: 'conquistas',
+      categoriaTexto: '🏆 Conquistas',
+      titulo: 'Alunos da Unidade Polo conquistam 1º lugar na Olimpíada de Matemática',
+      ano: '2026',
+      texto: [
+        'A equipe da Unidade Polo formada por cinco estudantes do Ensino Médio conquistou o primeiro lugar na fase regional da Olimpíada Brasileira de Matemática (OBM), garantindo vaga para a etapa nacional que será realizada em São Paulo.',
+        'A conquista é resultado de meses de preparação, com encontros semanais de estudo, resolução de problemas e apoio dos professores de Matemática da escola.',
+        'A direção da Unidade Polo parabeniza todos os alunos envolvidos e reforça o compromisso da escola com a excelência acadêmica e o incentivo ao estudo das ciências exatas.'
+      ],
+      fotos: [
+        'noticia-destaque.jpg'
+      ]
+    },
+
+    // 2 — Matrículas 2027 (2026)
+    {
+      categoria: 'avisos',
+      categoriaTexto: '📢 Avisos',
+      titulo: 'Matrículas 2027: confira o calendário completo',
+      ano: '2026',
+      texto: [
+        'As matrículas e rematrículas para o ano letivo de 2027 já têm data marcada. Confira abaixo o calendário completo e fique por dentro de todos os prazos.',
+        'Rematrícula (alunos já matriculados): 09 a 22/11/2026 — pela Área do Aluno. EJA (intenção de matrícula): 09 a 11/12/2026. Matrícula inicial e classificados: 23/11 a 04/12/2026.',
+        'Em caso de dúvidas, procure a secretaria da escola ou acesse a Área do Aluno.'
+      ],
+      fotos: [
+        'banner-rematricula.jpg',
+        'banner-matricula.jpg',
+        'Entrada do Colégio Estadual Unidade Polo.png'
+      ]
+    },
+
+    // 3 — Festa de encerramento (2026)
+    {
+      categoria: 'eventos',
+      categoriaTexto: '🎉 Eventos',
+      titulo: 'Festa de encerramento 2026: veja as fotos',
+      ano: '2026',
+      texto: [
+        'A festa de encerramento do ano letivo de 2026 reuniu alunos, professores, funcionários e familiares em uma noite de celebração e emoção.',
+        'O evento contou com apresentações culturais, homenagens aos formandos e um jantar especial preparado com carinho para toda a comunidade escolar.',
+        'Confira abaixo os melhores momentos da celebração nas fotos.'
+      ],
+      fotos: [
+        'WhatsApp Image 2026-05-29 at 08.52.35.jpg',
+        'banner-matricula.jpg',
+        'noticia-destaque.jpg',
+        'curso-destaque.jpg.png',
+        'Entrada do Colégio Estadual Unidade Polo.png'
+      ]
+    },
+
+    // 4 — App do Técnico (2026)
+    {
+      categoria: 'tecnologia',
+      categoriaTexto: '💻 Tecnologia',
+      titulo: 'Alunos do Técnico em D.S. criam aplicativo para a escola',
+      ano: '2026',
+      texto: [
+        'Estudantes do Curso Técnico em Desenvolvimento de Sistemas desenvolveram um aplicativo para facilitar a comunicação interna da Unidade Polo.',
+        'O projeto foi desenvolvido na disciplina de Programação e será usado para divulgar avisos, eventos e informações importantes para os alunos.',
+        'A iniciativa mostra na prática o que os alunos aprendem em sala de aula e reforça o compromisso da escola com a formação técnica de qualidade.'
+      ],
+      fotos: [
+        'curso-destaque.jpg.png'
+      ]
+    },
+
+    // 5 — Robótica (2026)
+    {
+      categoria: 'conquistas',
+      categoriaTexto: '🏆 Conquistas',
+      titulo: 'Robótica vence feira regional em Londrina',
+      ano: '2026',
+      texto: [
+        'A equipe de Robótica da Unidade Polo conquistou o primeiro lugar na categoria Inovação durante a feira regional realizada em Londrina.',
+        'Com um projeto voltado para acessibilidade, os alunos impressionaram os jurados pela criatividade e pela aplicação prática da tecnologia.',
+        'Com o resultado, a equipe garantiu vaga para a etapa estadual, que acontece no próximo semestre.'
+      ],
+      fotos: [
+        'futurosefaz.png',
+        'curso-destaque.jpg.png',
+        'noticia-destaque.jpg',
+        'banner-matricula.jpg'
+      ]
+    },
+
+    // 6 — Semana Cultural (2026)
+    {
+      categoria: 'eventos',
+      categoriaTexto: '🎉 Eventos',
+      titulo: 'Semana Cultural 2026: inscrições abertas',
+      ano: '2026',
+      texto: [
+        'Estão abertas as inscrições para a Semana Cultural 2026, que acontece em dezembro e reúne apresentações de música, teatro, dança e poesia.',
+        'Podem participar alunos de todos os anos do Ensino Fundamental e Médio. As inscrições devem ser feitas com os professores de Arte e Língua Portuguesa.',
+        'Não perca a chance de mostrar seu talento e fazer parte desse momento especial da nossa escola.'
+      ],
+      fotos: [
+        'banner-matricula.jpg'
+      ]
+    },
+
+    // 7 — Laboratório (2026)
+    {
+      categoria: 'escola',
+      categoriaTexto: '📚 Escola',
+      titulo: 'Novo laboratório de informática é inaugurado',
+      ano: '2026',
+      texto: [
+        'A Unidade Polo inaugurou nesta semana o novo laboratório de informática, com 30 computadores modernos e internet de alta velocidade.',
+        'O espaço será usado principalmente pelas turmas do Curso Técnico em Desenvolvimento de Sistemas, mas também ficará disponível para outras atividades pedagógicas.',
+        'A obra representa mais um passo no compromisso da escola com a qualidade do ensino e com a preparação dos alunos para o mercado de trabalho.'
+      ],
+      fotos: [
+        'Entrada do Colégio Estadual Unidade Polo.png'
+      ]
+    },
+
+    // 8 — 2025 (FAP)
+    {
+      categoria: 'eventos',
+      categoriaTexto: '🎉 Eventos',
+      titulo: 'Alunos da Unidade Polo participam de evento na FAP',
+      ano: '2025',
+      texto: [
+        'Estudantes e professores da Unidade Polo marcaram presença no evento da FAP.',
+        'A atividade proporcionou aos alunos a oportunidade de ampliar conhecimentos, vivenciar novas experiências fora da sala de aula e conhecer mais sobre o mundo acadêmico e profissional.'
+      ],
+      fotos: ['foto-fap.jpg']
+    },
+
+    // 9 — 2025 (Jogo Pedagógico)
+    {
+      categoria: 'escola',
+      categoriaTexto: '📚 Escola',
+      titulo: 'Dinâmica em grupo e jogos pedagógicos movimentam as aulas',
+      ano: '2025',
+      texto: [
+        'Os alunos participaram de uma atividade interativa utilizando jogos pedagógicos.',
+        'A dinâmica teve como objetivo estimular o trabalho em equipe, o raciocínio lógico e a participação ativa dos estudantes no processo de aprendizagem, unindo diversão e conhecimento.'
+      ],
+      fotos: ['foto-jogo.jpg']
+    },
+
+    // 10 — 2025 (Roda de Conversa)
+    {
+      categoria: 'escola',
+      categoriaTexto: '📚 Escola',
+      titulo: 'Roda de conversa promove integração e escuta ativa',
+      ano: '2025',
+      texto: [
+        'Em um ambiente acolhedor, alunos e professores participaram de uma roda de conversa.',
+        'O momento foi dedicado ao diálogo, à troca de ideias e à escuta ativa, fortalecendo os laços da comunidade escolar e promovendo o bem-estar dentro da escola.'
+      ],
+      fotos: ['foto-roda.jpg']
+    },
+
+    // 11 — 2025 (SAEB)
+    {
+      categoria: 'escola',
+      categoriaTexto: '📚 Escola',
+      titulo: 'Estudantes se preparam para o SAEB com foco e dedicação',
+      ano: '2025',
+      texto: [
+        'Estudantes da Unidade Polo participaram de atividades de preparação para o SAEB (Sistema de Avaliação da Educação Básica).',
+        'A ação contou com a mediação dos professores e o uso de recursos digitais na lousa interativa, reforçando o compromisso da escola com o aprendizado e o sucesso dos alunos nas avaliações.'
+      ],
+      fotos: ['foto-saeb.jpg']
+    }
+  ];
+
+  /* ==========================================
+     CONTROLE DO MODAL
+  ========================================== */
+  const modalOverlay = document.getElementById('modalOverlay');
+  const modalGaleria = document.getElementById('modalGaleria');
+  const modalCategoria = document.getElementById('modalCategoria');
+  const modalTitulo = document.getElementById('modalTitulo');
+  const modalDataTexto = document.getElementById('modalDataTexto');
+  const modalTexto = document.getElementById('modalTexto');
+  const galeriaContador = document.getElementById('galeriaContador');
+  const galeriaDots = document.getElementById('galeriaDots');
+  const galeriaPrev = document.getElementById('galeriaPrev');
+  const galeriaNext = document.getElementById('galeriaNext');
+
+  let fotoAtual = 0;
+  let totalFotos = 1;
+
+  function abrirNoticia(index){
+    const noticia = noticias[index];
+    if (!noticia) return;
+
+    // Categoria
+    modalCategoria.className = 'categoria ' + noticia.categoria;
+    modalCategoria.textContent = noticia.categoriaTexto;
+
+    // Título e data
+    modalTitulo.textContent = noticia.titulo;
+    modalDataTexto.textContent = noticia.ano;
+
+    // Texto
+    modalTexto.innerHTML = noticia.texto.map(p => `<p>${p}</p>`).join('');
+
+    // Galeria: limpa e injeta as fotos
+    modalGaleria.querySelectorAll('.foto').forEach(f => f.remove());
+
+    totalFotos = noticia.fotos.length;
+    fotoAtual = 0;
+
+    noticia.fotos.forEach((src, i) => {
+      const div = document.createElement('div');
+      div.className = 'foto' + (i === 0 ? ' active' : '');
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = noticia.titulo;
+      div.appendChild(img);
+      modalGaleria.insertBefore(div, galeriaPrev);
+    });
+
+    // Dots e contador
+    if (totalFotos > 1) {
+      galeriaContador.classList.add('visivel');
+      galeriaDots.classList.add('visivel');
+      galeriaPrev.style.display = 'flex';
+      galeriaNext.style.display = 'flex';
+      atualizarGaleriaUI();
+    } else {
+      galeriaContador.classList.remove('visivel');
+      galeriaDots.classList.remove('visivel');
+      galeriaPrev.style.display = 'none';
+      galeriaNext.style.display = 'none';
+    }
+
+    // Abre modal
+    modalOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function fecharNoticia(e){
+    if (e && e.target !== modalOverlay && e.target !== undefined) return;
+    modalOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function mudarFoto(direcao){
+    if (totalFotos <= 1) return;
+    fotoAtual = (fotoAtual + direcao + totalFotos) % totalFotos;
+
+    const fotos = modalGaleria.querySelectorAll('.foto');
+    fotos.forEach((f, i) => {
+      f.classList.toggle('active', i === fotoAtual);
+    });
+
+    atualizarGaleriaUI();
+  }
+
+  function irParaFoto(index){
+    if (totalFotos <= 1) return;
+    fotoAtual = index;
+    const fotos = modalGaleria.querySelectorAll('.foto');
+    fotos.forEach((f, i) => {
+      f.classList.toggle('active', i === fotoAtual);
+    });
+    atualizarGaleriaUI();
+  }
+
+  function atualizarGaleriaUI(){
+    galeriaContador.textContent = `${fotoAtual + 1}/${totalFotos}`;
+
+    // Redesenha dots
+    galeriaDots.innerHTML = '';
+    for (let i = 0; i < totalFotos; i++){
+      const dot = document.createElement('button');
+      dot.className = 'galeria-dot' + (i === fotoAtual ? ' active' : '');
+      dot.setAttribute('aria-label', `Ir para foto ${i + 1}`);
+      dot.onclick = () => irParaFoto(i);
+      galeriaDots.appendChild(dot);
+    }
+  }
+
+  // Fecha modal com ESC
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+      fecharNoticia();
+    }
+    if (modalOverlay.classList.contains('active')) {
+      if (e.key === 'ArrowLeft') mudarFoto(-1);
+      if (e.key === 'ArrowRight') mudarFoto(1);
+    }
+  });
+
+  /* ==========================================
      SPLASH INTELIGENTE (RÁPIDO)
   ========================================== */
   window.addEventListener('load', () => {
@@ -1188,9 +1793,7 @@
     }, tempoSplash);
   });
 
-  /* ==========================================
-     HEADER INTELIGENTE E MENU LATERAL
-  ========================================== */
+  /* HEADER + MENU LATERAL */
   const siteHeader = document.getElementById('siteHeader');
   const btnMenu = document.getElementById('btnMenu');
   const sideMenu = document.getElementById('sideMenu');
@@ -1214,79 +1817,7 @@
   btnClose.addEventListener('click', toggleMenu);
   menuOverlay.addEventListener('click', toggleMenu);
 
-  /* ==========================================
-     CONTROLE DO BANNER ROTATIVO
-  ========================================== */
-  const slides = document.querySelectorAll('.promo-slide');
-  const dots = document.querySelectorAll('.promo-dot');
-  const carousel = document.querySelector('.promo-carousel');
-  const prevBtn = document.querySelector('.promo-nav.prev');
-  const nextBtn = document.querySelector('.promo-nav.next');
-
-  let currentIndex = 0;
-  const totalSlides = slides.length;
-  let slideInterval;
-  const intervalTime = 8000;
-
-  function goToSlide(index) {
-    slides.forEach(s => s.classList.remove('active'));
-    dots.forEach(d => d.classList.remove('active'));
-    
-    slides[index].classList.add('active');
-    dots[index].classList.add('active');
-    
-    carousel.classList.remove('theme-amarelo', 'theme-azul', 'theme-preto');
-    if (index === 0) carousel.classList.add('theme-amarelo');
-    else if (index === 1) carousel.classList.add('theme-azul');
-    else carousel.classList.add('theme-preto');
-  }
-
-  function nextSlide() {
-    currentIndex = (currentIndex + 1) % totalSlides;
-    goToSlide(currentIndex);
-  }
-
-  function prevSlide() {
-    currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
-    goToSlide(currentIndex);
-  }
-
-  function startAutoPlay() {
-    stopAutoPlay();
-    slideInterval = setInterval(nextSlide, intervalTime);
-  }
-
-  function stopAutoPlay() {
-    clearInterval(slideInterval);
-  }
-
-  nextBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-    nextSlide();
-    startAutoPlay();
-  });
-
-  prevBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-    prevSlide();
-    startAutoPlay();
-  });
-
-  dots.forEach((dot, index) => {
-    dot.addEventListener('click', (e) => {
-      e.preventDefault();
-      currentIndex = index;
-      goToSlide(currentIndex);
-      startAutoPlay();
-    });
-  });
-
-  carousel.addEventListener('mouseenter', stopAutoPlay);
-  carousel.addEventListener('mouseleave', startAutoPlay);
-
-  startAutoPlay();
-
-  /* ---------- Reveal on scroll ---------- */
+  /* REVEAL */
   const io = new IntersectionObserver((entradas) => {
     entradas.forEach((entrada) => {
       if (!entrada.isIntersecting) return;
@@ -1299,19 +1830,6 @@
     el.style.transitionDelay = (i % 6) * 70 + 'ms';
     io.observe(el);
   });
-
-  /* ---------- Indicador de scroll ---------- */
-  const scrollIndicator = document.getElementById('scrollIndicator');
-  if (scrollIndicator) {
-    const esconderIndicador = () => {
-      if (window.scrollY > 60) {
-        scrollIndicator.classList.add('esconder');
-      } else {
-        scrollIndicator.classList.remove('esconder');
-      }
-    };
-    window.addEventListener('scroll', esconderIndicador, { passive: true });
-  }
 </script>
 
 </body>
