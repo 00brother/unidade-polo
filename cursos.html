@@ -555,6 +555,23 @@
     transform:translateX(4px);
   }
 
+  /* Aviso abaixo do botão */
+  .aviso-secretaria{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 0.85rem;
+    color: var(--cinza);
+    font-weight: 500;
+  }
+  .aviso-secretaria svg{
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--azul-medio);
+  }
+
   /* ================= O QUE VOCÊ VAI APRENDER ================= */
   .aprender-grid{
     display:grid;
@@ -937,6 +954,11 @@
       font-size:.94rem;
     }
 
+    .aviso-secretaria{
+      justify-content: center;
+      text-align: center;
+    }
+
     .curso-principal, 
     .turma-curso{margin-bottom:28px;}
 
@@ -1123,17 +1145,27 @@
             </div>
           </div>
 
-          <a href="https://www.areadoaluno.seed.pr.gov.br/servicosaoaluno/pages/publico/login.jsf?dswid=-763" target="_blank" rel="noopener" class="btn-cta-curso">
+          <!-- Botão WhatsApp -->
+          <a href="https://wa.me/554332744471?text=Ol%C3%A1,%20gostaria%20de%20saber%20mais%20sobre%20as%20matr%C3%ADculas%20para%20o%20Curso%20T%C3%A9cnico%20em%20Desenvolvimento%20de%20Sistemas." target="_blank" rel="noopener" class="btn-cta-curso">
             Quero me inscrever
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
           </a>
+          
+          <!-- Aviso da Secretaria -->
+          <div class="aviso-secretaria">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Ou compareça à secretaria da escola (Rua Pavão, 831).
+          </div>
         </div>
       </div>
 
-      <!-- Curso Principal 2: Inteligência Artificial (MOVIDO PARA CÁ) -->
+      <!-- Curso Principal 2: Inteligência Artificial -->
       <div class="curso-principal reverse reveal">
         <div class="curso-img">
           <span class="curso-tag-topo">🤖 Técnico</span>
@@ -1204,13 +1236,23 @@
             </div>
           </div>
 
-          <a href="https://www.areadoaluno.seed.pr.gov.br/servicosaoaluno/pages/publico/login.jsf?dswid=-763" target="_blank" rel="noopener" class="btn-cta-curso">
+          <!-- Botão WhatsApp -->
+          <a href="https://wa.me/554332744471?text=Ol%C3%A1,%20gostaria%20de%20saber%20mais%20sobre%20as%20matr%C3%ADculas%20para%20o%20Curso%20T%C3%A9cnico%20em%20Intelig%C3%AAncia%20Artificial." target="_blank" rel="noopener" class="btn-cta-curso">
             Quero me inscrever
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
           </a>
+          
+          <!-- Aviso da Secretaria -->
+          <div class="aviso-secretaria">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Ou compareça à secretaria da escola (Rua Pavão, 831).
+          </div>
         </div>
       </div>
 
