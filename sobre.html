@@ -257,7 +257,6 @@
     background:rgba(0,0,0,.45);
   }
 
-  /* 🌟 Marca d'água 00brother */
   .hero-watermark{
     position:absolute;
     bottom: 20px;
@@ -352,11 +351,6 @@
   }
 
   /* ================= ESTRUTURA ================= */
-  .bloco{
-    max-width:1180px;
-    margin:0 auto;
-    padding:100px 26px;
-  }
   .cabecalho{text-align:center;margin-bottom:60px;}
   .cabecalho .tag{
     display:inline-block;
@@ -524,6 +518,121 @@
     letter-spacing:.06em;text-transform:uppercase;
   }
 
+  /* ================= POR QUE ESCOLHER ================= */
+  .escolher-wrap{
+    padding:100px 26px;
+    background:var(--branco);
+  }
+  .escolher-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:24px;
+    max-width:1180px;margin:0 auto;
+  }
+  .escolher-card{
+    position:relative;overflow:hidden;
+    background:var(--branco);
+    border:1px solid var(--borda);
+    border-radius:var(--r-md);
+    padding:40px 30px;
+    transition:.45s var(--ease);
+  }
+  .escolher-card::before{
+    content:'';position:absolute;
+    top:0;left:0;right:0;height:5px;
+    background:var(--amarelo);
+    transform:scaleX(0);transform-origin:left;
+    transition:transform .5s var(--ease);
+  }
+  .escolher-card:hover{
+    transform:translateY(-10px);
+    box-shadow:var(--sh-md);
+    border-color:transparent;
+  }
+  .escolher-card:hover::before{transform:scaleX(1);}
+  .escolher-card .escolher-icone{
+    width:64px;height:64px;
+    border-radius:var(--r-sm);
+    background:rgba(255,193,7,.25);
+    color:var(--azul-medio);
+    display:grid;place-items:center;
+    margin-bottom:22px;
+    transition:.45s var(--ease);
+  }
+  .escolher-card .escolher-icone svg{
+    width:30px;height:30px;
+  }
+  .escolher-card:hover .escolher-icone{
+    background:var(--amarelo);
+    color:var(--preto);
+    transform:rotate(-6deg) scale(1.05);
+  }
+  .escolher-card h3{
+    font-size:1.15rem;font-weight:700;
+    margin-bottom:12px;
+    color:var(--preto);
+  }
+  .escolher-card p{
+    font-size:.95rem;line-height:1.75;
+    color:var(--cinza);
+  }
+
+  /* ================= ESTRUTURA ================= */
+  .estrutura-wrap{
+    padding:100px 26px;
+    background:var(--cinza-claro);
+    border-top:1px solid var(--borda);
+    border-bottom:1px solid var(--borda);
+  }
+  .estrutura-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:24px;
+    max-width:1180px;margin:0 auto;
+  }
+  .estrutura-card{
+    background:var(--branco);
+    border:1px solid var(--borda);
+    border-radius:var(--r-md);
+    padding:32px 26px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    transition:.45s var(--ease);
+  }
+  .estrutura-card:hover{
+    transform:translateY(-8px);
+    box-shadow:var(--sh-md);
+    border-color:transparent;
+  }
+  .estrutura-card .estrutura-icone{
+    width:78px;height:78px;
+    border-radius:50%;
+    background:rgba(255,193,7,.3);
+    color:var(--azul-medio);
+    display:grid;place-items:center;
+    margin-bottom:20px;
+    transition:.45s var(--ease);
+  }
+  .estrutura-card:hover .estrutura-icone{
+    background:var(--amarelo);
+    color:var(--preto);
+    transform:rotate(-8deg) scale(1.05);
+  }
+  .estrutura-card .estrutura-icone svg{
+    width:36px;height:36px;
+  }
+  .estrutura-card h3{
+    font-size:1.1rem;font-weight:700;
+    margin-bottom:10px;
+    color:var(--preto);
+  }
+  .estrutura-card p{
+    font-size:.9rem;line-height:1.65;
+    color:var(--cinza);
+  }
+
   /* ================= MISSÃO / VISÃO / VALORES ================= */
   .mvv-wrap{
     padding:100px 26px;
@@ -583,11 +692,80 @@
     color:var(--cinza);
   }
 
-  /* ================= LINHA DO TEMPO ================= */
-  .timeline-wrap{
+  /* ================= DEPOIMENTOS ================= */
+  .depoimentos-wrap{
+    padding:100px 26px;
     background:var(--cinza-claro);
     border-top:1px solid var(--borda);
     border-bottom:1px solid var(--borda);
+  }
+  .depoimentos-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:24px;
+    max-width:1180px;margin:0 auto;
+  }
+  .depoimento-card{
+    position:relative;
+    background:var(--branco);
+    border:1px solid var(--borda);
+    border-radius:var(--r-md);
+    padding:36px 30px;
+    transition:.45s var(--ease);
+    border-left: 5px solid var(--amarelo);
+  }
+  .depoimento-card:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--sh-md);
+    border-color:var(--amarelo);
+  }
+  .depoimento-quote{
+    font-size:2.5rem;
+    line-height:1;
+    color:var(--amarelo);
+    font-weight:900;
+    margin-bottom:12px;
+    font-family: Georgia, serif;
+  }
+  .depoimento-card p{
+    font-size:.96rem;
+    line-height:1.8;
+    color:var(--preto-suave);
+    font-style:italic;
+    margin-bottom:22px;
+  }
+  .depoimento-autor{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .depoimento-avatar{
+    flex-shrink:0;
+    width:48px;height:48px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--azul), var(--azul-medio));
+    color:var(--branco);
+    display:grid;
+    place-items:center;
+    font-weight:900;
+    font-size:1.1rem;
+  }
+  .depoimento-info strong{
+    display:block;
+    font-size:.95rem;
+    font-weight:700;
+    color:var(--preto);
+    margin-bottom:2px;
+  }
+  .depoimento-info span{
+    font-size:.82rem;
+    color:var(--cinza);
+    font-weight:500;
+  }
+
+  /* ================= LINHA DO TEMPO ================= */
+  .timeline-wrap{
+    background:var(--branco);
     padding:100px 26px;
   }
   .timeline{
@@ -1001,7 +1179,6 @@
     .hero-watermark{ bottom: 16px; right: 16px; font-size: 0.85rem; }
     .hero-watermark::before{font-size: 0.55rem;}
 
-    .bloco{padding:70px 20px;}
     .sobre-flex{padding:70px 20px;}
     .sobre-img-wrap::before{inset:-12px -12px 18px 18px;}
 
@@ -1018,11 +1195,23 @@
     .numero-card .num{font-size:clamp(1.9rem,7vw,2.4rem);}
     .numero-card .label{font-size:.72rem;}
 
+    .escolher-wrap{padding:70px 20px;}
+    .escolher-grid{gap:16px;}
+    .escolher-card{padding:30px 22px;}
+
+    .estrutura-wrap{padding:70px 20px;}
+    .estrutura-grid{gap:16px;}
+    .estrutura-card{padding:28px 22px;}
+
     .mvv-wrap{padding:70px 20px;}
     .mvv-grid{gap:16px;}
     .mvv-card{padding:30px 22px;}
     .mvv-card .mvv-icone{width:66px;height:66px;}
     .mvv-card .mvv-icone svg{width:28px;height:28px;}
+
+    .depoimentos-wrap{padding:70px 20px;}
+    .depoimentos-grid{gap:16px;}
+    .depoimento-card{padding:28px 24px;}
 
     .timeline-wrap{padding:70px 20px;}
     .timeline::before{left:14px;}
@@ -1324,6 +1513,11 @@
           dedicados e estrutura completa para desenvolver todo o seu potencial.
         </p>
         <p>
+          Nossa equipe é formada por profissionais apaixonados pelo que fazem, sempre
+          buscando inovação e as melhores práticas pedagógicas para transformar a vida
+          dos nossos estudantes.
+        </p>
+        <p>
           Ao longo de nossa trajetória, mantivemos o compromisso de unir tradição e inovação —
           preparando nossos alunos não apenas para as provas, mas para a vida.
         </p>
@@ -1368,6 +1562,161 @@
     </div>
   </section>
 
+  <!-- ================= POR QUE ESCOLHER ================= -->
+  <section class="escolher-wrap">
+    <div class="cabecalho reveal">
+      <span class="tag">Diferenciais</span>
+      <h2>Por que escolher a <span>Unidade Polo</span></h2>
+      <div class="linha"></div>
+    </div>
+
+    <div class="escolher-grid">
+      <div class="escolher-card reveal">
+        <div class="escolher-icone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+        <h3>Professores dedicados</h3>
+        <p>Uma equipe experiente, apaixonada pelo ensino e comprometida com o sucesso de cada aluno, dentro e fora da sala de aula.</p>
+      </div>
+
+      <div class="escolher-card reveal">
+        <div class="escolher-icone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          </svg>
+        </div>
+        <h3>Infraestrutura moderna</h3>
+        <p>Salas amplas e climatizadas, laboratórios de informática equipados, biblioteca e espaços pensados para o conforto dos alunos.</p>
+      </div>
+
+      <div class="escolher-card reveal">
+        <div class="escolher-icone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5"></path>
+          </svg>
+        </div>
+        <h3>Educação de excelência</h3>
+        <p>Ensino de qualidade reconhecido regionalmente, com resultados consistentes em avaliações e alunos preparados para os desafios.</p>
+      </div>
+
+      <div class="escolher-card reveal">
+        <div class="escolher-icone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </div>
+        <h3>Ambiente acolhedor</h3>
+        <p>Aqui cada aluno é conhecido pelo nome. Valorizamos o respeito, a empatia e construímos juntos uma comunidade escolar unida.</p>
+      </div>
+
+      <div class="escolher-card reveal">
+        <div class="escolher-icone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </div>
+        <h3>Preparação para o futuro</h3>
+        <p>Cursos técnicos e projetos inovadores que preparam o aluno para o mercado de trabalho e para as profissões do futuro.</p>
+      </div>
+
+      <div class="escolher-card reveal">
+        <div class="escolher-icone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+          </svg>
+        </div>
+        <h3>Atividades extracurriculares</h3>
+        <p>Esportes, projetos culturais, olimpíadas e atividades que desenvolvem habilidades além da sala de aula.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ESTRUTURA ================= -->
+  <section class="estrutura-wrap">
+    <div class="cabecalho reveal">
+      <span class="tag">Infraestrutura</span>
+      <h2>Nossa <span>Estrutura</span></h2>
+      <div class="linha"></div>
+    </div>
+
+    <div class="estrutura-grid">
+      <div class="estrutura-card reveal">
+        <div class="estrutura-icone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </div>
+        <h3>Laboratórios de Informática</h3>
+        <p>Computadores modernos, internet de qualidade e softwares atualizados para aulas práticas e projetos dos alunos.</p>
+      </div>
+
+      <div class="estrutura-card reveal">
+        <div class="estrutura-icone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <h3>Biblioteca</h3>
+        <p>Acervo atualizado com livros didáticos, literários e materiais de pesquisa para apoiar os estudos e incentivar a leitura.</p>
+      </div>
+
+      <div class="estrutura-card reveal">
+        <div class="estrutura-icone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+            <path d="M2 12h20"></path>
+          </svg>
+        </div>
+        <h3>Quadra Esportiva</h3>
+        <p>Espaço completo para aulas de Educação Física, treinos e competições escolares, incentivando o esporte e a saúde.</p>
+      </div>
+
+      <div class="estrutura-card reveal">
+        <div class="estrutura-icone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </div>
+        <h3>Salas Climatizadas</h3>
+        <p>Ambientes confortáveis e climatizados, proporcionando mais concentração e bem-estar durante as aulas.</p>
+      </div>
+
+      <div class="estrutura-card reveal">
+        <div class="estrutura-icone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+        </div>
+        <h3>Espaço de Convivência</h3>
+        <p>Áreas para descanso e interação entre alunos, incentivando amizades, integração e o bem-estar da comunidade escolar.</p>
+      </div>
+
+      <div class="estrutura-card reveal">
+        <div class="estrutura-icone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+          </svg>
+        </div>
+        <h3>Secretaria e Apoio</h3>
+        <p>Equipe atenciosa e preparada para atender alunos e famílias com eficiência, agilidade e acolhimento.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= MISSÃO / VISÃO / VALORES ================= -->
   <section class="mvv-wrap">
     <div class="cabecalho reveal">
@@ -1386,7 +1735,7 @@
           </svg>
         </div>
         <h3>Missão</h3>
-        <p>Oferecer uma educação de qualidade que forme cidadãos críticos, éticos e preparados para os desafios do mundo contemporâneo.</p>
+        <p>Oferecer uma educação de qualidade que forme cidadãos críticos, éticos e preparados para os desafios do mundo contemporâneo, valorizando cada aluno em sua individualidade.</p>
       </div>
 
       <div class="mvv-card reveal">
@@ -1397,7 +1746,7 @@
           </svg>
         </div>
         <h3>Visão</h3>
-        <p>Ser reconhecida como referência em ensino na região, destacando-se pela inovação, pelo acolhimento e pela formação integral dos alunos.</p>
+        <p>Ser reconhecida como referência em ensino na região, destacando-se pela inovação, pelo acolhimento e pela formação integral dos alunos, preparando-os para o futuro.</p>
       </div>
 
       <div class="mvv-card reveal">
@@ -1407,7 +1756,54 @@
           </svg>
         </div>
         <h3>Valores</h3>
-        <p>Respeito, ética, dedicação, compromisso com a aprendizagem, valorização das pessoas e responsabilidade social.</p>
+        <p>Respeito, ética, dedicação, compromisso com a aprendizagem, valorização das pessoas, inclusão e responsabilidade social em tudo o que fazemos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DEPOIMENTOS ================= -->
+  <section class="depoimentos-wrap">
+    <div class="cabecalho reveal">
+      <span class="tag">Quem vive, sabe</span>
+      <h2>O que dizem sobre <span>nós</span></h2>
+      <div class="linha"></div>
+    </div>
+
+    <div class="depoimentos-grid">
+      <div class="depoimento-card reveal">
+        <div class="depoimento-quote">"</div>
+        <p>A Unidade Polo foi minha segunda casa. Os professores sempre acreditaram em mim, e o curso técnico me abriu portas que eu nem imaginava. Hoje trabalho na área e devo tudo ao que aprendi aqui.</p>
+        <div class="depoimento-autor">
+          <div class="depoimento-avatar">MS</div>
+          <div class="depoimento-info">
+            <strong>Maria Silva</strong>
+            <span>Ex-aluna do Curso Técnico</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="depoimento-card reveal">
+        <div class="depoimento-quote">"</div>
+        <p>Como mãe, sempre me preocupei com a educação do meu filho. Na Unidade Polo encontrei um ambiente seguro, acolhedor e professores que realmente se importam. É uma escola que faz a diferença.</p>
+        <div class="depoimento-autor">
+          <div class="depoimento-avatar">AC</div>
+          <div class="depoimento-info">
+            <strong>Ana Cristina</strong>
+            <span>Mãe de aluno</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="depoimento-card reveal">
+        <div class="depoimento-quote">"</div>
+        <p>Entrei na Unidade Polo sem saber o que fazer da vida. Hoje estou no 3º ano do curso técnico em Desenvolvimento de Sistemas, já com um estágio garantido e com certeza do meu futuro. Gratidão eterna!</p>
+        <div class="depoimento-autor">
+          <div class="depoimento-avatar">JP</div>
+          <div class="depoimento-info">
+            <strong>João Pedro</strong>
+            <span>Aluno do 3º ano</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1444,8 +1840,8 @@
       <div class="tl-item reveal">
         <div class="tl-conteudo">
           <span class="tl-ano">2025</span>
-          <h3>Parceria Tom Educação</h3>
-          <p>A escola passa a fazer parte do programa parceiro com a entrada da Tom Educação, ampliando as oportunidades e a inovação no aprendizado.</p>
+          <h3>Programa Parceiro da Escola</h3>
+          <p>A escola passa a fazer parte do programa Parceiro da Escola com a entrada da Tom Educação, ampliando as oportunidades e a inovação no aprendizado.</p>
         </div>
         <span class="tl-dot"></span>
         <div class="tl-espaco"></div>
