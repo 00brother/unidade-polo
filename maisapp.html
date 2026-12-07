@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mais App - Unidade Polo</title>
+<title>Projetos da Escola - Unidade Polo</title>
 
 <link rel="icon" type="image/png" href="logo2.png">
 
-<meta property="og:title" content="Mais App - Unidade Polo">
-<meta property="og:description" content="Tudo na palma da sua mão. Acesse informações, avisos e recursos da escola pelo aplicativo.">
+<meta property="og:title" content="Projetos da Escola - Unidade Polo">
+<meta property="og:description" content="Explore os projetos, sites e plataformas criados pelos alunos e professores da Unidade Polo.">
 <meta property="og:image" content="logo.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mais App - Unidade Polo">
-<meta name="twitter:description" content="Acesse informações, avisos e recursos da escola pelo aplicativo.">
+<meta name="twitter:title" content="Projetos da Escola - Unidade Polo">
+<meta name="twitter:description" content="Explore os projetos da Unidade Polo.">
 <meta name="twitter:image" content="logo.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -224,12 +224,12 @@
   /* ================= HERO ================= */
   .hero{
     position:relative;
-    min-height:75vh;
+    min-height:70vh;
     display:flex;align-items:center;justify-content:center;
     text-align:center;
     overflow:hidden;
     isolation:isolate;
-    padding:140px 24px 100px;
+    padding:140px 24px 90px;
   }
 
   .hero-bg{
@@ -247,7 +247,7 @@
 
   .hero-overlay{
     position:absolute;inset:0;z-index:-2;
-    background:linear-gradient(180deg, rgba(10,13,20,.70) 0%, rgba(10,13,20,.50) 60%, rgba(10,13,20,.80) 100%);
+    background:linear-gradient(180deg, rgba(10,13,20,.75) 0%, rgba(10,13,20,.55) 60%, rgba(10,13,20,.85) 100%);
   }
 
   .hero-watermark{
@@ -317,61 +317,51 @@
     color:var(--amarelo);
   }
   .hero p{
-    font-size:clamp(1rem,2vw,1.15rem);
+    font-size:clamp(1rem,2vw,1.2rem);
     color:rgba(255,255,255,.92);
     font-weight:400;
     line-height:1.65;
     text-shadow:0 2px 12px rgba(0,0,0,.30);
-    max-width:600px;margin:0 auto 36px;
+    max-width:600px;margin:0 auto 38px;
   }
 
-  /* Botões de download no hero */
-  .download-botoes{
+  .hero-actions{
     display:flex;
     gap:14px;
     justify-content:center;
     flex-wrap:wrap;
   }
-  .btn-store{
+
+  .btn-hero{
     display:inline-flex;
     align-items:center;
     gap:12px;
-    background:var(--preto);
-    color:var(--branco);
-    padding:14px 26px;
-    border-radius:var(--r-sm);
-    transition:.4s var(--ease);
-    border:1.5px solid rgba(255,255,255,.15);
-    min-width:180px;
-    text-align:left;
-  }
-  .btn-store:hover{
-    background:var(--preto-suave);
-    border-color:var(--amarelo);
-    transform:translateY(-3px);
-    box-shadow:0 12px 28px rgba(0,0,0,.4);
-  }
-  .btn-store svg{
-    flex-shrink:0;
-    width:28px;
-    height:28px;
-  }
-  .btn-store-txt{
-    display:flex;
-    flex-direction:column;
-    line-height:1.2;
-  }
-  .btn-store-txt small{
-    font-size:.62rem;
-    font-weight:400;
-    color:rgba(255,255,255,.65);
-    letter-spacing:.05em;
-    text-transform:uppercase;
-  }
-  .btn-store-txt strong{
-    font-size:.95rem;
+    padding:16px 36px;
+    border-radius:100px;
     font-weight:700;
+    font-size:1rem;
+    transition:.4s var(--ease);
+  }
+  .btn-hero.primary{
+    background:var(--amarelo);
+    color:var(--preto);
+    box-shadow:0 14px 34px rgba(255,193,7,.42);
+  }
+  .btn-hero.primary:hover{
+    background:var(--amarelo-claro);
+    transform:translateY(-4px);
+    box-shadow:0 22px 46px rgba(255,193,7,.55);
+  }
+  .btn-hero.secondary{
+    background:rgba(255,255,255,.12);
     color:var(--branco);
+    border:1.5px solid rgba(255,255,255,.3);
+    backdrop-filter:blur(10px);
+  }
+  .btn-hero.secondary:hover{
+    background:rgba(255,255,255,.2);
+    border-color:var(--amarelo);
+    transform:translateY(-4px);
   }
 
   /* ================= SEÇÕES ================= */
@@ -412,210 +402,410 @@
     background:var(--amarelo);
     margin:20px auto 0;
   }
-
-  /* ================= FEATURES DO APP ================= */
-  .features-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
-    gap:24px;
-  }
-
-  .feature-card{
-    position:relative;
-    background:var(--branco);
-    border:1px solid var(--borda);
-    border-radius:var(--r-md);
-    padding:36px 30px;
-    overflow:hidden;
-    transition:.45s var(--ease);
-  }
-  .feature-card::before{
-    content:'';
-    position:absolute;
-    top:0;left:0;right:0;height:5px;
-    background:var(--amarelo);
-    transform:scaleX(0);
-    transform-origin:left;
-    transition:transform .5s var(--ease);
-  }
-  .feature-card:hover{
-    transform:translateY(-8px);
-    box-shadow:var(--sh-md);
-    border-color:transparent;
-  }
-  .feature-card:hover::before{transform:scaleX(1);}
-
-  .feature-icone{
-    width:66px;
-    height:66px;
-    border-radius:var(--r-sm);
-    background:rgba(255,193,7,.25);
-    color:var(--azul-medio);
-    display:grid;
-    place-items:center;
-    margin-bottom:22px;
-    transition:.45s var(--ease);
-  }
-  .feature-card:hover .feature-icone{
-    background:var(--amarelo);
-    color:var(--preto);
-    transform:rotate(-6deg) scale(1.05);
-  }
-  .feature-icone svg{
-    width:32px;
-    height:32px;
-    stroke-width:2;
-  }
-
-  .feature-card h3{
-    font-size:1.2rem;
-    font-weight:700;
-    color:var(--preto);
-    margin-bottom:12px;
-    line-height:1.3;
-  }
-  .feature-card p{
-    font-size:.92rem;
+  .cabecalho p{
+    font-size:1rem;
     line-height:1.7;
     color:var(--cinza);
+    max-width:600px;
+    margin:20px auto 0;
   }
 
-  /* ================= PREVIEW DO APP ================= */
-  .app-preview{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:60px;
+  /* ================= FILTROS ================= */
+  .filtros{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-bottom:50px;
+  }
+  .filtro-pill{
+    display:inline-flex;
     align-items:center;
+    gap:8px;
+    padding:10px 22px;
+    background:var(--branco);
+    border:1.5px solid var(--borda);
+    border-radius:100px;
+    font-size:.9rem;
+    font-weight:600;
+    color:var(--preto);
+    cursor:pointer;
+    transition:.3s var(--ease);
+    font-family:var(--fonte);
+  }
+  .filtro-pill:hover{
+    border-color:var(--amarelo);
+    background:rgba(255,193,7,.08);
+  }
+  .filtro-pill.ativo{
+    background:var(--preto);
+    color:var(--amarelo);
+    border-color:var(--preto);
+    box-shadow:0 8px 20px rgba(10,13,20,.25);
+  }
+  .filtro-pill.ativo::before{
+    content:'';
+    width:8px;height:8px;
+    border-radius:50%;
+    background:var(--amarelo);
   }
 
-  .preview-img{
-    position:relative;
+  /* ================= PROJETO EM DESTAQUE ================= */
+  .destaque-projeto{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:0;
+    background:var(--branco);
+    border:1px solid var(--borda);
     border-radius:var(--r-lg);
     overflow:hidden;
-    box-shadow:var(--sh-lg);
-    max-width:420px;
-    margin:0 auto;
-    width:100%;
-    background:var(--preto-suave);
+    box-shadow:var(--sh-md);
+    transition:.45s var(--ease);
+    margin-bottom:50px;
+    text-decoration:none;
+    color:inherit;
   }
-  .preview-img img{
-    width:100%;
-    height:auto;
-    display:block;
+  .destaque-projeto:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--sh-lg);
   }
 
-  .preview-txt h2{
-    font-size:clamp(1.6rem,3vw,2.2rem);
+  .destaque-projeto-img{
+    position:relative;
+    overflow:hidden;
+    min-height:420px;
+  }
+  .destaque-projeto-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.7s var(--ease);
+  }
+  .destaque-projeto:hover .destaque-projeto-img img{
+    transform:scale(1.05);
+  }
+
+  .destaque-projeto-tag{
+    position:absolute;
+    top:20px;left:20px;
+    background:var(--amarelo);
+    color:var(--preto);
+    padding:8px 16px;
+    border-radius:100px;
+    font-size:.72rem;
+    font-weight:800;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    box-shadow:0 8px 20px rgba(255,193,7,.5);
+    z-index:2;
+  }
+
+  .destaque-projeto-info{
+    padding:50px 46px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .destaque-projeto-info .categoria-tag{
+    display:inline-block;
+    align-self:flex-start;
+    background:rgba(21,101,192,.12);
+    color:var(--azul-medio);
+    font-size:.72rem;
     font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    padding:6px 14px;
+    border-radius:100px;
+    margin-bottom:16px;
+  }
+  .destaque-projeto-info h2{
+    font-size:clamp(1.5rem,2.8vw,2.1rem);
+    font-weight:900;
     line-height:1.2;
     letter-spacing:-.01em;
     color:var(--preto);
-    margin-bottom:18px;
+    margin-bottom:16px;
   }
-  .preview-txt h2 span{
-    color:var(--azul-medio);
-  }
-  .preview-txt > p{
+  .destaque-projeto-info p{
     font-size:1rem;
     line-height:1.75;
     color:var(--cinza);
     margin-bottom:26px;
   }
-
-  .preview-lista{
-    list-style:none;
-    margin-bottom:32px;
-  }
-  .preview-lista li{
-    display:flex;
-    align-items:flex-start;
-    gap:12px;
-    padding:12px 0;
-    font-size:.96rem;
-    color:var(--preto);
-    line-height:1.5;
-    font-weight:500;
-  }
-  .preview-lista li .check{
-    flex-shrink:0;
-    width:22px;
-    height:22px;
-    border-radius:50%;
-    background:rgba(34,197,94,.15);
-    color:#0b6b3a;
-    display:grid;
-    place-items:center;
-    margin-top:1px;
-  }
-  .preview-lista li .check svg{
-    width:13px;
-    height:13px;
-    stroke-width:3;
-  }
-
-  /* ================= STORES ================= */
-  .stores-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
-    gap:24px;
-    max-width:800px;
-    margin:0 auto;
-  }
-
-  .store-card{
-    display:flex;
+  .destaque-projeto-info .link-visitar{
+    display:inline-flex;
     align-items:center;
-    gap:20px;
+    gap:10px;
+    align-self:flex-start;
+    background:var(--preto);
+    color:var(--amarelo);
+    padding:14px 30px;
+    border-radius:100px;
+    font-weight:700;
+    font-size:.95rem;
+    transition:.4s var(--ease);
+    box-shadow:0 10px 24px rgba(10,13,20,.2);
+  }
+  .destaque-projeto-info .link-visitar:hover{
+    background:var(--azul);
+    color:var(--branco);
+    transform:translateY(-2px);
+  }
+  .destaque-projeto-info .link-visitar svg{
+    transition:transform .4s var(--ease);
+  }
+  .destaque-projeto-info .link-visitar:hover svg{
+    transform:translateX(4px);
+  }
+
+  /* ================= GRID DE PROJETOS ================= */
+  .projetos-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));
+    gap:26px;
+  }
+
+  .projeto-card{
+    display:flex;
+    flex-direction:column;
     background:var(--branco);
     border:1px solid var(--borda);
     border-radius:var(--r-md);
-    padding:26px 28px;
+    overflow:hidden;
     text-decoration:none;
     color:inherit;
-    transition:.4s var(--ease);
+    transition:.45s var(--ease);
     position:relative;
-    overflow:hidden;
   }
-  .store-card::before{
-    content:'';
-    position:absolute;
-    left:0;top:0;bottom:0;width:5px;
-    background:var(--amarelo);
-    transform:scaleY(0);
-    transform-origin:top;
-    transition:transform .4s var(--ease);
-  }
-  .store-card:hover{
-    transform:translateY(-6px);
+  .projeto-card:hover{
+    transform:translateY(-8px);
     box-shadow:var(--sh-md);
     border-color:transparent;
   }
-  .store-card:hover::before{transform:scaleY(1);}
 
-  .store-icon{
-    flex-shrink:0;
-    width:64px;
-    height:64px;
-    border-radius:var(--r-sm);
-    background:var(--preto);
+  .projeto-card-img{
+    position:relative;
+    overflow:hidden;
+    aspect-ratio:16/10;
+    background:var(--preto-suave);
+  }
+  .projeto-card-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.6s var(--ease);
+  }
+  .projeto-card:hover .projeto-card-img img{
+    transform:scale(1.06);
+  }
+  .projeto-card-img::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg, transparent 50%, rgba(10,13,20,.6) 100%);
+    pointer-events:none;
+    opacity:0;
+    transition:.4s var(--ease);
+  }
+  .projeto-card:hover .projeto-card-img::after{
+    opacity:1;
+  }
+
+  .projeto-card-tag{
+    position:absolute;
+    top:14px;
+    left:14px;
+    background:rgba(10,13,20,.75);
+    backdrop-filter:blur(8px);
     color:var(--amarelo);
+    padding:6px 14px;
+    border-radius:100px;
+    font-size:.68rem;
+    font-weight:800;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    z-index:2;
+  }
+
+  .projeto-card-info{
+    padding:24px 26px 28px;
+    display:flex;
+    flex-direction:column;
+    flex:1;
+  }
+  .projeto-card-info h3{
+    font-size:1.15rem;
+    font-weight:700;
+    line-height:1.35;
+    color:var(--preto);
+    margin-bottom:10px;
+  }
+  .projeto-card-info p{
+    font-size:.92rem;
+    color:var(--cinza);
+    line-height:1.6;
+    margin-bottom:20px;
+    flex:1;
+  }
+  .projeto-card-footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-top:16px;
+    border-top:1px solid var(--borda);
+  }
+  .projeto-card-footer .autor{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:.82rem;
+    color:var(--cinza);
+    font-weight:500;
+  }
+  .projeto-card-footer .autor-icon{
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    background:rgba(21,101,192,.12);
+    color:var(--azul-medio);
     display:grid;
     place-items:center;
+    font-size:.7rem;
+    font-weight:800;
   }
-  .store-icon svg{
-    width:32px;
-    height:32px;
+  .projeto-card-footer .seta{
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:var(--amarelo);
+    color:var(--preto);
+    display:grid;
+    place-items:center;
+    transition:.4s var(--ease);
+  }
+  .projeto-card:hover .projeto-card-footer .seta{
+    background:var(--preto);
+    color:var(--amarelo);
+    transform:translateX(4px);
   }
 
-  .store-info h3{
-    font-size:1.1rem;
-    font-weight:700;
-    color:var(--preto);
-    margin-bottom:4px;
+  /* ================= COMO FUNCIONA ================= */
+  .como-funciona{
+    max-width:1180px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
   }
-  .store-info p{
-    font-size:.88rem;
+  .como-funciona-txt h2{
+    font-size:clamp(1.6rem,3vw,2.2rem);
+    font-weight:700;
+    line-height:1.2;
+    color:var(--preto);
+    margin-bottom:20px;
+  }
+  .como-funciona-txt h2 span{color:var(--azul-medio);}
+  .como-funciona-txt > p{
+    font-size:1rem;
+    line-height:1.75;
     color:var(--cinza);
+    margin-bottom:24px;
+  }
+  .como-funciona-lista{
+    list-style:none;
+    margin-bottom:30px;
+  }
+  .como-funciona-lista li{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    padding:12px 0;
+    font-size:.96rem;
+    color:var(--preto);
+    line-height:1.6;
+  }
+  .como-funciona-lista .numero{
+    flex-shrink:0;
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    background:var(--amarelo);
+    color:var(--preto);
+    display:grid;
+    place-items:center;
+    font-weight:900;
+    font-size:.88rem;
+    margin-top:1px;
+  }
+
+  .como-funciona-img{
+    position:relative;
+    border-radius:var(--r-lg);
+    overflow:hidden;
+    box-shadow:var(--sh-lg);
+    aspect-ratio:4/3;
+  }
+  .como-funciona-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  /* ================= ESTATÍSTICAS ================= */
+  .stats-wrap{
+    background:var(--azul);
+    padding:80px 26px;
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .stats-wrap::before{
+    content:'';
+    position:absolute;
+    top:-150px;left:-100px;
+    width:400px;height:400px;
+    border-radius:50%;
+    background:rgba(255,193,7,.15);
+    filter:blur(80px);
+    z-index:-1;
+  }
+  .stats-wrap::after{
+    content:'';
+    position:absolute;
+    bottom:-150px;right:-100px;
+    width:450px;height:450px;
+    border-radius:50%;
+    background:rgba(30,136,229,.25);
+    filter:blur(100px);
+    z-index:-1;
+  }
+  .stats-grid{
+    max-width:1180px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:24px;
+    text-align:center;
+  }
+  .stat-item{
+    padding:20px;
+  }
+  .stat-item .stat-num{
+    font-size:clamp(2.4rem,5vw,3.4rem);
+    font-weight:900;
+    line-height:1;
+    color:var(--amarelo);
+    margin-bottom:10px;
+    letter-spacing:-.02em;
+  }
+  .stat-item .stat-label{
+    font-size:.9rem;
+    font-weight:600;
+    color:rgba(255,255,255,.85);
+    letter-spacing:.06em;
+    text-transform:uppercase;
   }
 
   /* ================= CTA FINAL ================= */
@@ -815,9 +1005,10 @@
   /* ================= RESPONSIVO ================= */
   @media (max-width:1000px){
     .footer-content{grid-template-columns:1fr 1fr;gap:34px;}
-    .app-preview{grid-template-columns:1fr;gap:40px;}
-    .preview-txt{text-align:center;}
-    .preview-lista{display:inline-block;text-align:left;}
+    .como-funciona{grid-template-columns:1fr;gap:40px;}
+    .destaque-projeto{grid-template-columns:1fr;}
+    .destaque-projeto-img{min-height:300px;}
+    .destaque-projeto-info{padding:40px 32px;}
   }
 
   @media (max-width:640px){
@@ -840,7 +1031,7 @@
 
     .hero{
       min-height:auto;
-      padding:100px 20px 80px;
+      padding:100px 20px 70px;
     }
     .hero-badge{
       margin-bottom:14px;
@@ -860,45 +1051,51 @@
     .hero-watermark{ bottom: 16px; right: 16px; font-size: 0.85rem; }
     .hero-watermark::before{font-size: 0.55rem;}
 
-    /* Botões de download mobile */
-    .download-botoes{
+    .hero-actions{
       flex-direction:column;
       align-items:stretch;
       gap:10px;
     }
-    .btn-store{
+    .btn-hero{
       width:100%;
       max-width:320px;
       margin:0 auto;
       justify-content:center;
+      padding:14px 24px;
+      font-size:.95rem;
     }
 
     .secao{padding:60px 20px;}
     .cabecalho{margin-bottom:36px;}
 
-    /* Features mobile */
-    .features-grid{
-      grid-template-columns:1fr;
-      gap:16px;
+    .filtros{gap:8px;margin-bottom:36px;}
+    .filtro-pill{
+      padding:8px 16px;
+      font-size:.82rem;
     }
-    .feature-card{padding:28px 24px;}
-    .feature-icone{width:58px;height:58px;margin-bottom:18px;}
-    .feature-icone svg{width:28px;height:28px;}
-    .feature-card h3{font-size:1.1rem;}
 
-    /* Preview mobile */
-    .preview-img{max-width:280px;}
-    .preview-txt h2{font-size:1.4rem;}
-    .preview-txt > p{font-size:.92rem;}
-    .preview-lista li{font-size:.9rem;padding:10px 0;}
+    .destaque-projeto-info{padding:30px 24px;}
+    .destaque-projeto-info h2{font-size:1.3rem;}
+    .destaque-projeto-info p{font-size:.92rem;}
+    .destaque-projeto-info .link-visitar{
+      width:100%;
+      justify-content:center;
+      padding:14px 22px;
+    }
 
-    /* Stores mobile */
-    .stores-grid{gap:16px;}
-    .store-card{padding:22px 24px;}
-    .store-icon{width:56px;height:56px;}
-    .store-icon svg{width:28px;height:28px;}
-    .store-info h3{font-size:1rem;}
-    .store-info p{font-size:.82rem;}
+    .projetos-grid{
+      grid-template-columns:1fr;
+      gap:18px;
+    }
+    .projeto-card-info{padding:20px 22px 24px;}
+    .projeto-card-info h3{font-size:1.05rem;}
+
+    .como-funciona-txt h2{font-size:1.4rem;}
+    .como-funciona-txt > p{font-size:.92rem;}
+    .como-funciona-lista li{font-size:.9rem;padding:10px 0;}
+
+    .stats-wrap{padding:60px 20px;}
+    .stats-grid{gap:16px;}
 
     .cta-final{padding:70px 20px;}
     .cta-final .btn-cta{
@@ -983,216 +1180,226 @@
     <div class="hero-watermark">00brother</div>
 
     <div class="hero-content">
-      <span class="hero-badge">📱 Mais App</span>
-      <h1>Tudo na <em>palma</em> da sua mão</h1>
-      <p>Acesse informações, avisos e recursos da escola pelo aplicativo. Baixe agora e fique por dentro de tudo.</p>
+      <span class="hero-badge">🌐 Projetos da Escola</span>
+      <h1>Explore o que a <em>Unidade Polo</em> cria</h1>
+      <p>Sites, plataformas e projetos incríveis desenvolvidos pelos nossos alunos e professores. Cada criação é uma janela para o talento da nossa comunidade.</p>
 
-      <div class="download-botoes">
-        <a href="#" class="btn-store">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+      <div class="hero-actions">
+        <a href="#projetos" class="btn-hero primary">
+          Ver todos os projetos
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
           </svg>
-          <div class="btn-store-txt">
-            <small>Baixar na</small>
-            <strong>App Store</strong>
-          </div>
         </a>
-
-        <a href="#" class="btn-store">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.74 12l1.958-1.49zM5.864 2.658L16.802 8.99l-2.302 2.302-8.636-8.634z"/>
-          </svg>
-          <div class="btn-store-txt">
-            <small>Disponível no</small>
-            <strong>Google Play</strong>
-          </div>
+        <a href="#sobre-projetos" class="btn-hero secondary">
+          Como funciona
         </a>
       </div>
     </div>
   </section>
 
-  <!-- ================= FEATURES DO APP ================= -->
-  <section class="secao secao--branco">
+  <!-- ================= PROJETO EM DESTAQUE ================= -->
+  <section class="secao secao--branco" id="projetos">
     <div class="conteudo">
       <div class="cabecalho reveal">
-        <span class="tag">Funcionalidades</span>
-        <h2>O que o app <span>oferece</span></h2>
+        <span class="tag">Em destaque</span>
+        <h2>Projeto da <span>semana</span></h2>
         <div class="linha"></div>
       </div>
 
-      <div class="features-grid">
-
-        <div class="feature-card reveal">
-          <div class="feature-icone">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-            </svg>
-          </div>
-          <h3>Notificações em tempo real</h3>
-          <p>Receba avisos importantes, comunicados e lembretes direto no seu celular.</p>
+      <a href="https://sistema-escola-polo.vercel.app/" target="_blank" rel="noopener" class="destaque-projeto reveal">
+        <div class="destaque-projeto-img">
+          <span class="destaque-projeto-tag">⭐ Destaque</span>
+          <img src="futurosefaz.png" alt="Pré-Conselho Digital">
         </div>
-
-        <div class="feature-card reveal">
-          <div class="feature-icone">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-              <line x1="16" y1="2" x2="16" y2="6"></line>
-              <line x1="8" y1="2" x2="8" y2="6"></line>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
+        <div class="destaque-projeto-info">
+          <span class="categoria-tag">💡 Inovação Institucional</span>
+          <h2>Pré-Conselho Digital — Plataforma de Avaliação Pedagógica</h2>
+          <p>
+            Uma plataforma institucional completa para o Portal do Docente, permitindo o preenchimento 
+            das fichas pedagógicas do Conselho de Classe de forma digital, segura e integrada. 
+            Desenvolvida por alunos do 3º A do Técnico em Desenvolvimento de Sistemas, a ferramenta 
+            moderniza o processo avaliativo da escola, com acesso via e-mail institucional (@escola.pr.gov.br).
+          </p>
+          <span class="link-visitar">
+            Acessar plataforma
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
-          </div>
-          <h3>Calendário escolar</h3>
-          <p>Confira todas as datas de provas, eventos, reuniões e feriados em um só lugar.</p>
+          </span>
         </div>
+      </a>
+    </div>
+  </section>
 
-        <div class="feature-card reveal">
-          <div class="feature-icone">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <line x1="16" y1="13" x2="8" y2="13"></line>
-              <line x1="16" y1="17" x2="8" y2="17"></line>
-            </svg>
-          </div>
-          <h3>Boletim e notas</h3>
-          <p>Acompanhe seu desempenho, notas, frequência e boletim direto pelo aplicativo.</p>
-        </div>
+  <!-- ================= GRID DE PROJETOS ================= -->
+  <section class="secao secao--cinza">
+    <div class="conteudo">
+      <div class="cabecalho reveal">
+        <span class="tag">Galeria</span>
+        <h2>Todos os <span>projetos</span></h2>
+        <div class="linha"></div>
+        <p>Uma coleção de sites, plataformas e projetos criados com dedicação pelos nossos alunos.</p>
+      </div>
 
-        <div class="feature-card reveal">
-          <div class="feature-icone">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-            </svg>
-          </div>
-          <h3>Comunicação direta</h3>
-          <p>Converse com professores e coordenação sem sair de casa, com mais agilidade.</p>
-        </div>
+      <div class="filtros reveal">
+        <button class="filtro-pill ativo">Todos</button>
+        <button class="filtro-pill">🌐 Sites</button>
+        <button class="filtro-pill">💡 Inovação</button>
+        <button class="filtro-pill">📚 Educacional</button>
+      </div>
 
-        <div class="feature-card reveal">
-          <div class="feature-icone">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-            </svg>
-          </div>
-          <h3>Materiais de estudo</h3>
-          <p>Acesse apostilas, slides e conteúdos complementares enviados pelos professores.</p>
-        </div>
+      <div class="projetos-grid">
 
-        <div class="feature-card reveal">
-          <div class="feature-icone">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <path d="M12 6v6l4 2"></path>
-            </svg>
+        <!-- PoloCoin -->
+        <a href="https://polo-coin-three.vercel.app/" target="_blank" rel="noopener" class="projeto-card reveal">
+          <div class="projeto-card-img">
+            <span class="projeto-card-tag">💡 Inovação</span>
+            <img src="foto-destaque-conselho.jpg" alt="PoloCoin">
           </div>
-          <h3>Horários e rotina</h3>
-          <p>Saiba o horário das aulas, salas e atividades do dia em apenas alguns cliques.</p>
-        </div>
+          <div class="projeto-card-info">
+            <h3>PoloCoin — Sistema de Pontuação e Recompensas</h3>
+            <p>
+              Uma moeda digital escolar que incentiva boas práticas e o engajamento dos alunos. 
+              O sistema permite acumular pontos por participação, comportamento e conquistas, 
+              que podem ser trocados por recompensas. Um ambiente escolar mais seguro e motivador.
+            </p>
+            <div class="projeto-card-footer">
+              <span class="autor">
+                <span class="autor-icon">PC</span>
+                Hubert P. Ramos e Pérola F. Corchog
+              </span>
+              <span class="seta">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Pré-Conselho Digital -->
+        <a href="https://sistema-escola-polo.vercel.app/" target="_blank" rel="noopener" class="projeto-card reveal">
+          <div class="projeto-card-img">
+            <span class="projeto-card-tag">📚 Educacional</span>
+            <img src="futurosefaz.png" alt="Pré-Conselho Digital">
+          </div>
+          <div class="projeto-card-info">
+            <h3>Pré-Conselho Digital — Portal do Docente</h3>
+            <p>
+              Plataforma institucional de avaliação pedagógica que moderniza o Conselho de Classe. 
+              Professores preenchem fichas pedagógicas de forma digital, com acesso seguro via e-mail institucional. 
+              Desenvolvida por alunos do 3º A do Técnico em Desenvolvimento de Sistemas.
+            </p>
+            <div class="projeto-card-footer">
+              <span class="autor">
+                <span class="autor-icon">3A</span>
+                Andrey S. e Prof. Robson L. S. Garcia
+              </span>
+              <span class="seta">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Projeto futuro (placeholder) -->
+        <a href="#" class="projeto-card reveal">
+          <div class="projeto-card-img">
+            <span class="projeto-card-tag">🌐 Site</span>
+            <img src="curso-destaque.jpg.png" alt="Projeto futuro">
+          </div>
+          <div class="projeto-card-info">
+            <h3>Em breve: novos projetos</h3>
+            <p>
+              Nossos alunos estão sempre criando! Em breve, novos sites, plataformas e aplicativos 
+              desenvolvidos pela comunidade escolar estarão disponíveis aqui.
+            </p>
+            <div class="projeto-card-footer">
+              <span class="autor">
+                <span class="autor-icon">UP</span>
+                Unidade Polo
+              </span>
+              <span class="seta">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </a>
 
       </div>
     </div>
   </section>
 
-  <!-- ================= PREVIEW DO APP ================= -->
-  <section class="secao secao--cinza">
+  <!-- ================= COMO FUNCIONA ================= -->
+  <section class="secao secao--branco" id="sobre-projetos">
     <div class="conteudo">
-      <div class="app-preview">
-        <div class="preview-img reveal">
-          <img src="app-destaque.jpg" alt="Preview do Aplicativo Unidade Polo">
-        </div>
-
-        <div class="preview-txt reveal">
-          <span class="tag" style="display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--azul-medio);background:rgba(21,101,192,.09);padding:8px 18px;border-radius:100px;margin-bottom:16px;">Design intuitivo</span>
-          <h2>Feito para <span>facilitar</span> o seu dia</h2>
+      <div class="como-funciona">
+        <div class="como-funciona-txt reveal">
+          <span class="tag" style="display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--azul-medio);background:rgba(21,101,192,.09);padding:8px 18px;border-radius:100px;margin-bottom:16px;">A iniciativa</span>
+          <h2>Feito pelos alunos, <span>para todos</span></h2>
           <p>
-            Desenvolvemos o app pensando em alunos, pais e responsáveis. Interface simples,
-            rápida e bonita, para você encontrar tudo o que precisa em poucos toques.
+            Na Unidade Polo, acreditamos que o aprendizado vai muito além da sala de aula. Nossos alunos criam 
+            projetos reais, aplicando o conhecimento técnico para resolver problemas do dia a dia e contribuir 
+            com a comunidade escolar.
           </p>
-
-          <ul class="preview-lista">
+          <ul class="como-funciona-lista">
             <li>
-              <span class="check">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              </span>
-              Interface moderna e fácil de usar
+              <span class="numero">1</span>
+              <span><strong>Alunos idealizam</strong> — Cada projeto nasce de uma ideia dos próprios estudantes, incentivados por professores orientadores.</span>
             </li>
             <li>
-              <span class="check">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              </span>
-              Funciona em Android e iOS
+              <span class="numero">2</span>
+              <span><strong>Desenvolvem em equipe</strong> — Aplicam técnicas de programação, design e metodologias ágeis em projetos reais.</span>
             </li>
             <li>
-              <span class="check">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              </span>
-              Totalmente gratuito para alunos
-            </li>
-            <li>
-              <span class="check">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              </span>
-              Atualizações frequentes e suporte
+              <span class="numero">3</span>
+              <span><strong>Publicam e compartilham</strong> — Os projetos ficam disponíveis para toda a comunidade, servindo de inspiração e uso.</span>
             </li>
           </ul>
-
-          <a href="https://www.areadoaluno.seed.pr.gov.br/servicosaoaluno/pages/publico/login.jsf?dswid=-763" target="_blank" rel="noopener" class="btn-cta-curso" style="display:inline-flex;align-items:center;gap:12px;background:var(--amarelo);color:var(--preto);padding:16px 34px;border-radius:100px;font-weight:700;font-size:.98rem;transition:.4s var(--ease);box-shadow:0 12px 28px rgba(255,193,7,.42);">
-            Acessar Área do Aluno
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <a href="cursos.html" class="btn-hero primary" style="display:inline-flex;align-items:center;gap:12px;background:var(--amarelo);color:var(--preto);padding:14px 32px;border-radius:100px;font-weight:700;font-size:.95rem;box-shadow:0 12px 28px rgba(255,193,7,.42);transition:.4s var(--ease);">
+            Conheça nossos cursos
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
           </a>
         </div>
+
+        <div class="como-funciona-img reveal">
+          <img src="WhatsApp Image 2026-05-29 at 08.52.35.jpg" alt="Alunos trabalhando em projetos">
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= STORES ================= -->
-  <section class="secao secao--branco">
-    <div class="conteudo">
-      <div class="cabecalho reveal">
-        <span class="tag">Baixe agora</span>
-        <h2>Disponível nas <span>lojas</span></h2>
-        <div class="linha"></div>
+  <!-- ================= ESTATÍSTICAS ================= -->
+  <section class="stats-wrap">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-num" data-count="2" data-suffix="+">0</div>
+        <div class="stat-label">Projetos publicados</div>
       </div>
-
-      <div class="stores-grid">
-
-        <a href="#" class="store-card reveal">
-          <div class="store-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
-            </svg>
-          </div>
-          <div class="store-info">
-            <h3>App Store</h3>
-            <p>Baixe para iPhone e iPad</p>
-          </div>
-        </a>
-
-        <a href="#" class="store-card reveal">
-          <div class="store-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.74 12l1.958-1.49zM5.864 2.658L16.802 8.99l-2.302 2.302-8.636-8.634z"/>
-            </svg>
-          </div>
-          <div class="store-info">
-            <h3>Google Play</h3>
-            <p>Baixe para Android</p>
-          </div>
-        </a>
-
+      <div class="stat-item reveal">
+        <div class="stat-num" data-count="10" data-suffix="+">0</div>
+        <div class="stat-label">Alunos envolvidos</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num" data-count="5" data-suffix="+">0</div>
+        <div class="stat-label">Professores orientadores</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num" data-count="100" data-suffix="%">0</div>
+        <div class="stat-label">Feito com dedicação</div>
       </div>
     </div>
   </section>
@@ -1200,15 +1407,14 @@
   <!-- ================= CTA FINAL ================= -->
   <section class="cta-final">
     <div class="reveal">
-      <span class="tag-cta">Pronto para começar?</span>
-      <h2>Baixe o app agora</h2>
-      <p>Acesse informações, avisos e recursos da Unidade Polo direto do seu celular, a qualquer hora e em qualquer lugar.</p>
-      <a href="#" class="btn-cta">
-        Baixar o aplicativo
+      <span class="tag-cta">Quer participar?</span>
+      <h2>Faça parte dos nossos projetos</h2>
+      <p>Venha estudar na Unidade Polo e desenvolva projetos incríveis como esses. Aqui, o seu talento é valorizado!</p>
+      <a href="cursos.html" class="btn-cta">
+        Conheça nossos cursos
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-          <polyline points="7 10 12 15 17 10"></polyline>
-          <line x1="12" y1="15" x2="12" y2="3"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
         </svg>
       </a>
     </div>
@@ -1290,7 +1496,7 @@
   </nav>
 
 <script>
-  /* SPLASH INTELIGENTE (RÁPIDO) */
+  /* SPLASH INTELIGENTE */
   window.addEventListener('load', () => {
     window.scrollTo(0, 0);
     const splash = document.getElementById('splash');
@@ -1327,6 +1533,32 @@
   btnClose.addEventListener('click', toggleMenu);
   menuOverlay.addEventListener('click', toggleMenu);
 
+  /* CONTADORES */
+  function animarContador(el) {
+    const alvo = parseInt(el.dataset.count, 10);
+    const sufixo = el.dataset.suffix || '';
+    const duracao = 1700;
+    const inicio = performance.now();
+
+    function passo(agora) {
+      const p = Math.min((agora - inicio) / duracao, 1);
+      const suave = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(alvo * suave) + sufixo;
+      if (p < 1) requestAnimationFrame(passo);
+    }
+    requestAnimationFrame(passo);
+  }
+
+  const ioContador = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada) => {
+      if (!entrada.isIntersecting) return;
+      animarContador(entrada.target);
+      ioContador.unobserve(entrada.target);
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('[data-count]').forEach((el) => ioContador.observe(el));
+
   /* REVEAL */
   const io = new IntersectionObserver((entradas) => {
     entradas.forEach((entrada) => {
@@ -1339,6 +1571,15 @@
   document.querySelectorAll('.reveal').forEach((el, i) => {
     el.style.transitionDelay = (i % 6) * 70 + 'ms';
     io.observe(el);
+  });
+
+  /* FILTROS (visual) */
+  const filtros = document.querySelectorAll('.filtro-pill');
+  filtros.forEach(filtro => {
+    filtro.addEventListener('click', () => {
+      filtros.forEach(f => f.classList.remove('ativo'));
+      filtro.classList.add('ativo');
+    });
   });
 </script>
 
