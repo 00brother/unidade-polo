@@ -753,6 +753,35 @@
     margin-bottom:0;
   }
 
+  /* Botão Saiba Mais */
+  .btn-saiba-mais{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    background:var(--amarelo);
+    color:var(--preto);
+    padding:14px 32px;
+    border-radius:100px;
+    font-weight:700;
+    font-size:1rem;
+    margin-top:28px;
+    transition:.4s var(--ease);
+    box-shadow:0 8px 20px rgba(255,193,7,.4);
+    text-decoration:none;
+  }
+  .btn-saiba-mais:hover{
+    background:var(--amarelo-claro);
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(255,193,7,.6);
+  }
+  .btn-saiba-mais svg{
+    transition:transform .4s var(--ease);
+  }
+  .btn-saiba-mais:hover svg{
+    transform:translateX(4px);
+  }
+
   /* ================= RODAPÉ ================= */
   footer{
     background:#070d1c;
@@ -968,6 +997,8 @@
       height:40px;
     }
 
+    .btn-saiba-mais{ width:100%; justify-content:center; padding:14px 20px; }
+
     footer{padding:50px 20px 22px;}
     .footer-content{grid-template-columns:1fr;gap:30px;}
     .footer-bottom{justify-content:center;text-align:center;}
@@ -1110,8 +1141,37 @@
           </div>
         </button>
 
-        <!-- Tênis de Mesa (2026) -->
+        <!-- Visita Técnica Foz do Iguaçu (2026 - SEGUNDO LUGAR) -->
         <button class="news-card reveal" data-noticia="2" onclick="abrirNoticia(2)">
+          <div class="news-img">
+            <img src="iguacu-inova-entrada.jpg" alt="Visita Técnica ao Festival Iguaçu Inova e Templo Budista">
+            <span class="fotos-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              5
+            </span>
+          </div>
+          <div class="news-info">
+            <span class="categoria eventos">🎉 Eventos</span>
+            <h3>Turma do 3ºA explora inovação e cultura em visita técnica a Foz do Iguaçu</h3>
+            <p>Alunos participaram do Festival Iguaçu Inova e encerraram o dia conhecendo o Templo Budista, unindo tecnologia e cultura.</p>
+            <span class="news-data">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              2026
+            </span>
+          </div>
+        </button>
+
+        <!-- Tênis de Mesa (2026) -->
+        <button class="news-card reveal" data-noticia="3" onclick="abrirNoticia(3)">
           <div class="news-img">
             <img src="podio-tenis-mesa-regional.jpg" alt="Pódio do Tênis de Mesa nos Jogos Escolares">
             <span class="fotos-badge">
@@ -1140,7 +1200,7 @@
         </button>
 
         <!-- Tênis de Mesa MACROREGIONAL (2026) -->
-        <button class="news-card reveal" data-noticia="3" onclick="abrirNoticia(3)">
+        <button class="news-card reveal" data-noticia="4" onclick="abrirNoticia(4)">
           <div class="news-img">
             <img src="foto-tenis-macroregional.jpg" alt="Aluno da Unidade Polo na fase Macroregional de Tênis de Mesa">
           </div>
@@ -1148,35 +1208,6 @@
             <span class="categoria conquistas">🏆 Conquistas</span>
             <h3>Superação e garra: Aluno da Unidade Polo chega às quartas de final na Macroregional</h3>
             <p>Nosso atleta mostrou um excelente desempenho na competição, lutando ponto a ponto até as quartas de final.</p>
-            <span class="news-data">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="16" y1="2" x2="16" y2="6"></line>
-                <line x1="8" y1="2" x2="8" y2="6"></line>
-                <line x1="3" y1="10" x2="21" y2="10"></line>
-              </svg>
-              2026
-            </span>
-          </div>
-        </button>
-
-        <!-- Visita Técnica Foz do Iguaçu (2026 - NOVO) -->
-        <button class="news-card reveal" data-noticia="4" onclick="abrirNoticia(4)">
-          <div class="news-img">
-            <img src="iguacu-inova-entrada.jpg" alt="Visita Técnica ao Festival Iguaçu Inova e Templo Budista">
-            <span class="fotos-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-              5
-            </span>
-          </div>
-          <div class="news-info">
-            <span class="categoria eventos">🎉 Eventos</span>
-            <h3>Turma do 3ºA explora inovação e cultura em visita técnica a Foz do Iguaçu</h3>
-            <p>Alunos participaram do Festival Iguaçu Inova e encerraram o dia conhecendo o Templo Budista, unindo tecnologia e cultura.</p>
             <span class="news-data">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -1521,38 +1552,7 @@
       ]
     },
 
-    // 2 — Tênis de Mesa Regional (2026)
-    {
-      categoria: 'conquistas',
-      categoriaTexto: '🏆 Conquistas',
-      titulo: 'Unidade Polo conquista 2º lugar no Tênis de Mesa nos Jogos Escolares',
-      ano: '2026',
-      texto: [
-        'A Unidade Polo tem um novo motivo para se orgulhar! Nossos atletas do Tênis de Mesa conquistaram o 2º lugar na fase Regional dos Jogos Escolares do Paraná (JEPs). A conquista da medalha de prata é o resultado de muito treino, foco e do espírito esportivo dos nossos estudantes.',
-        'A competição foi acirrada e nossos representantes deram um verdadeiro show de técnica e garra. Professores e treinadores acompanharam de perto cada partida, celebrando com a equipe no pódio. O registro da premiação, com a medalha oficial que homenageia o formato do nosso estado, marca um momento inesquecível para todos os envolvidos.',
-        'Para a escola, essa conquista vai muito além do esporte: é a prova de que o incentivo à prática esportiva, aliado à disciplina e ao trabalho em equipe, transforma vidas. Parabéns aos nossos atletas e a todos que torceram por mais esse grande resultado!'
-      ],
-      fotos: [
-        'podio-tenis-mesa-regional.jpg',
-        'medalha-tenis-mesa-regional.jpg'
-      ]
-    },
-
-    // 3 — Tênis de Mesa Macroregional (2026)
-    {
-      categoria: 'conquistas',
-      categoriaTexto: '🏆 Conquistas',
-      titulo: 'Superação e garra: Aluno da Unidade Polo chega às quartas de final na Macroregional',
-      ano: '2026',
-      texto: [
-        'A jornada esportiva da Unidade Polo continua rendendo grandes frutos! Na disputa da fase Macroregional dos Jogos Escolares, nosso atleta de Tênis de Mesa mostrou mais uma vez o verdadeiro espírito de competição e dedicação.',
-        'Representando a escola com muita garra, o estudante superou desafios e avançou até as quartas de final da competição. Em uma partida eletrizante e de alto nível, ele deu o seu melhor em cada ponto, mas acabou sendo superado na disputa pela vaga na semifinal, encerrando sua participação com uma campanha brilhante.',
-        'A Unidade Polo parabeniza o atleta e toda a equipe técnica pelo empenho. O esporte ensina lições valiosas sobre resiliência, foco e superação, e ter um representante chegando tão longe em uma competição de alto nível é motivo de muito orgulho para todos nós!'
-      ],
-      fotos: ['foto-tenis-macroregional.jpg']
-    },
-
-    // 4 — Visita Técnica Foz do Iguaçu (2026 - NOVO)
+    // 2 — Visita Técnica Foz do Iguaçu (2026)
     {
       categoria: 'eventos',
       categoriaTexto: '🎉 Eventos',
@@ -1569,7 +1569,39 @@
         'iguacu-inova-palco.jpg',
         'templo-budista-sentado.jpg',
         'templo-budista-deitado.jpg'
+      ],
+      linkSaibaMais: 'cronograma.html' // <--- Botão adicionado aqui
+    },
+
+    // 3 — Tênis de Mesa Regional (2026)
+    {
+      categoria: 'conquistas',
+      categoriaTexto: '🏆 Conquistas',
+      titulo: 'Unidade Polo conquista 2º lugar no Tênis de Mesa nos Jogos Escolares',
+      ano: '2026',
+      texto: [
+        'A Unidade Polo tem um novo motivo para se orgulhar! Nossos atletas do Tênis de Mesa conquistaram o 2º lugar na fase Regional dos Jogos Escolares do Paraná (JEPs). A conquista da medalha de prata é o resultado de muito treino, foco e do espírito esportivo dos nossos estudantes.',
+        'A competição foi acirrada e nossos representantes deram um verdadeiro show de técnica e garra. Professores e treinadores acompanharam de perto cada partida, celebrando com a equipe no pódio. O registro da premiação, com a medalha oficial que homenageia o formato do nosso estado, marca um momento inesquecível para todos os envolvidos.',
+        'Para a escola, essa conquista vai muito além do esporte: é a prova de que o incentivo à prática esportiva, aliado à disciplina e ao trabalho em equipe, transforma vidas. Parabéns aos nossos atletas e a todos que torceram por mais esse grande resultado!'
+      ],
+      fotos: [
+        'podio-tenis-mesa-regional.jpg',
+        'medalha-tenis-mesa-regional.jpg'
       ]
+    },
+
+    // 4 — Tênis de Mesa Macroregional (2026)
+    {
+      categoria: 'conquistas',
+      categoriaTexto: '🏆 Conquistas',
+      titulo: 'Superação e garra: Aluno da Unidade Polo chega às quartas de final na Macroregional',
+      ano: '2026',
+      texto: [
+        'A jornada esportiva da Unidade Polo continua rendendo grandes frutos! Na disputa da fase Macroregional dos Jogos Escolares, nosso atleta de Tênis de Mesa mostrou mais uma vez o verdadeiro espírito de competição e dedicação.',
+        'Representando a escola com muita garra, o estudante superou desafios e avançou até as quartas de final da competição. Em uma partida eletrizante e de alto nível, ele deu o seu melhor em cada ponto, mas acabou sendo superado na disputa pela vaga na semifinal, encerrando sua participação com uma campanha brilhante.',
+        'A Unidade Polo parabeniza o atleta e toda a equipe técnica pelo empenho. O esporte ensina lições valiosas sobre resiliência, foco e superação, e ter um representante chegando tão longe em uma competição de alto nível é motivo de muito orgulho para todos nós!'
+      ],
+      fotos: ['foto-tenis-macroregional.jpg']
     },
 
     // 5 — App do Técnico (2026)
@@ -1707,7 +1739,25 @@
     modalTitulo.textContent = noticia.titulo;
     modalDataTexto.textContent = noticia.ano;
 
-    modalTexto.innerHTML = noticia.texto.map(p => `<p>${p}</p>`).join('');
+    // Constrói o texto
+    let htmlTexto = noticia.texto.map(p => `<p>${p}</p>`).join('');
+    
+    // Adiciona o botão "Saiba Mais" se existir o link
+    if (noticia.linkSaibaMais) {
+      htmlTexto += `
+        <div style="margin-top: 30px; text-align: center;">
+          <a href="${noticia.linkSaibaMais}" class="btn-saiba-mais">
+            Saiba mais
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      `;
+    }
+    
+    modalTexto.innerHTML = htmlTexto;
 
     modalGaleria.querySelectorAll('.foto').forEach(f => f.remove());
 
