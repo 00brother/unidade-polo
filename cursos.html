@@ -375,16 +375,17 @@
     overflow:hidden;
     box-shadow:var(--sh-md);
     border:1px solid var(--borda);
+    margin-bottom: 40px;
   }
-  .turma-curso{
-    margin-bottom:40px;
-  }
+  .curso-principal:last-child,
   .turma-curso:last-child{
     margin-bottom:0;
   }
+  .curso-principal.reverse,
   .turma-curso.reverse{
     direction:rtl;
   }
+  .curso-principal.reverse > *,
   .turma-curso.reverse > *{
     direction:ltr;
   }
@@ -864,6 +865,7 @@
     .turma-curso-img{min-height:320px;}
     .curso-info,
     .turma-curso-info{padding:40px 32px;}
+    .curso-principal.reverse,
     .turma-curso.reverse{direction:ltr;}
   }
 
@@ -935,6 +937,7 @@
       font-size:.94rem;
     }
 
+    .curso-principal, 
     .turma-curso{margin-bottom:28px;}
 
     /* Cards menores */
@@ -1040,15 +1043,16 @@
     </div>
   </section>
 
-  <!-- ================= CURSO PRINCIPAL ================= -->
+  <!-- ================= CURSOS PRINCIPAIS ================= -->
   <section class="secao secao--branco">
     <div class="conteudo">
       <div class="cabecalho reveal">
         <span class="tag">Em destaque</span>
-        <h2>Nosso <span>curso principal</span></h2>
+        <h2>Nossos <span>cursos principais</span></h2>
         <div class="linha"></div>
       </div>
 
+      <!-- Curso Principal 1: Desenvolvimento de Sistemas -->
       <div class="curso-principal reveal">
         <div class="curso-img">
           <span class="curso-tag-topo">💻 Técnico</span>
@@ -1128,6 +1132,88 @@
           </a>
         </div>
       </div>
+
+      <!-- Curso Principal 2: Inteligência Artificial (MOVIDO PARA CÁ) -->
+      <div class="curso-principal reverse reveal">
+        <div class="curso-img">
+          <span class="curso-tag-topo">🤖 Técnico</span>
+          <img src="futurosefaz.png" alt="Curso Técnico em Inteligência Artificial">
+        </div>
+
+        <div class="curso-info">
+          <h2>Técnico em <em>Inteligência Artificial</em></h2>
+          <p>
+            Curso técnico integrado ao Ensino Médio com foco em IA, machine learning e
+            automação. Prepare-se para uma das áreas mais promissoras da tecnologia, com
+            aulas práticas e projetos que unem teoria e inovação.
+          </p>
+
+          <div class="curso-detalhes">
+            <div class="detalhe-item">
+              <div class="detalhe-icone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div class="detalhe-txt">
+                <strong>Duração</strong>
+                <span>3 anos (integrado ao EM)</span>
+              </div>
+            </div>
+
+            <div class="detalhe-item">
+              <div class="detalhe-icone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5"></path>
+                </svg>
+              </div>
+              <div class="detalhe-txt">
+                <strong>Modalidade</strong>
+                <span>Presencial — manhã</span>
+              </div>
+            </div>
+
+            <div class="detalhe-item">
+              <div class="detalhe-icone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <div class="detalhe-txt">
+                <strong>Vagas</strong>
+                <span>40 por ano</span>
+              </div>
+            </div>
+
+            <div class="detalhe-item">
+              <div class="detalhe-icone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+              </div>
+              <div class="detalhe-txt">
+                <strong>Certificação</strong>
+                <span>Técnico reconhecido</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="https://www.areadoaluno.seed.pr.gov.br/servicosaoaluno/pages/publico/login.jsf?dswid=-763" target="_blank" rel="noopener" class="btn-cta-curso">
+            Quero me inscrever
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -1346,79 +1432,6 @@
               <div class="detalhe-txt">
                 <strong>Modalidade</strong>
                 <span>Presencial</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Turma 4: Téc. em IA 1-3 Integrado -->
-      <div class="turma-curso reverse reveal">
-        <div class="turma-curso-img">
-          <span class="turma-tag-topo">Integrado</span>
-          <img src="futurosefaz.png" alt="Técnico em Inteligência Artificial">
-        </div>
-        <div class="turma-curso-info">
-          <h2>Técnico em <em>Inteligência Artificial</em></h2>
-          <p>
-            Curso técnico integrado ao Ensino Médio com foco em IA, machine learning e
-            automação. Prepare-se para uma das áreas mais promissoras da tecnologia, com
-            aulas práticas e projetos que unem teoria e inovação.
-          </p>
-          <div class="turma-detalhes">
-            <div class="detalhe-item">
-              <div class="detalhe-icone">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <polyline points="12 6 12 12 16 14"></polyline>
-                </svg>
-              </div>
-              <div class="detalhe-txt">
-                <strong>Duração</strong>
-                <span>3 anos (integrado)</span>
-              </div>
-            </div>
-            <div class="detalhe-item">
-              <div class="detalhe-icone">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="4"></circle>
-                  <path d="M12 2v2"></path>
-                  <path d="M12 20v2"></path>
-                  <path d="m4.93 4.93 1.41 1.41"></path>
-                  <path d="m17.66 17.66 1.41 1.41"></path>
-                  <path d="M2 12h2"></path>
-                  <path d="M20 12h2"></path>
-                  <path d="m6.34 17.66-1.41 1.41"></path>
-                  <path d="m19.07 4.93-1.41 1.41"></path>
-                </svg>
-              </div>
-              <div class="detalhe-txt">
-                <strong>Turno</strong>
-                <span>Matutino</span>
-              </div>
-            </div>
-            <div class="detalhe-item">
-              <div class="detalhe-icone">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                  <polyline points="14 2 14 8 20 8"></polyline>
-                </svg>
-              </div>
-              <div class="detalhe-txt">
-                <strong>Certificação</strong>
-                <span>Técnico reconhecido</span>
-              </div>
-            </div>
-            <div class="detalhe-item">
-              <div class="detalhe-icone">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                  <path d="M6 12v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5"></path>
-                </svg>
-              </div>
-              <div class="detalhe-txt">
-                <strong>Modalidade</strong>
-                <span>Integrado ao EM</span>
               </div>
             </div>
           </div>
