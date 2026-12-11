@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="logo2.png">
 
 <meta property="og:title" content="Projetos da Escola - Unidade Polo">
-<meta property="og:description" content="Explore os projetos, sites e plataformas criados pelos alunos e professores do Unidade Polo.">
+<meta property="og:description" content="Explore os projetos, sites, jogos e plataformas criados pelos alunos e professores do Unidade Polo.">
 <meta property="og:image" content="logo.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -1002,6 +1002,41 @@
     background:rgba(255,193,7,.12);
   }
 
+  /* ================= JOGOS DA COMUNIDADE ================= */
+  .jogo-img{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .jogo-img::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,255,255,.30), transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(0,0,0,.20), transparent 50%);
+    pointer-events:none;
+  }
+  .jogo-emoji{
+    font-size:5rem;
+    line-height:1;
+    filter:drop-shadow(0 12px 28px rgba(0,0,0,.45));
+    transition:transform .6s var(--ease);
+    z-index:1;
+    user-select:none;
+  }
+  .projeto-card:hover .jogo-emoji{
+    transform:scale(1.15) rotate(-6deg);
+  }
+  .jogo-img .projeto-card-tag{
+    background:rgba(255,255,255,.22);
+    backdrop-filter:blur(10px);
+    color:#fff;
+    border:1px solid rgba(255,255,255,.35);
+  }
+
   /* ================= RESPONSIVO ================= */
   @media (max-width:1000px){
     .footer-content{grid-template-columns:1fr 1fr;gap:34px;}
@@ -1090,6 +1125,8 @@
     .projeto-card-info{padding:20px 22px 24px;}
     .projeto-card-info h3{font-size:1.05rem;}
 
+    .jogo-emoji{font-size:4rem;}
+
     .como-funciona-txt h2{font-size:1.4rem;}
     .como-funciona-txt > p{font-size:.92rem;}
     .como-funciona-lista li{font-size:.9rem;padding:10px 0;}
@@ -1108,6 +1145,12 @@
     footer{padding:50px 20px 22px;}
     .footer-content{grid-template-columns:1fr;gap:30px;}
     .footer-bottom{justify-content:center;text-align:center;}
+  }
+
+  /* Ajuste fino para telas muito pequenas (6 itens no menu mobile) */
+  @media (max-width:400px){
+    .menu-mobile a{font-size:.55rem;padding:6px 3px;gap:2px;}
+    .menu-mobile a svg{width:18px;height:18px;}
   }
 
   @media (prefers-reduced-motion:reduce){
@@ -1141,6 +1184,7 @@
       <a href="cursos.html">🎓 Cursos</a>
       <a href="sobre.html">📖 Sobre</a>
       <a href="maisapp.html" class="active">📱 Mais app</a>
+      <a href="#jogos">🎮 Jogos da Comunidade</a>
     </nav>
   </aside>
 
@@ -1182,7 +1226,7 @@
     <div class="hero-content">
       <span class="hero-badge">🌐 Projetos da Escola</span>
       <h1>Explore o que o <em>Unidade Polo</em> cria</h1>
-      <p>Sites, plataformas e projetos incríveis desenvolvidos pelos nossos alunos e professores. Cada criação é uma janela para o talento da nossa comunidade.</p>
+      <p>Sites, plataformas, jogos e projetos incríveis desenvolvidos pelos nossos alunos e professores. Cada criação é uma janela para o talento da nossa comunidade.</p>
 
       <div class="hero-actions">
         <a href="#projetos" class="btn-hero primary">
@@ -1192,8 +1236,8 @@
             <polyline points="12 5 19 12 12 19"></polyline>
           </svg>
         </a>
-        <a href="#sobre-projetos" class="btn-hero secondary">
-          Como funciona
+        <a href="#jogos" class="btn-hero secondary">
+          🎮 Jogos da Comunidade
         </a>
       </div>
     </div>
@@ -1382,6 +1426,106 @@
     </div>
   </section>
 
+  <!-- ============================================================
+       ========== JOGOS DA COMUNIDADE (NOVA SEÇÃO) ==========
+       ============================================================ -->
+  <section class="secao secao--cinza" id="jogos">
+    <div class="conteudo">
+      <div class="cabecalho reveal">
+        <span class="tag">🎮 Diversão</span>
+        <h2>Jogos da <span>Comunidade</span></h2>
+        <div class="linha"></div>
+        <p>Explore os jogos criados pela nossa comunidade escolar. Clique em um card e divirta-se!</p>
+      </div>
+
+      <div class="projetos-grid">
+
+        <!-- Rich Prime Farm Craft -->
+        <a href="https://rich-prime-farm-craft.base44.app/" target="_blank" rel="noopener" class="projeto-card reveal">
+          <div class="projeto-card-img jogo-img" style="background:linear-gradient(135deg,#1b5e20,#43a047,#a5d6a7);">
+            <span class="projeto-card-tag">🌾 Simulação</span>
+            <span class="jogo-emoji">🚜</span>
+          </div>
+          <div class="projeto-card-info">
+            <h3>Rich Prime Farm Craft</h3>
+            <p>
+              Construa e gerencie sua própria fazenda! Plante, colha, crie animais e expanda 
+              seu império agrícola neste divertido jogo de simulação e craft.
+            </p>
+            <div class="projeto-card-footer">
+              <span class="autor">
+                <span class="autor-icon">🌾</span>
+                Comunidade
+              </span>
+              <span class="seta">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- ARK Primordial Island -->
+        <a href="https://ark-primordial-island-3d-survival-dinosaur-taming-416607084987.us-west2.run.app/" target="_blank" rel="noopener" class="projeto-card reveal">
+          <div class="projeto-card-img jogo-img" style="background:linear-gradient(135deg,#3e2723,#d84315,#ffab91);">
+            <span class="projeto-card-tag">🦖 Sobrevivência</span>
+            <span class="jogo-emoji">🦕</span>
+          </div>
+          <div class="projeto-card-info">
+            <h3>ARK Primordial Island — 3D Survival</h3>
+            <p>
+              Sobreviva em uma ilha primordial em 3D! Dome dinossauros, construa sua base, 
+              colete recursos e enfrente os perigos de um mundo pré-histórico.
+            </p>
+            <div class="projeto-card-footer">
+              <span class="autor">
+                <span class="autor-icon">🦖</span>
+                Comunidade
+              </span>
+              <span class="seta">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Solaris Vice -->
+        <a href="https://solaris-vice-2218.ai.studio/" target="_blank" rel="noopener" class="projeto-card reveal">
+          <div class="projeto-card-img jogo-img" style="background:linear-gradient(135deg,#0d1b4b,#4a148c,#e040fb);">
+            <span class="projeto-card-tag">🚀 Sci-Fi</span>
+            <span class="jogo-emoji">🌌</span>
+          </div>
+          <div class="projeto-card-info">
+            <h3>Solaris Vice</h3>
+            <p>
+              Explore um universo futurista em Solaris Vice. Um jogo com temática sci-fi, 
+              visual neon e desafios emocionantes em um mundo cyberpunk.
+            </p>
+            <div class="projeto-card-footer">
+              <span class="autor">
+                <span class="autor-icon">🌌</span>
+                Comunidade
+              </span>
+              <span class="seta">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+  <!-- ================= FIM JOGOS DA COMUNIDADE ================= -->
+
   <!-- ================= ESTATÍSTICAS ================= -->
   <section class="stats-wrap">
     <div class="stats-grid">
@@ -1390,16 +1534,16 @@
         <div class="stat-label">Projetos publicados</div>
       </div>
       <div class="stat-item reveal">
+        <div class="stat-num" data-count="3" data-suffix="+">0</div>
+        <div class="stat-label">Jogos da comunidade</div>
+      </div>
+      <div class="stat-item reveal">
         <div class="stat-num" data-count="10" data-suffix="+">0</div>
         <div class="stat-label">Alunos envolvidos</div>
       </div>
       <div class="stat-item reveal">
         <div class="stat-num" data-count="5" data-suffix="+">0</div>
         <div class="stat-label">Professores orientadores</div>
-      </div>
-      <div class="stat-item reveal">
-        <div class="stat-num" data-count="100" data-suffix="%">0</div>
-        <div class="stat-label">Feito com dedicação</div>
       </div>
     </div>
   </section>
@@ -1492,6 +1636,16 @@
         <circle cx="5" cy="12" r="1"></circle>
       </svg>
       <span>Mais app</span>
+    </a>
+    <!-- NOVO: Jogos -->
+    <a href="#jogos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+        <path d="M6 12h4M8 10v4"></path>
+        <circle cx="15" cy="13" r="1"></circle>
+        <circle cx="18" cy="11" r="1"></circle>
+      </svg>
+      <span>Jogos</span>
     </a>
   </nav>
 
